@@ -477,6 +477,166 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 .hs-more{display:block;font-size:.8rem;margin-top:2px}
 
 .topbar-logo,.hero-logo,.footer-logo{display:block;object-fit:contain}
+
+
+/* ---------- nav polish for 7 crisp tabs ---------- */
+.topbar-inner{gap:14px}
+.mainnav{gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav button{padding:10px 11px;font-size:.82rem;white-space:nowrap;flex:none}
+@media (max-width:760px){
+  .topbar-inner{flex-direction:column;align-items:stretch;gap:4px;padding-top:8px;padding-bottom:6px}
+  .topbar-brand{padding:2px 0}
+  .mainnav{width:100%;justify-content:flex-start;gap:2px;padding-bottom:2px}
+  .mainnav button{padding:8px 9px;font-size:.78rem}
+}
+
+/* ---------- Overview 2027 Upcoming & Criteria callout ---------- */
+.up-callout{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.up-callout-main{display:flex;flex-direction:column;gap:4px;min-width:220px;flex:1}
+.up-callout-k{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.up-callout-t{font-size:1.05rem;font-weight:800;color:var(--navy)}
+.up-callout-d{font-size:.86rem;color:var(--muted)}
+.up-callout-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-au{appearance:none;border:1px solid var(--green-deep);background:var(--green-deep);color:#fff;font-family:inherit;font-size:.84rem;font-weight:800;padding:9px 14px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-au:hover{background:var(--green);border-color:var(--green)}
+.btn-au.gold{background:var(--gold);border-color:#d9a900;color:var(--green-ink)}
+.btn-au.gold:hover{background:#f5c200}
+.btn-au.ghost{background:#fff;color:var(--green-deep);border-color:var(--line)}
+.btn-au.ghost:hover{border-color:var(--green);background:#f4f8f5}
+
+/* ---------- Entry Forms Hub (All Entry Forms in One Place) ---------- */
+.entry-hub{margin-bottom:22px;overflow:hidden;border-top:4px solid var(--gold)}
+.entry-hub-head{padding:16px 20px;background:linear-gradient(120deg,#0B3D26,#004D2C);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.eh-kicker{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.entry-hub-head h2{margin:0;font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.eh-head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eh-summary{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.88);background:rgba(255,255,255,.12);padding:5px 10px;border-radius:999px}
+.eh-toggle{appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer}
+.eh-toggle:hover{background:rgba(255,255,255,.18)}
+.eh-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.eh-tbl th{background:#f5f7f5;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.eh-tbl td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.eh-tbl tr:last-child td{border-bottom:0}
+.eh-tbl tr.is-open{background:#f8fcf9}
+.eh-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.eh-link{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:5px;text-decoration:none;border:1px solid var(--line);color:var(--green-deep);background:#fff;white-space:nowrap}
+.eh-link:hover{border-color:var(--green);background:#f2f8f4}
+.eh-link.primary{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.eh-link.primary:hover{background:var(--green)}
+.eh-link.gold{background:var(--gold);border-color:#d9a900;color:var(--green-ink)}
+.eh-link.gold:hover{background:#f5c200}
+
+/* ---------- Upcoming Events controls & cards ---------- */
+.up-controls-card{padding:16px 18px;margin-bottom:18px}
+.up-controls{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.up-open-check{margin-bottom:6px}
+.up-count-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);font-weight:700}
+
+.up-list{display:grid;grid-template-columns:1fr;gap:14px}
+.up-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:start}
+.up-card.tier-1{border-left-color:var(--gold)}
+.up-datebox{background:var(--green-deep);color:#fff;border-radius:8px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.up-card.tier-1 .up-datebox{background:linear-gradient(155deg,#004D2C,#006B3F);box-shadow:inset 0 3px 0 var(--gold)}
+.up-month{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.up-day{font-size:1.25rem;font-weight:800;line-height:1.15;margin-top:2px;letter-spacing:-.02em}
+.up-yr{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.78);margin-top:2px}
+
+.up-main{min-width:0}
+.up-toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tier-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tier-pill.t1{background:var(--gold);color:var(--green-ink)}
+.tier-pill.t2{background:#e6f2ec;color:var(--green-deep);border:1px solid #b9dac8}
+.entry-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.entry-pill.open{background:#006B3F;color:#fff}
+.entry-pill.tbc{background:#f1f3f1;color:#526158;border:1px solid #d8dfd9}
+.state-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:4px;font-size:.7rem;font-weight:800;background:#f4f5f2;color:var(--navy);border:1px solid var(--line)}
+
+.up-title{margin:0;font-size:1.25rem;font-weight:800;color:var(--navy);letter-spacing:-.015em}
+.up-meta{margin:6px 0 0;font-size:.88rem;color:#39463e;display:flex;flex-wrap:wrap;gap:6px 16px}
+.up-meta strong{color:var(--navy)}
+.up-selnote{margin:8px 0 0;font-size:.82rem;color:var(--green-deep);background:#f3f9f5;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 4px 4px 0}
+.up-pathways{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.up-pw-lbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+.pw-chip{appearance:none;border:1px solid #c6dacd;background:#f5faf7;color:var(--green-deep);font-family:inherit;font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+.pw-chip:hover{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+
+.up-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:210px}
+.up-entrynote{font-size:.76rem;color:var(--muted);text-align:right;max-width:230px}
+.up-past{margin-top:2px;font-size:.82rem}
+
+.up-footnote{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green-deep);border-radius:var(--radius);padding:14px 18px;font-size:.86rem;color:#39463e;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.up-footnote strong{color:var(--navy)}
+.up-footnote a{color:var(--green-deep);font-weight:800}
+
+/* ---------- Selection Criteria ---------- */
+.cr-notice{background:linear-gradient(120deg,#0B3D26,#004D2C);color:#fff;border-radius:var(--radius);padding:18px 22px;border-bottom:4px solid var(--gold);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cr-notice h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;color:var(--gold)}
+.cr-notice p{margin:0;font-size:.88rem;color:rgba(255,255,255,.9);max-width:740px}
+
+.cr-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cr-pills button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--navy);font-family:inherit;font-size:.82rem;font-weight:800;padding:8px 13px;border-radius:6px;cursor:pointer}
+.cr-pills button:hover{border-color:var(--green);color:var(--green-deep)}
+.cr-pills button[aria-pressed="true"]{background:var(--green-deep);border-color:var(--green-deep);color:var(--gold)}
+
+.cr-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.cr-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;scroll-margin-top:76px;transition:box-shadow .2s ease}
+.cr-card.is-published{border-top-color:var(--gold)}
+.cr-card.is-flash{box-shadow:0 0 0 3px var(--gold),var(--shadow)}
+.cr-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cr-card h3{margin:0;font-size:1.25rem;font-weight:800;color:var(--navy);letter-spacing:-.015em}
+.cr-status{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.cr-status.published{background:#fff6cc;color:#5c4500;border:1px solid #e6c64d}
+.cr-status.previous{background:#eef3f0;color:var(--green-deep);border:1px solid #c9d9cf}
+.cr-summary{margin:0 0 12px;font-size:.92rem;color:#34423a}
+.cr-bullets{margin:0 0 14px;padding-left:20px;color:#2b3630;font-size:.88rem;line-height:1.55}
+.cr-bullets li{margin-bottom:6px}
+
+.mps-box{margin:12px 0 16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mps-cap{background:#f5f7f5;padding:8px 12px;font-size:.76rem;font-weight:800;color:var(--green-deep);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+.mps-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.mps-tbl th,.mps-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.mps-tbl th:first-child,.mps-tbl td:first-child{text-align:left;font-weight:700;color:var(--navy)}
+.mps-tbl th{background:#fbfcfb;color:var(--muted);font-size:.72rem;font-weight:800}
+.mps-tbl tr:last-child td{border-bottom:0}
+
+.cr-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.cr-links{display:flex;gap:8px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .up-card{grid-template-columns:74px 1fr;gap:14px}
+  .up-actions{grid-column:1 / -1;align-items:flex-start;flex-direction:row;flex-wrap:wrap;min-width:0;padding-top:10px;border-top:1px solid var(--line)}
+  .up-entrynote{text-align:left;max-width:none;flex-basis:100%}
+}
+@media (max-width:560px){
+  .up-card{grid-template-columns:1fr;padding:16px}
+  .up-datebox{flex-direction:row;gap:8px;justify-content:flex-start;padding:7px 12px;width:fit-content}
+  .up-day{font-size:1rem;margin-top:0}
+  .up-yr{margin-top:0}
+  .cr-card{padding:16px}
+  .entry-hub-head{padding:14px 16px}
+  .eh-tbl th,.eh-tbl td{padding:8px 10px;font-size:.8rem}
+  .up-callout{padding:14px 16px}
+}
+
+
+/* ---------- Work-in-progress community banner ---------- */
+.wip-bar{background:#fffdf2;border-bottom:2px solid var(--gold);color:#2c3a32;font-size:.82rem}
+.wip-bar-inner{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.wip-badge{display:inline-flex;align-items:center;background:var(--gold);color:var(--green-ink);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;white-space:nowrap;flex:none}
+.wip-text{line-height:1.4;font-weight:600;color:#2f3e35}
+
+
+/* ---------- Polish: left-align Entry Hub & zero mobile overflow on Criteria ---------- */
+.eh-tbl th,.eh-tbl td{text-align:left}
+.cr-card{min-width:0;max-width:100%}
+.mps-box{max-width:100%}
+.mps-box .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){
+  .cr-status{white-space:normal}
+  .eh-link{white-space:normal;line-height:1.25}
+  .cr-links{width:100%}
+}
 </style>
 </head>
 <body>
@@ -494,7 +654,9 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         <button type="button" role="tab" data-view="overview" aria-selected="false"><span>Overview</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="rankings" aria-selected="true"><span>Rankings</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="highscores" aria-selected="false"><span>High Scores</span><i class="dot" aria-hidden="true"></i></button>
-        <button type="button" role="tab" data-view="competitions" aria-selected="false"><span>Competitions</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="upcoming" aria-selected="false"><span>Upcoming</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="criteria" aria-selected="false"><span>Criteria</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="competitions" aria-selected="false"><span>Results</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="athletes" aria-selected="false"><span>Athletes</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
     </div>
@@ -552,6 +714,13 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     </div>
   </div>
 
+  <div class="wip-bar" role="note" aria-label="Site status">
+    <div class="wrap wip-bar-inner">
+      <span class="wip-badge">Work in progress</span>
+      <span class="wip-text">Aussie Target Shooters is actively being built for the Australian pistol community — corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
+    </div>
+  </div>
+
   <main id="app-main" class="content">
 
     <!-- ============ OVERVIEW ============ -->
@@ -559,6 +728,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       <div class="wrap">
         <div class="stats" id="stats" aria-label="Dataset overview"></div>
         <button type="button" class="hs-callout" data-view="highscores" id="hs-callout"></button>
+        <div class="up-callout" id="up-callout"></div>
         <div class="section-h"><h2>Discipline leaders</h2><p>Top three shooters in each pistol event: by Shooting Australia APS rank where an APS list is published, otherwise by best domestic qualification score.</p></div>
         <div class="leaders" id="leaders"></div>
         <div class="two-col">
@@ -652,6 +822,93 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         </div>
 
         <p class="fineprint" id="hs-note"></p>
+      </div>
+    </section>
+
+    <!-- ============ UPCOMING EVENTS ============ -->
+    <section class="view" id="view-upcoming" hidden aria-labelledby="up-h">
+      <div class="wrap">
+        <div class="panel-card entry-hub" id="entry-hub">
+          <div class="entry-hub-head">
+            <div>
+              <span class="eh-kicker">All Entry Forms in One Place</span>
+              <h2>2027 Pistol Entry Forms &amp; Host Portals</h2>
+            </div>
+            <div class="eh-head-right">
+              <span class="eh-summary" id="eh-summary"></span>
+              <button type="button" class="eh-toggle" id="eh-toggle" aria-expanded="true">Hide directory ▴</button>
+            </div>
+          </div>
+          <div class="eh-body" id="eh-body">
+            <div class="tbl-wrap">
+              <table class="eh-tbl" aria-label="2027 Entry Forms Directory">
+                <thead>
+                  <tr>
+                    <th class="l">Dates</th>
+                    <th class="l">Competition</th>
+                    <th class="l hide-sm">Host Club / Assoc.</th>
+                    <th class="l">Status</th>
+                    <th class="l">Entry Form / Portal</th>
+                  </tr>
+                </thead>
+                <tbody id="eh-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-h">
+          <h2 id="up-h">2027 Endorsed Pistol Events</h2>
+          <p>Shooting Australia's confirmed 2027 Domestic Endorsed Event Series for Pistol. Select any qualifying pathway badge to view Shooting Australia's selection criteria.</p>
+        </div>
+
+        <div class="panel-card up-controls-card">
+          <div class="up-controls">
+            <div class="field">
+              <span class="lbl" id="up-tier-lbl">Tier</span>
+              <div class="seg" id="up-tier-seg" role="group" aria-labelledby="up-tier-lbl">
+                <button type="button" data-tier="all" aria-pressed="true">All tiers (8)</button>
+                <button type="button" data-tier="1" aria-pressed="false">Tier 1 (4)</button>
+                <button type="button" data-tier="2" aria-pressed="false">Tier 2 (4)</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="up-state-lbl">State</span>
+              <div class="seg" id="up-state-seg" role="group" aria-labelledby="up-state-lbl">
+                <button type="button" data-state="all" aria-pressed="true">All</button>
+                <button type="button" data-state="NSW" aria-pressed="false">NSW</button>
+                <button type="button" data-state="QLD" aria-pressed="false">QLD</button>
+                <button type="button" data-state="VIC" aria-pressed="false">VIC</button>
+                <button type="button" data-state="WA" aria-pressed="false">WA</button>
+              </div>
+            </div>
+            <label class="check up-open-check"><input type="checkbox" id="up-open-only"> Entries open only</label>
+          </div>
+          <div class="up-count-bar"><span id="up-count"></span><button type="button" class="link-arrow" data-view="criteria">Shooting Australia Selection Criteria <span aria-hidden="true">→</span></button></div>
+        </div>
+
+        <div class="up-list" id="up-list"></div>
+        <p class="empty" id="up-empty" hidden>No 2027 endorsed events match those filters.</p>
+
+        <div class="up-footnote" id="up-footnote"></div>
+      </div>
+    </section>
+
+    <!-- ============ SELECTION CRITERIA ============ -->
+    <section class="view" id="view-criteria" hidden aria-labelledby="cr-h">
+      <div class="wrap">
+        <div class="cr-notice" id="cr-notice"></div>
+
+        <div class="section-h">
+          <h2 id="cr-h">Shooting Australia Selection Pathways</h2>
+          <p>National Teams, World Cups, World Championships, Oceania Championships &amp; Olympic Games — Shooting Australia pathways only.</p>
+        </div>
+
+        <div class="cr-pills" id="cr-pills" role="group" aria-label="Jump to pathway"></div>
+
+        <div class="cr-grid" id="cr-grid"></div>
+
+        <p class="fineprint" id="cr-disclaimer">Quick-reference summaries only. Selection rules, performance windows, and Minimum Performance Standards (MPS) are governed exclusively by Shooting Australia's official published policy documents linked on each card above.</p>
       </div>
     </section>
 
@@ -753,7 +1010,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         </div>
         <div class="footer-text">
           <p id="foot-src"></p>
-          <p>Aussie Target Shooters is an independent community results site and is not affiliated with Shooting Australia, the Australian Olympic Committee or the ISSF. Scores are qualification scores as published by Shooting Australia.</p>
+          <p>Aussie Target Shooters is an independent community results site and is not affiliated with Shooting Australia, the Australian Olympic Committee or the ISSF. Scores are qualification scores as published by Shooting Australia. This site is a work in progress — community feedback, entry forms and feature ideas are welcome via the Aussie Target Shooters Facebook page.</p>
         </div>
       </div>
     </footer>
@@ -766,6 +1023,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 (function () {
   "use strict";
   var D = window.ATS_DATA;
+  var P = window.ATS_PATHWAYS || { meta: {}, upcomingEvents: [], criteriaPathways: [] };
   var $ = function (id) { return document.getElementById(id); };
   if (!D) { $("app-main").innerHTML = '<p class="empty">Results data could not be loaded.</p>'; return; }
 
@@ -795,7 +1053,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   PROFILES.forEach(function (p) { (shooterProfiles[p.ni] = shooterProfiles[p.ni] || []).push(p); });
 
   var state = { view: "rankings", q: "", ev: "all", year: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
-                comp: null, compEv: null, aq: "", asort: "name", athShown: ATH_PAGE };
+                comp: null, compEv: null, aq: "", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
   var profNi = null, profEi = null, profFrom = "rankings";
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -823,6 +1081,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     overview: ["Australian domestic ISSF pistol", "Overview", ""],
     rankings: ["Domestic rankings", "Rankings", ""],
     highscores: ["Domestic high scores", "High Scores", ""],
+    upcoming: ["2027 Shooting Australia Endorsed Series", "Upcoming Events", "Confirmed 2027 domestic endorsed pistol events, host entry forms & qualifying pathways."],
+    criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic pathways — Shooting Australia policies only."],
     competitions: ["Events &amp; results", "Competitions", "Every domestic competition in the dataset, with ranked qualification results."],
     athletes: ["Athlete database", "Athletes", "Search every shooter in the Australian domestic pistol dataset."]
   };
@@ -868,7 +1128,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       '<optgroup label="Olympic pistol events">' + PRIMARY.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" +
       (REST.length ? '<optgroup label="More pistol events">' + REST.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" : "");
     $("disc-select").value = state.ev;
-    $("discbar").hidden = state.view === "profile" || state.view === "competitions";
+    $("discbar").hidden = state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria";
   }
 
   /* ---------- overview ---------- */
@@ -1248,8 +1508,198 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     return s;
   }
 
+
+  /* ---------- upcoming events & selection criteria ---------- */
+  var PW_MAP = {};
+  (P.criteriaPathways || []).forEach(function (pw) { PW_MAP[pw.id] = pw; });
+
+  function findPastComp(keywords) {
+    if (!keywords || !keywords.length) return null;
+    for (var k = 0; k < keywords.length; k++) {
+      var kw = keywords[k].toLowerCase();
+      for (var i = COMPS.length - 1; i >= 0; i--) {
+        if (COMPS[i].name.toLowerCase().indexOf(kw) >= 0) return COMPS[i];
+      }
+    }
+    return null;
+  }
+
+  function firstEventForComp(ci) {
+    for (var ei = 0; ei < EV.length; ei++) {
+      if (byComp[ci + "|" + ei] && byComp[ci + "|" + ei].length) return ei;
+    }
+    return 0;
+  }
+
+  function renderUpCallout() {
+    var box = $("up-callout");
+    if (!box) return;
+    var evs = P.upcomingEvents || [];
+    var openN = evs.filter(function (e) { return e.entryStatus === "open"; }).length;
+    var t1N = evs.filter(function (e) { return e.tier === 1; }).length;
+    box.innerHTML =
+      '<div class="up-callout-main">' +
+        '<span class="up-callout-k">2027 Season &amp; Pathways</span>' +
+        '<span class="up-callout-t">' + evs.length + ' Confirmed 2027 Endorsed Pistol Events (' + t1N + ' Tier 1 · ' + (evs.length - t1N) + ' Tier 2)</span>' +
+        '<span class="up-callout-d">' + (openN ? openN + ' entry form open now · ' : '') + 'All host entry portals and Shooting Australia selection criteria in one place.</span>' +
+      '</div>' +
+      '<div class="up-callout-actions">' +
+        '<button type="button" class="btn-au gold" data-view="upcoming">2027 Events &amp; Entry Forms <span aria-hidden="true">→</span></button>' +
+        '<button type="button" class="btn-au ghost" data-view="criteria">Selection Criteria <span aria-hidden="true">→</span></button>' +
+      '</div>';
+  }
+
+  function renderEntryHub() {
+    var evs = P.upcomingEvents || [];
+    var openN = evs.filter(function (e) { return e.entryStatus === "open"; }).length;
+    $("eh-summary").textContent = openN + " of " + evs.length + " open · " + (evs.length - openN) + " TBC";
+    $("eh-tbody").innerHTML = evs.map(function (ev) {
+      var isOpen = ev.entryStatus === "open";
+      var linksHtml = (ev.entryLinks || []).map(function (lk, idx) {
+        var cls = isOpen ? (idx === 0 ? "eh-link gold" : "eh-link primary") : "eh-link";
+        var dlAttr = lk.download ? ' download' : '';
+        return '<a class="' + cls + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener"' + dlAttr + '>' + esc(lk.label) + (lk.download ? ' ↓' : ' ↗') + '</a>';
+      }).join("");
+      return '<tr class="' + (isOpen ? "is-open" : "") + '">' +
+        '<td><strong>' + esc(ev.dates) + '</strong></td>' +
+        '<td><strong>' + esc(ev.name) + '</strong> <span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + '</span></td>' +
+        '<td class="hide-sm">' + esc(ev.host) + '</td>' +
+        '<td><span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' + (ev.closingDate ? '<div style="font-size:.72rem;color:#526158;margin-top:2px">Closes ' + esc(ev.closingDate) + '</div>' : '') + '</td>' +
+        '<td><div class="eh-links">' + linksHtml + '</div></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function renderUpcoming() {
+    renderEntryHub();
+    document.querySelectorAll("#up-tier-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.tier === state.upTier));
+    });
+    document.querySelectorAll("#up-state-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.state === state.upState));
+    });
+    $("up-open-only").checked = state.upOpenOnly;
+
+    var evs = (P.upcomingEvents || []).filter(function (ev) {
+      if (state.upTier !== "all" && String(ev.tier) !== state.upTier) return false;
+      if (state.upState !== "all" && ev.state !== state.upState) return false;
+      if (state.upOpenOnly && ev.entryStatus !== "open") return false;
+      return true;
+    });
+
+    $("up-count").textContent = "Showing " + evs.length + " of " + (P.upcomingEvents || []).length + " endorsed 2027 pistol events";
+    $("up-empty").hidden = evs.length > 0;
+
+    $("up-list").innerHTML = evs.map(function (ev) {
+      var isOpen = ev.entryStatus === "open";
+      var past = findPastComp(ev.pastKeywords);
+      var pwHtml = (ev.pathways || []).map(function (pid) {
+        var pw = PW_MAP[pid];
+        if (!pw) return "";
+        return '<button type="button" class="pw-chip" data-jump-criteria="' + esc(pid) + '">' + esc(pw.shortTitle) + ' →</button>';
+      }).join("");
+      var linksHtml = (ev.entryLinks || []).map(function (lk, idx) {
+        var cls = isOpen ? (idx === 0 ? "btn-au gold" : "btn-au") : "btn-au ghost";
+        var dlAttr = lk.download ? ' download' : '';
+        return '<a class="' + cls + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener"' + dlAttr + '>' + esc(lk.label) + (lk.download ? ' ↓' : ' ↗') + '</a>';
+      }).join("");
+
+      return '<article class="up-card tier-' + ev.tier + '">' +
+        '<div class="up-datebox" aria-label="' + esc(ev.dates) + '">' +
+          '<span class="up-month">' + esc(ev.monthShort) + '</span>' +
+          '<span class="up-day">' + esc(ev.dayBadge) + '</span>' +
+          '<span class="up-yr">2027</span>' +
+        '</div>' +
+        '<div class="up-main">' +
+          '<div class="up-toprow">' +
+            '<span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + (ev.tier === 1 ? " · National Team Selection" : " · Performance / APS") + '</span>' +
+            '<span class="state-pill">' + esc(ev.state) + '</span>' +
+            '<span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' +
+          '</div>' +
+          '<h3 class="up-title">' + esc(ev.name) + '</h3>' +
+          '<div class="up-meta">' +
+            '<span><strong>Dates:</strong> ' + esc(ev.dates) + '</span>' +
+            '<span><strong>Venue:</strong> ' + esc(ev.venue) + ', ' + esc(ev.state) + '</span>' +
+            '<span><strong>Host:</strong> ' + esc(ev.host) + '</span>' +
+          '</div>' +
+          (ev.selectionNote ? '<p class="up-selnote">' + esc(ev.selectionNote) + '</p>' : '') +
+          '<div class="up-pathways"><span class="up-pw-lbl">Pathways:</span>' + pwHtml + '</div>' +
+        '</div>' +
+        '<div class="up-actions">' +
+          linksHtml +
+          '<span class="up-entrynote">' + esc(ev.entryNote) + '</span>' +
+          (past ? '<button type="button" class="link-arrow up-past" data-comp="' + past.i + '" data-ei="' + firstEventForComp(past.i) + '">Past results (' + esc(past.name) + ') <span aria-hidden="true">→</span></button>' : '') +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    var meta = P.meta || {};
+    $("up-footnote").innerHTML =
+      '<div><strong>' + esc(meta.octoberFootnote || "*October Endorsed Events to be confirmed early in 2027.") + '</strong><br>' +
+      '<span>Source: ' + esc(meta.calendarSource || "Shooting Australia 2027 Endorsed Events announcement (19 Nov 2026)") + ' · Verified ' + esc(meta.lastVerified || "20 Dec 2026") + '</span></div>' +
+      '<div><a href="' + esc(meta.handbookUrl || "#") + '" target="_blank" rel="noopener">2027 Endorsed Event Handbook (PDF) ↗</a></div>';
+  }
+
+  function renderCriteria(focusId) {
+    var meta = P.meta || {};
+    $("cr-notice").innerHTML =
+      '<div>' +
+        '<h3>Shooting Australia Pathways Only · 2027 Selection Criteria TBC</h3>' +
+        '<p>Shooting Australia has not yet published 2027 competition selection criteria. Each pathway below summarises Shooting Australia\u2019s most recent published cycle (2025/2026 policies &amp; Paris 2024 Olympic baseline) alongside the published 2027 Endorsed Event Series Handbook. State-association selection rules are intentionally excluded.</p>' +
+      '</div>' +
+      '<a class="btn-au gold" href="' + esc(meta.criteriaHubUrl || "https://shootingaustralia.org/high-performance/") + '" target="_blank" rel="noopener">Official SA Selection Hub ↗</a>';
+
+    var list = P.criteriaPathways || [];
+    $("cr-pills").innerHTML =
+      '<button type="button" data-cr="all" aria-pressed="' + (state.crFilter === "all") + '">All pathways (' + list.length + ')</button>' +
+      list.map(function (pw) {
+        return '<button type="button" data-cr="' + esc(pw.id) + '" aria-pressed="' + (state.crFilter === pw.id) + '">' + esc(pw.shortTitle) + '</button>';
+      }).join("");
+
+    var shown = state.crFilter === "all" ? list : list.filter(function (pw) { return pw.id === state.crFilter; });
+
+    $("cr-grid").innerHTML = shown.map(function (pw) {
+      var mpsHtml = "";
+      if (pw.mpsTable && pw.mpsTable.length) {
+        mpsHtml = '<div class="mps-box"><div class="mps-cap">' + esc(pw.mpsCaption || "Reference Pistol MPS") + '</div>' +
+          '<div class="tbl-wrap"><table class="mps-tbl"><thead><tr>' +
+            '<th>Age Group</th><th>Men 10m AP</th><th>Men 25m RFP</th><th>Women 10m AP</th><th>Women 25m P</th>' +
+          '</tr></thead><tbody>' +
+          pw.mpsTable.map(function (r) {
+            return '<tr><td>' + esc(r.group) + '</td><td>' + esc(r.m10) + '</td><td>' + esc(r.m25rf) + '</td><td>' + esc(r.w10) + '</td><td>' + esc(r.w25p) + '</td></tr>';
+          }).join("") +
+          '</tbody></table></div></div>';
+      }
+      var linksHtml = (pw.links || []).map(function (lk, idx) {
+        return '<a class="eh-link' + (idx === 0 ? " primary" : "") + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener">' + esc(lk.label) + ' ↗</a>';
+      }).join("");
+      return '<article class="cr-card ' + (pw.statusKind === "published" ? "is-published" : "") + '" id="cr-' + esc(pw.id) + '">' +
+        '<div class="cr-card-head">' +
+          '<h3>' + esc(pw.title) + '</h3>' +
+          '<span class="cr-status ' + esc(pw.statusKind || "previous") + '">' + esc(pw.status) + '</span>' +
+        '</div>' +
+        '<p class="cr-summary">' + esc(pw.summary) + '</p>' +
+        '<ul class="cr-bullets">' + (pw.bullets || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>' +
+        mpsHtml +
+        '<div class="cr-foot">' +
+          '<div class="cr-links">' + linksHtml + '</div>' +
+          '<button type="button" class="link-arrow" data-jump-upcoming="' + esc(pw.eventsFilter || "all") + '">' + esc(pw.eventsCta || "View 2027 events") + ' <span aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    if (focusId) {
+      var el = $("cr-" + focusId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("is-flash");
+        setTimeout(function () { el.classList.remove("is-flash"); }, 1800);
+      }
+    }
+  }
+
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "competitions", "athletes", "profile"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile"];
   function setView(v, keepHash) {
     state.view = v;
     VIEWS.forEach(function (x) { $("view-" + x).hidden = x !== v; });
@@ -1263,6 +1713,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     if (v === "profile") renderProfile();
     if (v === "overview") renderOverview();
     if (v === "highscores") renderHighScores();
+    if (v === "upcoming") renderUpcoming();
+    if (v === "criteria") renderCriteria();
     renderHero(); renderPills();
     if (!keepHash && v !== "profile") setHash(v === "rankings" ? "" : "#" + v);
   }
@@ -1314,6 +1766,28 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("comp-prev").addEventListener("click", function () { stepComp(-1); });
     $("comp-next").addEventListener("click", function () { stepComp(1); });
     $("prof-back").addEventListener("click", function () { setView(profFrom === "profile" ? "rankings" : profFrom); window.scrollTo(0, 0); });
+    $("eh-toggle").addEventListener("click", function () {
+      var body = $("eh-body");
+      var open = !body.hidden;
+      body.hidden = open;
+      this.setAttribute("aria-expanded", String(!open));
+      this.textContent = open ? "Show directory ▾" : "Hide directory ▴";
+    });
+    $("up-tier-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-tier]"); if (!b) return;
+      state.upTier = b.dataset.tier; renderUpcoming();
+    });
+    $("up-state-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-state]"); if (!b) return;
+      state.upState = b.dataset.state; renderUpcoming();
+    });
+    $("up-open-only").addEventListener("change", function () {
+      state.upOpenOnly = this.checked; renderUpcoming();
+    });
+    $("cr-pills").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-cr]"); if (!b) return;
+      state.crFilter = b.dataset.cr; renderCriteria();
+    });
 
     document.addEventListener("click", function (ev) {
       var d = ev.target.closest("button[data-disc]");
@@ -1325,6 +1799,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       }
       var c = ev.target.closest("[data-comp]");
       if (c) { state.comp = +c.dataset.comp; state.compEv = +c.dataset.ei; $("comp-sel").value = String(state.comp); fillCompEvents(); setView("competitions"); window.scrollTo(0, 0); return; }
+      var jc = ev.target.closest("[data-jump-criteria]");
+      if (jc) { state.crFilter = "all"; setView("criteria"); renderCriteria(jc.dataset.jumpCriteria); return; }
+      var ju = ev.target.closest("[data-jump-upcoming]");
+      if (ju) { state.upTier = ju.dataset.jumpUpcoming || "all"; state.upState = "all"; state.upOpenOnly = false; setView("upcoming"); window.scrollTo(0, 0); return; }
+      var dv = ev.target.closest("#up-callout [data-view]");
+      if (dv) { setView(dv.dataset.view); window.scrollTo(0, 0); return; }
       var t = ev.target.closest("#prof-evtabs button[data-ei]");
       if (t) { profEi = +t.dataset.ei; renderProfile(); }
     });
@@ -1336,7 +1816,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     if (h.indexOf("#shooter=") === 0) {
       var name = decodeURIComponent(h.slice(9)), ni = NAMES.indexOf(name);
       if (ni >= 0) { if (!(state.view === "profile" && profNi === ni)) openShooter(ni, null); }
-    } else if (h === "#competitions" || h === "#overview" || h === "#athletes" || h === "#rankings" || h === "#highscores") setView(h.slice(1), true);
+    } else if (h === "#competitions" || h === "#overview" || h === "#athletes" || h === "#rankings" || h === "#highscores" || h === "#upcoming" || h === "#criteria") setView(h.slice(1), true);
     else if (state.view === "profile") setView(profFrom === "profile" ? "rankings" : profFrom, true);
   }
 
