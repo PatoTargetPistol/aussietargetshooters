@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aussie Target Shooters — Australian Domestic ISSF Pistol Results</title>
-<meta name="description" content="Explore Australian domestic ISSF pistol results: 878 shooters, 7,225 scores from 38 meets (2025–2026). Search shooters, compare APS rankings and browse every competition.">
+<title>Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)</title>
+<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 878 shooters, 7,225 scores from 38 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="theme-color" content="#004D2C">
 <link rel="canonical" href="https://aussietargetshooters.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aussie Target Shooters">
-<meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF Pistol Results">
-<meta property="og:description" content="Explore Australian domestic ISSF pistol results: 878 shooters, 7,225 scores from 38 meets (2025–2026). Search shooters, compare APS rankings and browse every competition.">
+<meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
+<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 878 shooters, 7,225 scores from 38 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
 <meta property="og:image" content="https://aussietargetshooters.com.au/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aussie Target Shooters — Australian Domestic ISSF Pistol Results">
+<meta property="og:image:alt" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF Pistol Results">
-<meta name="twitter:description" content="Explore Australian domestic ISSF pistol results: 878 shooters, 7,225 scores from 38 meets (2025–2026). Search shooters, compare APS rankings and browse every competition.">
+<meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
+<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 878 shooters, 7,225 scores from 38 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="twitter:image" content="https://aussietargetshooters.com.au/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -637,6 +637,70 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   .eh-link{white-space:normal;line-height:1.25}
   .cr-links{width:100%}
 }
+
+/* === MULTI-DISCIPLINE SWITCHER & CATEGORY FILTERS === */
+.sportbar{background:#082d1c;border-bottom:1px solid rgba(255,205,0,.3)}
+.sportbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.sportbar-label{color:rgba(255,255,255,.68);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;flex:none}
+.sport-tabs{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.sport-tabs button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.86);font:inherit;font-size:.82rem;font-weight:800;letter-spacing:.02em;padding:7px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+.sport-tabs button:hover{color:#fff;background:rgba(255,255,255,.09)}
+.sport-tabs button[aria-selected="true"]{background:var(--gold);color:#082d1c;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.sp-badge{font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.14);color:#e6f4ec;line-height:1.2}
+.sport-tabs button[aria-selected="true"] .sp-badge{background:rgba(8,45,28,.14);color:#082d1c}
+.sp-badge.syncing{background:rgba(255,205,0,.18);color:#FFCD00}
+.sport-tabs button[aria-selected="true"] .sp-badge.syncing{background:rgba(8,45,28,.16);color:#082d1c}
+.sportbar-note{color:rgba(255,255,255,.68);font-size:.74rem;font-weight:700;letter-spacing:.04em;margin-left:auto}
+
+/* Event + Category rows inside discbar */
+.discbar-inner{flex-direction:column;align-items:stretch;gap:9px;padding-top:11px;padding-bottom:11px}
+.discbar-row,.catbar-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.catbar-row{padding-top:7px;border-top:1px solid rgba(255,255,255,.11)}
+.cat-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cat-pills button{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(255,255,255,.88);font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.03em;padding:5px 12px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.cat-pills button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,205,0,.55)}
+.cat-pills button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#082d1c}
+
+/* Inline category tags in tables */
+.cat-tag{display:inline-block;margin-left:6px;font-size:.63rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;vertical-align:middle;line-height:1.45}
+.cat-tag.para{background:#e7f4ee;color:#005a34;border:1px solid #b5dcc8}
+.cat-tag.junior{background:#fff6d6;color:#7a5600;border:1px solid #f0d57a}
+
+/* Discipline syncing state card */
+.sync-card{padding:32px 28px;border-top:4px solid var(--gold);background:#fff}
+.sync-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sync-kicker{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a5600;background:#fff6d6;border:1px solid #f0d57a;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#d49b00;display:inline-block}
+.sync-card h2{margin:0 0 8px;font-size:1.5rem;color:var(--green-ink);letter-spacing:-.02em}
+.sync-lead{margin:0 0 20px;color:var(--muted);font-size:.96rem;line-height:1.55;max-width:68ch}
+.sync-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.sync-chip{font-size:.78rem;font-weight:700;color:var(--green-ink);background:#eef6f1;border:1px solid #cde2d6;padding:5px 11px;border-radius:8px}
+.sync-chip.para{background:#fff9e2;border-color:#edd780;color:#684a00}
+.sync-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.sync-btn{appearance:none;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-size:.84rem;font-weight:800;padding:9px 16px;border-radius:8px;cursor:pointer;transition:background .15s}
+.sync-btn:hover{background:var(--green-deep)}
+.sync-btn.secondary{background:#fff;color:var(--green-ink);border-color:var(--line)}
+.sync-btn.secondary:hover{background:#f3f7f4;border-color:var(--green)}
+
+/* Extra event pill colors for Rifle & Shotgun */
+.ev-pill.ev-M10AR,.ev-pill.ev-M50R3P,.ev-pill.ev-MTR,.ev-pill.ev-MSK{background:#e6f3ec;color:#005330}
+.ev-pill.ev-W10AR,.ev-pill.ev-W50R3P,.ev-pill.ev-WTR,.ev-pill.ev-WSK{background:#fff4d1;color:#7a5600}
+.ev-pill.ev-AP10SH1,.ev-pill.ev-P50P4,.ev-pill.ev-AR10SH1,.ev-pill.ev-AR10SH2,.ev-pill.ev-R50SH1,.ev-pill.ev-PT1,.ev-pill.ev-PT2,.ev-pill.ev-PT3,.ev-pill.ev-PTSG{background:#e8f0fe;color:#1a4b8c}
+
+@media (max-width:760px){
+  .sportbar-inner{justify-content:center;gap:8px;padding-top:8px;padding-bottom:8px}
+  .sportbar-label,.sportbar-note{display:none}
+  .sport-tabs{width:100%;justify-content:space-between}
+  .sport-tabs button{flex:1;justify-content:center;padding:7px 8px;font-size:.78rem;gap:5px}
+  .sp-badge{font-size:.6rem;padding:1px 5px}
+  .discbar-inner{flex-direction:column;align-items:stretch;gap:8px}
+  .discbar-row{width:100%;flex-wrap:nowrap}
+  .catbar-row{padding-top:6px;gap:8px}
+  .catbar-row .discbar-label{display:none}
+  .cat-pills{width:100%;gap:5px}
+  .cat-pills button{flex:1;text-align:center;padding:5px 6px;font-size:.72rem}
+  .sync-card{padding:22px 18px}
+}
 </style>
 </head>
 <body>
@@ -661,6 +725,19 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       </nav>
     </div>
   </header>
+
+  <!-- top-level discipline switcher: Pistol | Rifle | Shotgun -->
+  <div class="sportbar" id="sportbar">
+    <div class="wrap sportbar-inner">
+      <span class="sportbar-label">Discipline</span>
+      <div class="sport-tabs" id="sport-tabs" role="tablist" aria-label="Shooting discipline">
+        <button type="button" role="tab" data-sport="pistol" aria-selected="true"><span class="sp-name">Pistol</span><span class="sp-badge" id="sp-badge-pistol"></span></button>
+        <button type="button" role="tab" data-sport="rifle" aria-selected="false"><span class="sp-name">Rifle</span><span class="sp-badge" id="sp-badge-rifle"></span></button>
+        <button type="button" role="tab" data-sport="shotgun" aria-selected="false"><span class="sp-name">Shotgun</span><span class="sp-badge" id="sp-badge-shotgun"></span></button>
+      </div>
+      <span class="sportbar-note" id="sportbar-note">Men's · Women's · Para · Junior</span>
+    </div>
+  </div>
 
   <!-- hero -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
@@ -694,7 +771,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     <div class="wrap hero-inner">
       <div class="hero-brand">
         <img class="hero-logo" src="logo-256.png" width="78" height="78" alt="" decoding="async">
-        <div class="hero-wordmark"><strong>Aussie Target<br>Shooters</strong><span>Australian Domestic<br>ISSF Pistol Results</span></div>
+        <div class="hero-wordmark"><strong>Aussie Target<br>Shooters</strong><span>Australian Domestic<br>ISSF &amp; Para Results</span></div>
       </div>
       <div class="hero-title-block" id="hero-default">
         <p class="hero-kicker" id="hero-kicker">Domestic rankings</p>
@@ -708,20 +785,39 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   <!-- discipline selector -->
   <div class="discbar" id="discbar">
     <div class="wrap discbar-inner">
-      <span class="discbar-label">Discipline</span>
-      <div class="disc-pills" id="disc-pills" role="group" aria-label="Discipline"></div>
-      <label class="disc-select-wrap"><span class="sr-only">Choose a pistol event</span><select id="disc-select" class="disc-select" aria-label="Choose a pistol event"></select></label>
+      <div class="discbar-row">
+        <span class="discbar-label">Event</span>
+        <div class="disc-pills" id="disc-pills" role="group" aria-label="Event"></div>
+        <label class="disc-select-wrap"><span class="sr-only">Choose an event</span><select id="disc-select" class="disc-select" aria-label="Choose an event"></select></label>
+      </div>
+      <div class="catbar-row" id="catbar-row">
+        <span class="discbar-label">Category</span>
+        <div class="cat-pills" id="cat-pills" role="group" aria-label="Shooter category">
+          <button type="button" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" data-cat="men" aria-pressed="false">Men's</button>
+          <button type="button" data-cat="women" aria-pressed="false">Women's</button>
+          <button type="button" data-cat="para" aria-pressed="false">Para</button>
+          <button type="button" data-cat="junior" aria-pressed="false">Junior</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="wip-bar" role="note" aria-label="Site status">
     <div class="wrap wip-bar-inner">
       <span class="wip-badge">Work in progress</span>
-      <span class="wip-text">Aussie Target Shooters is actively being built for the Australian pistol community — corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
+      <span class="wip-text">Aussie Target Shooters is actively being built for the Australian Pistol, Rifle &amp; Shotgun community — corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
     </div>
   </div>
 
   <main id="app-main" class="content">
+
+    <!-- ============ DISCIPLINE SYNCING STATE ============ -->
+    <section class="view" id="view-syncing" hidden aria-labelledby="sync-h">
+      <div class="wrap">
+        <div class="panel-card sync-card" id="sync-card"></div>
+      </div>
+    </section>
 
     <!-- ============ OVERVIEW ============ -->
     <section class="view" id="view-overview" hidden>
@@ -729,7 +825,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         <div class="stats" id="stats" aria-label="Dataset overview"></div>
         <button type="button" class="hs-callout" data-view="highscores" id="hs-callout"></button>
         <div class="up-callout" id="up-callout"></div>
-        <div class="section-h"><h2>Discipline leaders</h2><p>Top three shooters in each pistol event: by Shooting Australia APS rank where an APS list is published, otherwise by best domestic qualification score.</p></div>
+        <div class="section-h"><h2 id="ov-leaders-h">Event leaders</h2><p id="ov-leaders-sub">Top three shooters in each event: by Shooting Australia APS rank where an APS list is published, otherwise by best domestic qualification score.</p></div>
         <div class="leaders" id="leaders"></div>
         <div class="two-col">
           <div class="panel-card">
@@ -793,10 +889,10 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         </div>
 
         <div id="hs-all">
-          <div class="section-h"><h2 id="hs-h">Olympic pistol events — high scores</h2><p id="hs-oly-sub"></p></div>
+          <div class="section-h"><h2 id="hs-h">Olympic events — high scores</h2><p id="hs-oly-sub"></p></div>
           <div class="hs-cards" id="hs-cards"></div>
 
-          <div class="section-h"><h2 id="hs-all-h">All pistol events — current high scores</h2><p>One row per pistol event. Season columns show the highest score recorded in each season.</p></div>
+          <div class="section-h"><h2 id="hs-all-h">All events — current high scores</h2><p id="hs-all-sub">One row per event. Season columns show the highest score recorded in each season.</p></div>
           <div class="panel-card table-card">
             <div class="tbl-wrap">
               <table class="rank-tbl hs-tbl" aria-label="High scores by pistol event">
@@ -832,7 +928,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
           <div class="entry-hub-head">
             <div>
               <span class="eh-kicker">All Entry Forms in One Place</span>
-              <h2>2027 Pistol Entry Forms &amp; Host Portals</h2>
+              <h2 id="eh-h">2027 Entry Forms &amp; Host Portals</h2>
             </div>
             <div class="eh-head-right">
               <span class="eh-summary" id="eh-summary"></span>
@@ -858,8 +954,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         </div>
 
         <div class="section-h">
-          <h2 id="up-h">2027 Endorsed Pistol Events</h2>
-          <p>Shooting Australia's confirmed 2027 Domestic Endorsed Event Series for Pistol. Select any qualifying pathway badge to view Shooting Australia's selection criteria.</p>
+          <h2 id="up-h">2027 Endorsed Events</h2>
+          <p id="up-sub">Shooting Australia's confirmed 2027 Domestic Endorsed Event Series. Select any qualifying pathway badge to view Shooting Australia's selection criteria.</p>
         </div>
 
         <div class="panel-card up-controls-card">
@@ -878,6 +974,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
                 <button type="button" data-state="all" aria-pressed="true">All</button>
                 <button type="button" data-state="NSW" aria-pressed="false">NSW</button>
                 <button type="button" data-state="QLD" aria-pressed="false">QLD</button>
+                <button type="button" data-state="SA" aria-pressed="false">SA</button>
                 <button type="button" data-state="VIC" aria-pressed="false">VIC</button>
                 <button type="button" data-state="WA" aria-pressed="false">WA</button>
               </div>
@@ -920,6 +1017,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
           <div class="controls comp-controls">
             <div class="field"><label for="comp-sel">Competition</label><select id="comp-sel"></select></div>
             <div class="field"><label for="comp-ev">Event</label><select id="comp-ev"></select></div>
+            <div class="field"><label for="comp-cat">Category</label><select id="comp-cat"><option value="all">All categories</option><option value="men">Men's</option><option value="women">Women's</option><option value="para">Para</option><option value="junior">Junior</option></select></div>
             <div class="comp-nav">
               <button type="button" class="btn" id="comp-prev" aria-label="Previous competition">‹</button>
               <button type="button" class="btn" id="comp-next" aria-label="Next competition">›</button>
@@ -1006,7 +1104,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       <div class="wrap footer-inner">
         <div class="footer-brand">
           <img class="footer-logo" src="logo-256.png" width="48" height="48" alt="" loading="lazy" decoding="async">
-          <div><strong>Aussie Target Shooters</strong><span>Australian Domestic ISSF Pistol Results</span></div>
+          <div><strong>Aussie Target Shooters</strong><span>Australian Domestic ISSF &amp; Para Results · Pistol · Rifle · Shotgun</span></div>
         </div>
         <div class="footer-text">
           <p id="foot-src"></p>
@@ -1027,34 +1125,132 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   var $ = function (id) { return document.getElementById(id); };
   if (!D) { $("app-main").innerHTML = '<p class="empty">Results data could not be loaded.</p>'; return; }
 
-  var EV = D.events;                       // [{code,name,short}]
-  var EVCODE = EV.map(function (e) { return e.code; });
-  var PILL = { M10AP: "10m Air Pistol Men", W10AP: "10m Air Pistol Women", M25RF: "25m Rapid Fire Pistol Men", W25P: "25m Pistol Women" };
-  var NAMES = D.names;
-  var COMPS = D.competitions.map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], url: c[3] }; });
+  var SPORTS = D.disciplineOrder || ["pistol", "rifle", "shotgun"];
+  var SPORT_LABELS = { pistol: "Pistol", rifle: "Rifle", shotgun: "Shotgun" };
+  var PILL = {
+    M10AP: "10m Air Pistol Men", W10AP: "10m Air Pistol Women", M25RF: "25m Rapid Fire Pistol Men", W25P: "25m Pistol Women",
+    M10AR: "10m Air Rifle Men", W10AR: "10m Air Rifle Women", M50R3P: "50m Rifle 3P Men", W50R3P: "50m Rifle 3P Women",
+    MTR: "Trap Men", WTR: "Trap Women", MSK: "Skeet Men", WSK: "Skeet Women"
+  };
   var PAGE = 50, ATH_PAGE = 60;
+  var SPORT_CACHE = {};
 
-  // profiles: [nameIdx, evIdx, saAps|null, saRank|null, domAps|null, avg, best, n, overallRank]
-  var PROFILES = D.profiles.map(function (p) {
-    return { ni: p[0], ei: p[1], saAps: p[2], saRank: p[3], domAps: p[4], avg: p[5], best: p[6], n: p[7], rank: p[8], name: NAMES[p[0]] };
-  });
-  // entries: [nameIdx, evIdx, compIdx, cat, score]
-  var ENTRIES = D.entries.map(function (e) { return { ni: e[0], ei: e[1], ci: e[2], cat: e[3], v: e[4] }; });
+  function getSportRaw(sp) {
+    if (D.disciplines && D.disciplines[sp]) return D.disciplines[sp];
+    return D;
+  }
+  function getSportBundle(sp) {
+    if (SPORT_CACHE[sp]) return SPORT_CACHE[sp];
+    var raw = getSportRaw(sp);
+    var ev = raw.events || [];
+    var evCode = ev.map(function (e) { return e.code; });
+    var names = raw.names || [];
+    var comps = (raw.competitions || []).map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], url: c[3] }; });
+    var profiles = (raw.profiles || []).map(function (p) {
+      return { ni: p[0], ei: p[1], saAps: p[2], saRank: p[3], domAps: p[4], avg: p[5], best: p[6], n: p[7], rank: p[8], name: names[p[0]] };
+    });
+    var entries = (raw.entries || []).map(function (e) { return { ni: e[0], ei: e[1], ci: e[2], cat: e[3], v: e[4] }; });
+    var bp = {}, bs = {}, bc = {}, spMap = {}, yrs = {};
+    entries.forEach(function (e) {
+      (bp[e.ni + "|" + e.ei] = bp[e.ni + "|" + e.ei] || []).push(e);
+      (bs[e.ni] = bs[e.ni] || []).push(e);
+      (bc[e.ci + "|" + e.ei] = bc[e.ci + "|" + e.ei] || []).push(e);
+    });
+    profiles.forEach(function (p) { (spMap[p.ni] = spMap[p.ni] || []).push(p); });
+    comps.forEach(function (c) { yrs[c.year] = 1; });
+    var prim = ev.filter(function (e) { return e.primary; }).map(function (e) { return e.code; });
+    if (!prim.length) prim = evCode.slice(0, 4);
+    var rest = evCode.filter(function (c) { return prim.indexOf(c) < 0; });
+    SPORT_CACHE[sp] = {
+      raw: raw, meta: raw.meta || {}, status: raw.status || "live", statusNote: raw.statusNote || "",
+      EV: ev, EVCODE: evCode, NAMES: names, COMPS: comps, PROFILES: profiles, ENTRIES: entries,
+      byProfile: bp, byShooter: bs, byComp: bc, shooterProfiles: spMap,
+      PRIMARY: prim, REST: rest, YEARS: Object.keys(yrs).sort()
+    };
+    return SPORT_CACHE[sp];
+  }
 
-  var byProfile = {};   // "ni|ei" -> entries
-  var byShooter = {};   // ni -> entries
-  var byComp = {};      // "ci|ei" -> entries
-  ENTRIES.forEach(function (e) {
-    (byProfile[e.ni + "|" + e.ei] = byProfile[e.ni + "|" + e.ei] || []).push(e);
-    (byShooter[e.ni] = byShooter[e.ni] || []).push(e);
-    (byComp[e.ci + "|" + e.ei] = byComp[e.ci + "|" + e.ei] || []).push(e);
-  });
-  var shooterProfiles = {};
-  PROFILES.forEach(function (p) { (shooterProfiles[p.ni] = shooterProfiles[p.ni] || []).push(p); });
-
-  var state = { view: "rankings", q: "", ev: "all", year: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
-                comp: null, compEv: null, aq: "", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
+  var CUR, EV, EVCODE, NAMES, COMPS, PROFILES, ENTRIES, byProfile, byShooter, byComp, shooterProfiles, PRIMARY, REST, HS_YEARS;
+  var state = { sport: "pistol", view: "rankings", q: "", ev: "all", cat: "all", year: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
+                comp: null, compEv: null, compCat: "all", aq: "", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
   var profNi = null, profEi = null, profFrom = "rankings";
+  var discOpen = false;
+  var hsYear = "all";
+
+  function applySportData(sp) {
+    if (SPORTS.indexOf(sp) === -1) sp = "pistol";
+    state.sport = sp;
+    CUR = getSportBundle(sp);
+    EV = CUR.EV; EVCODE = CUR.EVCODE; NAMES = CUR.NAMES; COMPS = CUR.COMPS;
+    PROFILES = CUR.PROFILES; ENTRIES = CUR.ENTRIES;
+    byProfile = CUR.byProfile; byShooter = CUR.byShooter; byComp = CUR.byComp; shooterProfiles = CUR.shooterProfiles;
+    PRIMARY = CUR.PRIMARY; REST = CUR.REST; HS_YEARS = CUR.YEARS;
+    // Rebuild year buttons for Rankings and High Scores
+    var ySeg = $("year-seg");
+    if (ySeg) {
+      ySeg.innerHTML = '<button type="button" data-year="all" aria-pressed="' + (state.year === "all") + '">All</button>' +
+        HS_YEARS.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="' + (state.year === y) + '">' + y + "</button>"; }).join("");
+    }
+    var hsSeg = $("hs-year-seg");
+    if (hsSeg) {
+      hsSeg.innerHTML = '<button type="button" data-year="all" aria-pressed="' + (hsYear === "all") + '">All years</button>' +
+        HS_YEARS.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="' + (hsYear === y) + '">' + y + "</button>"; }).join("");
+    }
+    renderSportBar();
+  }
+
+  function renderSportBar() {
+    SPORTS.forEach(function (sp) {
+      var b = getSportBundle(sp);
+      var badge = $("sp-badge-" + sp);
+      if (badge) {
+        if (b.status === "live") {
+          badge.textContent = b.meta.totalShooters.toLocaleString("en-AU");
+          badge.classList.remove("syncing");
+        } else {
+          badge.textContent = "Syncing";
+          badge.classList.add("syncing");
+        }
+      }
+    });
+    document.querySelectorAll("#sport-tabs button").forEach(function (btn) {
+      btn.setAttribute("aria-selected", String(btn.dataset.sport === state.sport));
+    });
+  }
+
+  function isParaEntry(e) {
+    var ev = EV[e.ei] || {};
+    return !!(ev.para || /SH1|SH2|WSPS|P[1-4]|PT[1-3]|R[1-9]|SRest|Para/i.test(e.cat || ""));
+  }
+  function isJuniorEntry(e) {
+    var ev = EV[e.ei] || {};
+    return /Junior|Youth|Jnr/i.test(e.cat || "") || /Junior|Youth/i.test(ev.name || "");
+  }
+  function entryMatchesCat(e, cat) {
+    if (!cat || cat === "all") return true;
+    var ev = EV[e.ei] || {};
+    if (cat === "para") return isParaEntry(e);
+    if (cat === "junior") return isJuniorEntry(e);
+    if (cat === "men") return e.cat === "Men" || ev.category === "men";
+    if (cat === "women") return e.cat === "Women" || ev.category === "women";
+    return true;
+  }
+  function profileCatBadges(ni, ei) {
+    var es = byProfile[ni + "|" + ei] || [];
+    var hasPara = es.some(isParaEntry);
+    var hasJr = es.some(isJuniorEntry);
+    return (hasPara ? '<span class="cat-tag para">Para</span>' : "") + (hasJr ? '<span class="cat-tag junior">Junior</span>' : "");
+  }
+  function entryCatBadges(e) {
+    return (isParaEntry(e) ? '<span class="cat-tag para">Para</span>' : "") + (isJuniorEntry(e) ? '<span class="cat-tag junior">Junior</span>' : "");
+  }
+  function sportLabel() { return SPORT_LABELS[state.sport] || "Pistol"; }
+  function sportUpcomingEvents() {
+    return (P.upcomingEvents || []).filter(function (ev) {
+      var ds = ev.disciplines || ["pistol"];
+      return ds.indexOf(state.sport) >= 0;
+    });
+  }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt1(v) { return v == null ? '<span class="na">—</span>' : Number(v).toFixed(1); }
@@ -1077,39 +1273,65 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   function setHash(h) { if (history.replaceState) history.replaceState(null, "", h || location.pathname + location.search); }
 
   /* ---------- hero ---------- */
-  var HERO = {
-    overview: ["Australian domestic ISSF pistol", "Overview", ""],
-    rankings: ["Domestic rankings", "Rankings", ""],
-    highscores: ["Domestic high scores", "High Scores", ""],
-    upcoming: ["2027 Shooting Australia Endorsed Series", "Upcoming Events", "Confirmed 2027 domestic endorsed pistol events, host entry forms & qualifying pathways."],
-    criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic pathways — Shooting Australia policies only."],
-    competitions: ["Events &amp; results", "Competitions", "Every domestic competition in the dataset, with ranked qualification results."],
-    athletes: ["Athlete database", "Athletes", "Search every shooter in the Australian domestic pistol dataset."]
-  };
   function renderHero() {
-    var ath = state.view === "profile";
+    var ath = state.view === "profile" && CUR.status === "live";
     $("hero-default").hidden = ath;
     $("hero-athlete").hidden = !ath;
     if (ath) return;
+    var sl = sportLabel(), sLo = sl.toLowerCase();
+    var m = CUR.meta;
+    var HERO = {
+      overview: ["Australian domestic ISSF &amp; Para " + sLo, sl + " Overview", ""],
+      rankings: ["Domestic " + sLo + " rankings", sl + " Rankings", ""],
+      highscores: ["Domestic " + sLo + " high scores", sl + " High Scores", ""],
+      upcoming: ["2027 Shooting Australia Endorsed Series", "2027 " + sl + " Events", "Confirmed 2027 domestic endorsed " + sLo + " events, host entry forms & qualifying pathways."],
+      criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic/Paralympic pathways — Shooting Australia policies only."],
+      competitions: [sl + " events &amp; results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
+      athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."]
+    };
     var h = HERO[state.view] || HERO.rankings;
-    var m = D.meta;
     $("hero-kicker").innerHTML = h[0];
     $("hero-title").textContent = h[1];
     var sub = h[2];
-    if (state.view === "rankings") sub = (state.ev === "all" ? "All pistol events" : evName(EVCODE.indexOf(state.ev))) +
-      (m.sourceUpdatedLabel ? " · Source updated " + m.sourceUpdatedLabel : "");
-    if (state.view === "highscores") sub = (state.ev === "all" ? "All pistol events" : evName(EVCODE.indexOf(state.ev))) +
-      " · Highest domestic qualification scores in this dataset, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
-    if (state.view === "overview") sub = m.totalShooters.toLocaleString("en-AU") + " shooters · " + m.totalEntries.toLocaleString("en-AU") +
-      " scores · " + m.totalMeets + " domestic meets, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
+    if (CUR.status === "syncing" && state.view !== "upcoming" && state.view !== "criteria") {
+      sub = sl + " 2024–2026 domestic ISSF & WSPS Para results are currently being compiled and synced.";
+    } else {
+      var catLbl = { all: "", men: " · Men's", women: " · Women's", para: " · Para", junior: " · Junior" }[state.cat] || "";
+      if (state.view === "rankings") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
+        (m.sourceUpdatedLabel ? " · Source updated " + m.sourceUpdatedLabel : "");
+      if (state.view === "highscores") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
+        " · Highest domestic qualification scores in this dataset, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
+      if (state.view === "overview") sub = m.totalShooters.toLocaleString("en-AU") + " shooters · " + m.totalEntries.toLocaleString("en-AU") +
+        " scores · " + m.totalMeets + " domestic meets, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
+    }
     $("hero-sub").textContent = sub;
   }
 
-  /* ---------- discipline pills ---------- */
-  // Four primary Olympic pistol events are shown up front; the remaining events sit behind a "more events" toggle.
-  var PRIMARY = ["M10AP", "W10AP", "M25RF", "W25P"].filter(function (c) { return EVCODE.indexOf(c) >= 0; });
-  var REST = EVCODE.filter(function (c) { return PRIMARY.indexOf(c) < 0; });
-  var discOpen = false;
+  function renderSyncCard() {
+    var box = $("sync-card");
+    if (!box) return;
+    var sl = sportLabel();
+    var upCount = sportUpcomingEvents().length;
+    var pistolShooters = getSportBundle("pistol").meta.totalShooters || 878;
+    var chips = [
+      '<span class="sync-chip">Men\'s ISSF</span>',
+      '<span class="sync-chip">Women\'s ISSF</span>',
+      '<span class="sync-chip para">Para / WSPS</span>',
+      '<span class="sync-chip">Junior &amp; Youth</span>'
+    ].concat(EV.map(function (e) {
+      return '<span class="sync-chip' + (e.para ? " para" : "") + '">' + esc(e.name) + "</span>";
+    })).join("");
+    box.innerHTML =
+      '<span class="sync-kicker"><i class="sync-dot" aria-hidden="true"></i> Syncing 2024–2026 Domestic Results</span>' +
+      '<h2 id="sync-h">' + esc(sl) + ' 2024–2026 results are being compiled</h2>' +
+      '<p class="sync-lead">' + esc(CUR.statusNote) + ' Rankings, high scores, competition logs and athlete profiles will appear here automatically as soon as the sync finishes.</p>' +
+      '<div class="sync-chips">' + chips + '</div>' +
+      '<div class="sync-actions">' +
+        '<button type="button" class="sync-btn" data-view="upcoming">2027 ' + esc(sl) + ' Upcoming Events (' + upCount + ') →</button>' +
+        '<button type="button" class="sync-btn secondary" data-view="criteria">Selection Criteria →</button>' +
+        '<button type="button" class="sync-btn secondary" data-switch-sport="pistol">Switch to Pistol (' + pistolShooters.toLocaleString("en-AU") + ' shooters live)</button>' +
+      '</div>';
+  }
   function evLabel(code) { var i = EVCODE.indexOf(code); return PILL[code] || (i >= 0 ? EV[i].name : code); }
   function renderPills() {
     function pill(code, label, extra) {
@@ -1124,21 +1346,25 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         (discOpen ? 'Fewer events <span aria-hidden="true">▴</span>' : '+ ' + (REST.length - (!discOpen && selRest ? 1 : 0)) + ' more events <span aria-hidden="true">▾</span>') + "</button>";
     }
     $("disc-pills").innerHTML = html;
+    var sLo = sportLabel().toLowerCase();
     $("disc-select").innerHTML = '<option value="all">All events</option>' +
-      '<optgroup label="Olympic pistol events">' + PRIMARY.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" +
-      (REST.length ? '<optgroup label="More pistol events">' + REST.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" : "");
+      '<optgroup label="Olympic ' + sLo + ' events">' + PRIMARY.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" +
+      (REST.length ? '<optgroup label="More ' + sLo + ' &amp; Para events">' + REST.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" : "");
     $("disc-select").value = state.ev;
-    $("discbar").hidden = state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria";
+    document.querySelectorAll("#cat-pills button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat));
+    });
+    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria";
   }
 
   /* ---------- overview ---------- */
   function renderOverview() {
-    var m = D.meta;
+    var m = CUR.meta;
     $("stats").innerHTML =
       stat(m.totalShooters.toLocaleString("en-AU"), "Shooters") +
       stat(m.totalEntries.toLocaleString("en-AU"), "Domestic scores") +
       stat(m.totalMeets.toLocaleString("en-AU"), "Domestic meets") +
-      stat(EV.length, "Pistol events") +
+      stat(EV.length, sportLabel() + " events") +
       '<div class="stat wide"><div class="v">' + esc(m.sourceUpdatedLabel || fmtDate(m.dateMax)) + '</div><div class="l">Source updated</div></div>';
     $("coverage").textContent = m.coverageNote;
 
@@ -1180,9 +1406,13 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (state.ranked && p.saAps == null) return;
       if (q && p.name.toLowerCase().indexOf(q) === -1) return;
       var r = { ni: p.ni, ei: p.ei, name: p.name, saAps: p.saAps, saRank: p.saRank, domAps: p.domAps };
-      if (state.year === "all") { r.best = p.best; r.avg = p.avg; r.n = p.n; }
+      if (state.year === "all" && state.cat === "all") { r.best = p.best; r.avg = p.avg; r.n = p.n; }
       else {
-        var es = (byProfile[p.ni + "|" + p.ei] || []).filter(function (e) { return String(COMPS[e.ci].year) === state.year; });
+        var es = (byProfile[p.ni + "|" + p.ei] || []).filter(function (e) {
+          if (state.year !== "all" && String(COMPS[e.ci].year) !== state.year) return false;
+          if (state.cat !== "all" && !entryMatchesCat(e, state.cat)) return false;
+          return true;
+        });
         if (!es.length) return;
         var vs = es.map(function (e) { return e.v; });
         r.best = Math.max.apply(null, vs); r.avg = r1(vs.reduce(function (a, b) { return a + b; }, 0) / vs.length); r.n = vs.length;
@@ -1261,7 +1491,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       // Rank column: SA APS rank when known (gold/silver/bronze for 1–3), otherwise position in the current list.
       var rk = r.saRank != null ? rankBadge(r.saRank) : '<span class="rk plain" title="Not on the SA APS list — position in this list">' + (start + i + 1) + "</span>";
       return '<tr><td class="pos">' + rk + '</td>' +
-        '<td class="l name"><button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" +
+        '<td class="l name"><button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" + profileCatBadges(r.ni, r.ei) +
         (single ? "" : '<div class="only-sm-pill">' + evPill(r.ei) + "</div>") + "</td>" +
         (single ? "" : '<td class="l hide-sm">' + evPill(r.ei) + "</td>") +
         '<td class="num">' + fmt1(r.saAps) + "</td>" +
@@ -1288,7 +1518,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   function fillCompSelects() {
     var sel = $("comp-sel");
     sel.innerHTML = compList().map(function (c) { return '<option value="' + c.i + '">' + esc(fmtDate(c.date) + " — " + c.name) + "</option>"; }).join("");
-    if (state.comp == null) {
+    if (!COMPS.length) { state.comp = null; state.compEv = null; return; }
+    if (state.comp == null || !COMPS[state.comp]) {
       var main = COMPS.filter(function (c) { return !/\b(junior|P[123])\b/i.test(c.name); });
       state.comp = (main.length ? main[main.length - 1] : COMPS[COMPS.length - 1]).i;
     }
@@ -1316,8 +1547,10 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     return s.map(function (e, i) { if (i === 0 || e.v !== s[i - 1].v) rank = i + 1; return { e: e, rank: rank }; });
   }
   function renderComp() {
+    if (!COMPS.length || state.comp == null || !COMPS[state.comp]) return;
     var c = COMPS[state.comp], ei = state.compEv;
-    var list = byComp[state.comp + "|" + ei] || [];
+    var rawList = byComp[state.comp + "|" + ei] || [];
+    var list = state.compCat === "all" ? rawList : rawList.filter(function (e) { return entryMatchesCat(e, state.compCat); });
     var rows = ranked(list), vs = list.map(function (e) { return e.v; });
     $("comp-kicker").textContent = evName(ei) + " · Qualification results";
     $("comp-title").textContent = c.name;
@@ -1385,6 +1618,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (evf != null && !profs.some(function (p) { return p.ei === evf; })) return;
       if (q && NAMES[ni].toLowerCase().indexOf(q) === -1) return;
       var use = evf != null ? profs.filter(function (p) { return p.ei === evf; }) : profs;
+      if (state.cat !== "all") {
+        use = use.filter(function (p) {
+          return (byProfile[p.ni + "|" + p.ei] || []).some(function (e) { return entryMatchesCat(e, state.cat); });
+        });
+        if (!use.length) return;
+      }
       var bestAps = null, bestRank = null;
       use.forEach(function (p) { if (p.saAps != null && (bestAps == null || p.saAps > bestAps)) bestAps = p.saAps; });
       out.push({ ni: ni, name: NAMES[ni], profs: profs.slice().sort(function (a, b) { return a.ei - b.ei; }),
@@ -1534,13 +1773,13 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   function renderUpCallout() {
     var box = $("up-callout");
     if (!box) return;
-    var evs = P.upcomingEvents || [];
+    var evs = sportUpcomingEvents();
     var openN = evs.filter(function (e) { return e.entryStatus === "open"; }).length;
     var t1N = evs.filter(function (e) { return e.tier === 1; }).length;
     box.innerHTML =
       '<div class="up-callout-main">' +
         '<span class="up-callout-k">2027 Season &amp; Pathways</span>' +
-        '<span class="up-callout-t">' + evs.length + ' Confirmed 2027 Endorsed Pistol Events (' + t1N + ' Tier 1 · ' + (evs.length - t1N) + ' Tier 2)</span>' +
+        '<span class="up-callout-t">' + evs.length + ' Confirmed 2027 Endorsed ' + esc(sportLabel()) + ' Events (' + t1N + ' Tier 1 · ' + (evs.length - t1N) + ' Tier 2)</span>' +
         '<span class="up-callout-d">' + (openN ? openN + ' entry form open now · ' : '') + 'All host entry portals and Shooting Australia selection criteria in one place.</span>' +
       '</div>' +
       '<div class="up-callout-actions">' +
@@ -1550,7 +1789,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
 
   function renderEntryHub() {
-    var evs = P.upcomingEvents || [];
+    var evs = sportUpcomingEvents();
+    if ($("eh-h")) $("eh-h").textContent = "2027 " + sportLabel() + " Entry Forms & Host Portals";
     var openN = evs.filter(function (e) { return e.entryStatus === "open"; }).length;
     $("eh-summary").textContent = openN + " of " + evs.length + " open · " + (evs.length - openN) + " TBC";
     $("eh-tbody").innerHTML = evs.map(function (ev) {
@@ -1580,14 +1820,24 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     });
     $("up-open-only").checked = state.upOpenOnly;
 
-    var evs = (P.upcomingEvents || []).filter(function (ev) {
+    var allSportEvs = sportUpcomingEvents();
+    var t1All = allSportEvs.filter(function (e) { return e.tier === 1; }).length;
+    var t2All = allSportEvs.length - t1All;
+    document.querySelectorAll("#up-tier-seg button").forEach(function (b) {
+      if (b.dataset.tier === "all") b.textContent = "All tiers (" + allSportEvs.length + ")";
+      if (b.dataset.tier === "1") b.textContent = "Tier 1 (" + t1All + ")";
+      if (b.dataset.tier === "2") b.textContent = "Tier 2 (" + t2All + ")";
+    });
+    if ($("up-h")) $("up-h").textContent = "2027 Endorsed " + sportLabel() + " Events";
+    if ($("up-sub")) $("up-sub").textContent = "Shooting Australia's confirmed 2027 Domestic Endorsed Event Series for " + sportLabel() + ". Select any qualifying pathway badge to view Shooting Australia's selection criteria.";
+    var evs = allSportEvs.filter(function (ev) {
       if (state.upTier !== "all" && String(ev.tier) !== state.upTier) return false;
       if (state.upState !== "all" && ev.state !== state.upState) return false;
       if (state.upOpenOnly && ev.entryStatus !== "open") return false;
       return true;
     });
 
-    $("up-count").textContent = "Showing " + evs.length + " of " + (P.upcomingEvents || []).length + " endorsed 2027 pistol events";
+    $("up-count").textContent = "Showing " + evs.length + " of " + allSportEvs.length + " endorsed 2027 " + sportLabel().toLowerCase() + " events";
     $("up-empty").hidden = evs.length > 0;
 
     $("up-list").innerHTML = evs.map(function (ev) {
@@ -1699,24 +1949,51 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile", "syncing"];
+  function setSport(sp, keepView) {
+    if (SPORTS.indexOf(sp) === -1) sp = "pistol";
+    applySportData(sp);
+    state.ev = "all"; state.cat = "all"; state.year = "all"; state.page = 1;
+    state.comp = null; state.compEv = null; state.compCat = "all";
+    state.upTier = "all"; state.upState = "all"; state.upOpenOnly = false;
+    hsYear = "all";
+    if ($("comp-cat")) $("comp-cat").value = "all";
+    fillCompSelects();
+    renderHsCallout();
+    renderUpCallout();
+    var targetView = (keepView && state.view !== "profile") ? state.view : "rankings";
+    setView(targetView);
+  }
+
   function setView(v, keepHash) {
     state.view = v;
-    VIEWS.forEach(function (x) { $("view-" + x).hidden = x !== v; });
+    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria";
+    VIEWS.forEach(function (x) {
+      var el = $("view-" + x);
+      if (!el) return;
+      el.hidden = isSyncingView ? (x !== "syncing") : (x !== v);
+    });
     document.querySelectorAll(".mainnav button").forEach(function (b) {
       var on = b.dataset.view === v || (v === "profile" && b.dataset.view === profFrom && profFrom !== "rankings") || (v === "profile" && b.dataset.view === "rankings" && (profFrom === "rankings" || profFrom === "profile"));
       b.setAttribute("aria-selected", String(on));
     });
-    if (v === "competitions") renderComp();
-    if (v === "rankings") renderLB();
-    if (v === "athletes") renderAthletes();
-    if (v === "profile") renderProfile();
-    if (v === "overview") renderOverview();
-    if (v === "highscores") renderHighScores();
-    if (v === "upcoming") renderUpcoming();
-    if (v === "criteria") renderCriteria();
+    if (isSyncingView) {
+      renderSyncCard();
+    } else {
+      if (v === "competitions") renderComp();
+      if (v === "rankings") renderLB();
+      if (v === "athletes") renderAthletes();
+      if (v === "profile") renderProfile();
+      if (v === "overview") renderOverview();
+      if (v === "highscores") renderHighScores();
+      if (v === "upcoming") renderUpcoming();
+      if (v === "criteria") renderCriteria();
+    }
     renderHero(); renderPills();
-    if (!keepHash && v !== "profile") setHash(v === "rankings" ? "" : "#" + v);
+    if (!keepHash && v !== "profile") {
+      if (state.sport === "pistol") setHash(v === "rankings" ? "" : "#" + v);
+      else setHash("#" + state.sport + "/" + v);
+    }
   }
 
   function bind() {
@@ -1743,12 +2020,29 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("aq").addEventListener("input", function () { state.aq = this.value; state.athShown = ATH_PAGE; renderAthletes(); });
     $("asort").addEventListener("change", function () { state.asort = this.value; renderAthletes(); });
     $("ath-more").addEventListener("click", function () { state.athShown += ATH_PAGE; renderAthletes(); });
-    document.querySelectorAll("#year-seg button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.year = b.dataset.year; state.page = 1;
-        document.querySelectorAll("#year-seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        renderLB();
-      });
+    $("sport-tabs").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-sport]"); if (!b) return;
+      if (b.dataset.sport === state.sport) return;
+      setSport(b.dataset.sport, true);
+      window.scrollTo(0, 0);
+    });
+    $("cat-pills").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-cat]"); if (!b) return;
+      state.cat = b.dataset.cat; state.page = 1; state.athShown = ATH_PAGE;
+      renderPills();
+      if (state.view === "rankings") { renderLB(); renderHero(); }
+      else if (state.view === "highscores") { renderHighScores(); renderHero(); }
+      else if (state.view === "athletes") { renderAthletes(); }
+      else if (state.view === "overview") { setView("rankings"); }
+    });
+    if ($("comp-cat")) {
+      $("comp-cat").addEventListener("change", function () { state.compCat = this.value; renderComp(); });
+    }
+    $("year-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-year]"); if (!b) return;
+      state.year = b.dataset.year; state.page = 1;
+      document.querySelectorAll("#year-seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      renderLB();
     });
     $("ranked").addEventListener("change", function () { state.ranked = this.checked; state.page = 1; renderLB(); });
     $("lb-head").addEventListener("click", function (ev) {
@@ -1803,7 +2097,9 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (jc) { state.crFilter = "all"; setView("criteria"); renderCriteria(jc.dataset.jumpCriteria); return; }
       var ju = ev.target.closest("[data-jump-upcoming]");
       if (ju) { state.upTier = ju.dataset.jumpUpcoming || "all"; state.upState = "all"; state.upOpenOnly = false; setView("upcoming"); window.scrollTo(0, 0); return; }
-      var dv = ev.target.closest("#up-callout [data-view]");
+      var sw = ev.target.closest("[data-switch-sport]");
+      if (sw) { setSport(sw.dataset.switchSport, false); window.scrollTo(0, 0); return; }
+      var dv = ev.target.closest("#up-callout [data-view], #sync-card [data-view]");
       if (dv) { setView(dv.dataset.view); window.scrollTo(0, 0); return; }
       var t = ev.target.closest("#prof-evtabs button[data-ei]");
       if (t) { profEi = +t.dataset.ei; renderProfile(); }
@@ -1812,28 +2108,38 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
 
   function fromHash() {
-    var h = location.hash || "";
-    if (h.indexOf("#shooter=") === 0) {
-      var name = decodeURIComponent(h.slice(9)), ni = NAMES.indexOf(name);
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) {
+      if (state.view === "profile") setView(profFrom === "profile" ? "rankings" : profFrom, true);
+      return;
+    }
+    var parts = h.split("/");
+    if (SPORTS.indexOf(parts[0]) >= 0) {
+      if (parts[0] !== state.sport) { applySportData(parts[0]); fillCompSelects(); renderHsCallout(); renderUpCallout(); }
+      h = parts.slice(1).join("/") || "rankings";
+    }
+    if (h.indexOf("shooter=") === 0) {
+      var name = decodeURIComponent(h.slice(8)), ni = NAMES.indexOf(name);
       if (ni >= 0) { if (!(state.view === "profile" && profNi === ni)) openShooter(ni, null); }
-    } else if (h === "#competitions" || h === "#overview" || h === "#athletes" || h === "#rankings" || h === "#highscores" || h === "#upcoming" || h === "#criteria") setView(h.slice(1), true);
-    else if (state.view === "profile") setView(profFrom === "profile" ? "rankings" : profFrom, true);
+    } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria"].indexOf(h) >= 0) {
+      setView(h, true);
+    } else if (state.view === "profile") {
+      setView(profFrom === "profile" ? "rankings" : profFrom, true);
+    }
   }
 
-  var years = {}; COMPS.forEach(function (c) { years[c.year] = 1; });
-  $("year-seg").innerHTML = '<button type="button" data-year="all" aria-pressed="true">All</button>' +
-    Object.keys(years).sort().map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="false">' + y + "</button>"; }).join("");
+
   $("sort-sm").innerHTML = LB_COLS.filter(function (c) { return c.sort; }).map(function (c) {
     var dirs = c.k === "name" ? ["asc", "desc"] : ["desc", "asc"];
     return dirs.map(function (d) { return '<option value="' + c.k + ":" + d + '">' + esc(c.label) + (c.k === "name" ? (d === "asc" ? " (A–Z)" : " (Z–A)") : (d === "desc" ? " (high to low)" : " (low to high)")) + "</option>"; }).join("");
   }).join("");
 
   /* ---------- high scores (computed live from ATS_DATA entries) ---------- */
-  var hsYear = "all";
-  var HS_YEARS = Object.keys(years).sort();
   var HS_TOP = 20;
   function hsEntries(ei, year) {
-    return ENTRIES.filter(function (e) { return e.ei === ei && (year === "all" || String(COMPS[e.ci].year) === year); });
+    return ENTRIES.filter(function (e) {
+      return e.ei === ei && (year === "all" || String(COMPS[e.ci].year) === year) && entryMatchesCat(e, state.cat);
+    });
   }
   function hsSorted(list) {
     return list.slice().sort(function (a, b) {
@@ -1858,7 +2164,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
   function hsPeriodLabel() { return hsYear === "all" ? "all seasons" : "the " + hsYear + " season"; }
   function hsRangeLabel() {
-    var m = D.meta;
+    var m = CUR.meta;
     return fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
   }
 
@@ -1993,12 +2299,10 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (!l.length) return "";
       return '<span class="hs-callout-item"><span class="l">' + esc(evName(ei)) + '</span><b>' + Math.max.apply(null, l.map(function (e) { return e.v; })) + "</b></span>";
     }).join("");
-    $("hs-callout").innerHTML = '<span class="hs-callout-title"><span class="hs-callout-k">High scores</span><span class="hs-callout-d">Highest domestic qualification score in each Olympic pistol event</span></span>' +
+    $("hs-callout").innerHTML = '<span class="hs-callout-title"><span class="hs-callout-k">High scores</span><span class="hs-callout-d">Highest domestic qualification score in each Olympic ' + sportLabel().toLowerCase() + ' event</span></span>' +
       '<span class="hs-callout-items">' + bits + '</span><span class="hs-callout-go">All high scores <span aria-hidden="true">→</span></span>';
   }
 
-  $("hs-year-seg").innerHTML = '<button type="button" data-year="all" aria-pressed="true">All years</button>' +
-    HS_YEARS.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="false">' + y + "</button>"; }).join("");
   $("hs-year-seg").addEventListener("click", function (ev) {
     var b = ev.target.closest("button[data-year]"); if (!b) return;
     hsYear = b.dataset.year; renderHighScores();
@@ -2009,9 +2313,15 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     if (state.view !== "highscores") setView("highscores"); else { renderHighScores(); renderHero(); renderPills(); }
     window.scrollTo(0, 0);
   });
-  renderHsCallout();
 
-  renderOverview(); bind(); fillCompSelects(); setView("rankings", true); fromHash();
+  applySportData("pistol");
+  renderHsCallout();
+  renderUpCallout();
+  renderOverview();
+  bind();
+  fillCompSelects();
+  setView("rankings", true);
+  fromHash();
 })();
 </script>
 </body>
