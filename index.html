@@ -806,7 +806,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   <div class="wip-bar" role="note" aria-label="Site status">
     <div class="wrap wip-bar-inner">
       <span class="wip-badge">Work in progress</span>
-      <span class="wip-text">Aussie Target Shooters is actively being built for the Australian Pistol, Rifle &amp; Shotgun community — corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
+      <span class="wip-text">Aussie Target Shooters is a work in progress, actively being built for the Australian Pistol, Rifle &amp; Shotgun community. All results and rankings are compiled from publicly accessible information online. Corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
     </div>
   </div>
 
@@ -825,7 +825,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         <div class="stats" id="stats" aria-label="Dataset overview"></div>
         <button type="button" class="hs-callout" data-view="highscores" id="hs-callout"></button>
         <div class="up-callout" id="up-callout"></div>
-        <div class="section-h"><h2 id="ov-leaders-h">Event leaders</h2><p id="ov-leaders-sub">Top three shooters in each event: by Shooting Australia APS rank where an APS list is published, otherwise by best domestic qualification score.</p></div>
+        <div class="section-h"><h2 id="ov-leaders-h">Event leaders</h2><p id="ov-leaders-sub">Top three shooters in each event: by published APS rank where an APS list is available, otherwise by best domestic qualification score.</p></div>
         <div class="leaders" id="leaders"></div>
         <div class="two-col">
           <div class="panel-card">
@@ -835,7 +835,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
           <div class="panel-card about">
             <div class="section-h sm"><h2>About the data</h2></div>
             <p id="coverage"></p>
-            <p>Scores are qualification scores as published by Shooting Australia. Finals, inner tens, placings and medals will be added as individual result sheets are collected.</p>
+            <p>Scores are qualification scores compiled from publicly accessible information online. Finals, inner tens, placings and medals will be added as more results are collected.</p>
             <div class="about-links">
               <button type="button" class="link-arrow" data-view="rankings">Rankings <span aria-hidden="true">→</span></button>
               <button type="button" class="link-arrow" data-view="athletes">Athletes <span aria-hidden="true">→</span></button>
@@ -876,7 +876,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
             <button type="button" class="btn" id="lb-next">Next ›</button>
           </div>
         </div>
-        <p class="fineprint">SA APS = Shooting Australia Average Performance Score; APS rank = position on the Shooting Australia APS list for that event. Gold, silver and bronze badges mark APS ranks 1–3. Domestic top-3 avg = average of a shooter's best three domestic scores.</p>
+        <p class="fineprint">Published APS = published Average Performance Score; APS rank = position on the published APS list for that event. Gold, silver and bronze badges mark APS ranks 1–3. Domestic top-3 avg = average of a shooter's best three domestic scores.</p>
       </div>
     </section>
 
@@ -1066,7 +1066,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         <div class="panel-card table-card">
           <div class="controls ath-controls">
             <div class="field search-field"><label for="aq">Search athlete</label><input type="search" id="aq" placeholder="Surname or first name" autocomplete="off"></div>
-            <div class="field"><label for="asort">Sort by</label><select id="asort"><option value="name">Name (A–Z)</option><option value="best">Best score</option><option value="n">Entries</option><option value="aps">SA APS</option></select></div>
+            <div class="field"><label for="asort">Sort by</label><select id="asort"><option value="name">Name (A–Z)</option><option value="best">Best score</option><option value="n">Entries</option><option value="aps">Published APS</option></select></div>
           </div>
           <div class="result-line"><span id="ath-count"></span></div>
           <div class="ath-grid" id="ath-grid"></div>
@@ -1108,7 +1108,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         </div>
         <div class="footer-text">
           <p id="foot-src"></p>
-          <p>Aussie Target Shooters is an independent community results site and is not affiliated with Shooting Australia, the Australian Olympic Committee or the ISSF. Scores are qualification scores as published by Shooting Australia. This site is a work in progress — community feedback, entry forms and feature ideas are welcome via the Aussie Target Shooters Facebook page.</p>
+          <p>Aussie Target Shooters is an independent, unofficial community resource compiled from publicly accessible information online. It is not affiliated with any national, state, or international shooting body. This site is a work in progress — corrections, entry forms and community suggestions are welcome via the Aussie Target Shooters Facebook page.</p>
         </div>
       </div>
     </footer>
@@ -1145,7 +1145,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var ev = raw.events || [];
     var evCode = ev.map(function (e) { return e.code; });
     var names = raw.names || [];
-    var comps = (raw.competitions || []).map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], url: c[3] }; });
+    var comps = (raw.competitions || []).map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], url: "" }; });
     var profiles = (raw.profiles || []).map(function (p) {
       return { ni: p[0], ei: p[1], saAps: p[2], saRank: p[3], domAps: p[4], avg: p[5], best: p[6], n: p[7], rank: p[8], name: names[p[0]] };
     });
@@ -1298,7 +1298,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     } else {
       var catLbl = { all: "", men: " · Men's", women: " · Women's", para: " · Para", junior: " · Junior" }[state.cat] || "";
       if (state.view === "rankings") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
-        (m.sourceUpdatedLabel ? " · Source updated " + m.sourceUpdatedLabel : "");
+        (m.sourceUpdatedLabel ? " · Updated " + m.sourceUpdatedLabel : "");
       if (state.view === "highscores") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
         " · Highest domestic qualification scores in this dataset, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
       if (state.view === "overview") sub = m.totalShooters.toLocaleString("en-AU") + " shooters · " + m.totalEntries.toLocaleString("en-AU") +
@@ -1365,7 +1365,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       stat(m.totalEntries.toLocaleString("en-AU"), "Domestic scores") +
       stat(m.totalMeets.toLocaleString("en-AU"), "Domestic meets") +
       stat(EV.length, sportLabel() + " events") +
-      '<div class="stat wide"><div class="v">' + esc(m.sourceUpdatedLabel || fmtDate(m.dateMax)) + '</div><div class="l">Source updated</div></div>';
+      '<div class="stat wide"><div class="v">' + esc(m.sourceUpdatedLabel || fmtDate(m.dateMax)) + '</div><div class="l">Last updated</div></div>';
     $("coverage").textContent = m.coverageNote;
 
     $("leaders").innerHTML = EV.map(function (e, ei) {
@@ -1392,7 +1392,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         evs.map(function (ei) { return esc(evName(ei)); }).join(" · ") + " · " + n + " score" + (n === 1 ? "" : "s") + "</small></div></li>";
     }).join("");
 
-    $("foot-src").textContent = "Source: " + m.source + ". Scores cover " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax) +
+    $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference. Scores cover " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax) +
       " across " + m.totalColumns + " event result columns. Site built " + fmtDate(m.built) + ".";
   }
   function stat(v, l) { return '<div class="stat"><div class="v">' + esc(v) + '</div><div class="l">' + esc(l) + "</div></div>"; }
@@ -1436,7 +1436,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     { k: "pos", label: "Rank", cls: "pos" },
     { k: "name", label: "Shooter", cls: "l", sort: true },
     { k: "ev", label: "Event", cls: "l hide-sm" },
-    { k: "saAps", label: "SA APS", sort: true, title: "Shooting Australia Average Performance Score" },
+    { k: "saAps", label: "Published APS", sort: true, title: "Published Average Performance Score" },
     { k: "best", label: "Best score", sort: true },
     { k: "avg", label: "Domestic avg", sort: true, title: "Average of domestic scores" },
     { k: "domAps", label: "Top-3 avg", sort: true, hideSm: true, title: "Average of the best three domestic scores" },
@@ -1455,12 +1455,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       .sort(function (a, b) { return b.best - a.best || (b.avg || 0) - (a.avg || 0) || a.name.localeCompare(b.name); }).slice(0, 3);
     $("podium-block").hidden = !top.length;
     $("podium-title").textContent = evName(ei) + " — top 3";
-    $("podium-sub").textContent = byBest ? "Leading shooters by best domestic qualification score (no Shooting Australia APS list is published for this event)." : "Leading shooters on the Shooting Australia APS list.";
+    $("podium-sub").textContent = byBest ? "Leading shooters by best domestic qualification score (no published APS list is available for this event)." : "Leading shooters by published APS.";
     $("podium").innerHTML = top.map(function (p, i) {
       var r = byBest ? i + 1 : (p.saRank || i + 1);
       return '<div class="pod' + medalCls(r) + '"><div class="pod-top"><div class="pod-rank">#' + r + '</div><div>' +
         '<button type="button" class="pod-name" data-ni="' + p.ni + '" data-ei="' + ei + '">' + esc(p.name) + "</button>" +
-        '<p class="pod-line">' + (byBest ? '<b>' + fmtN(p.best) + '</b> best score' : '<b>' + fmt1(p.saAps) + '</b> SA APS') + '</p></div></div>' +
+        '<p class="pod-line">' + (byBest ? '<b>' + fmtN(p.best) + '</b> best score' : '<b>' + fmt1(p.saAps) + '</b> APS') + '</p></div></div>' +
         '<div class="pod-stats"><div><div class="v">' + fmtN(p.best) + '</div><div class="l">Best</div></div>' +
         '<div><div class="v">' + fmt1(p.avg) + '</div><div class="l">Avg</div></div>' +
         '<div><div class="v">' + p.n + '</div><div class="l">Entries</div></div></div>' +
@@ -1489,7 +1489,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 
     var body = slice.map(function (r, i) {
       // Rank column: SA APS rank when known (gold/silver/bronze for 1–3), otherwise position in the current list.
-      var rk = r.saRank != null ? rankBadge(r.saRank) : '<span class="rk plain" title="Not on the SA APS list — position in this list">' + (start + i + 1) + "</span>";
+      var rk = r.saRank != null ? rankBadge(r.saRank) : '<span class="rk plain" title="No published APS rank — position in this list">' + (start + i + 1) + "</span>";
       return '<tr><td class="pos">' + rk + '</td>' +
         '<td class="l name"><button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" + profileCatBadges(r.ni, r.ei) +
         (single ? "" : '<div class="only-sm-pill">' + evPill(r.ei) + "</div>") + "</td>" +
@@ -1503,7 +1503,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("lb-body").innerHTML = body;
     $("lb-empty").hidden = rows.length > 0;
     $("lb-count").textContent = rows.length ? ("Showing " + (start + 1) + "–" + (start + slice.length) + " of " + rows.length + " shooter-event rows (" + Object.keys(shooters).length + " shooters)") : "No matches";
-    $("lb-yearnote").textContent = state.year === "all" ? "" : "Best, average and entries are for " + state.year + " only; SA APS and APS rank are from the full Shooting Australia list.";
+    $("lb-yearnote").textContent = state.year === "all" ? "" : "Best, average and entries are for " + state.year + " only; Published APS and APS rank are from the full published APS list.";
     $("lb-page").textContent = "Page " + state.page + " of " + pages;
     $("lb-prev").disabled = state.page <= 1;
     $("lb-next").disabled = state.page >= pages;
@@ -1554,7 +1554,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var rows = ranked(list), vs = list.map(function (e) { return e.v; });
     $("comp-kicker").textContent = evName(ei) + " · Qualification results";
     $("comp-title").textContent = c.name;
-    $("comp-sub").innerHTML = esc(fmtDate(c.date)) + (c.url ? ' · <a class="src-link" href="' + esc(c.url) + '" target="_blank" rel="noopener">Official results (PDF) ↗</a>' : "");
+    $("comp-sub").textContent = fmtDate(c.date);
     var avg = vs.length ? vs.reduce(function (a, b) { return a + b; }, 0) / vs.length : null;
     $("comp-summary").innerHTML = vs.length ? (
       mini(vs.length, "Entries") + mini(Math.max.apply(null, vs), "Top score") + mini(r1(avg).toFixed(1), "Average") +
@@ -1644,7 +1644,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("ath-grid").innerHTML = slice.map(function (a) {
       return '<button type="button" class="ath" data-ni="' + a.ni + '"' + (a.ei != null ? ' data-ei="' + a.ei + '"' : "") + '><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
         '<span class="ath-body"><span class="ath-name">' + esc(a.name) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
-        '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · SA APS " + a.aps.toFixed(1) : "") + "</span></span></button>";
+        '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + "</span></span></button>";
     }).join("");
     $("ath-empty").hidden = list.length > 0;
     $("ath-count").textContent = list.length ? "Showing " + slice.length + " of " + list.length + " athletes" + (state.ev !== "all" ? " in " + evName(EVCODE.indexOf(state.ev)) : "") : "No matches";
@@ -1682,7 +1682,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       '<div class="prof-avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/></g></svg><span class="ini">' + esc(initials(NAMES[ni]).toUpperCase()) + "</span></div>" +
       '<div class="prof-info"><h2>' + esc(NAMES[ni]) + '</h2><p class="prof-ev">' + esc(EV[p.ei].name) + " · " + all.length + " domestic score" + (all.length === 1 ? "" : "s") + " across " + profs.length + " event" + (profs.length === 1 ? "" : "s") + "</p>" +
       '<div class="prof-kpis">' +
-      pk("SA APS", p.saAps == null ? "—" : p.saAps.toFixed(1)) +
+      pk("Published APS", p.saAps == null ? "—" : p.saAps.toFixed(1)) +
       pk("APS rank", r == null ? "Not ranked" : "#" + r) +
       pk("Personal best", p.best) +
       pk("Domestic avg", p.avg.toFixed(1)) +
@@ -1886,7 +1886,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var meta = P.meta || {};
     $("up-footnote").innerHTML =
       '<div><strong>' + esc(meta.octoberFootnote || "*October Endorsed Events to be confirmed early in 2027.") + '</strong><br>' +
-      '<span>Source: ' + esc(meta.calendarSource || "Shooting Australia 2027 Endorsed Events announcement (19 Nov 2026)") + ' · Verified ' + esc(meta.lastVerified || "20 Dec 2026") + '</span></div>' +
+      '<span>Calendar verified ' + esc(meta.lastVerified || "20 Dec 2026") + '</span></div>' +
       '<div><a href="' + esc(meta.handbookUrl || "#") + '" target="_blank" rel="noopener">2027 Endorsed Event Handbook (PDF) ↗</a></div>';
   }
 
@@ -2187,7 +2187,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var compHtml = comps.map(function (e) {
       var c = COMPS[e.ci];
       return '<span class="hs-compline">' + compBtn(e.ci, ei) + ' <span class="hs-date">· ' + esc(fmtDate(c.date)) + "</span>" +
-        (c.url ? ' <a class="hs-pdf" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Official results PDF">PDF ↗</a>' : "") + "</span>";
+        "</span>";
     }).join("");
     var tie = top.items.length > 1 ? '<span class="hs-tie" title="' + esc(top.items.length + " results share this score") + '">' + (byShooter.length > 1 ? byShooter.length + " shooters tied" : "Shot " + top.items.length + " times") + "</span>" : "";
     var seasons = "";
@@ -2214,7 +2214,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("hs-all").hidden = single;
     $("hs-single").hidden = !single;
     document.querySelectorAll("#hs-year-seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.year === hsYear)); });
-    var note = "High scores are the highest domestic qualification scores recorded in this dataset (" + hsRangeLabel() + ", Shooting Australia domestic results). They are not official Australian National Records. Junior and category columns are counted within their pistol event, as published.";
+    var note = "High scores are the highest domestic qualification scores recorded in this dataset (" + hsRangeLabel() + ", compiled from publicly accessible information online). They are not official Australian National Records. Junior and category columns are counted within their pistol event, as published.";
     $("hs-note").textContent = note;
     $("hs-scope").textContent = (single ? evName(EVCODE.indexOf(state.ev)) : "All " + EV.length + " pistol events") + " · " + (hsYear === "all" ? "All years" : hsYear + " season");
 
