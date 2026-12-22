@@ -701,6 +701,36 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   .cat-pills button{flex:1;text-align:center;padding:5px 6px;font-size:.72rem}
   .sync-card{padding:22px 18px}
 }
+
+/* ---------- state-sanctioned layer ---------- */
+.src-badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.src-endorsed{background:var(--navy-soft);color:var(--green-deep);border:1px solid #b9d6c5}
+.src-state{background:#FFF6D1;color:var(--gold-ink);border:1px solid #E9CF62}
+.ah-tags .src-badge,.ah-tags .team-badge{margin-left:4px}
+.scope-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.scope-seg button[aria-pressed="true"]{background:var(--green-deep);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.scope-seg button[disabled]{opacity:.45;cursor:not-allowed}
+.scope-note{font-size:.82rem;color:var(--muted);flex:1 1 260px}
+.chart-note{margin:6px 4px 0}
+.row-state td{background:#FFFDF3}
+.team-badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;vertical-align:middle;margin-left:6px}
+.team-badge.likely{background:var(--green-deep);color:var(--gold);border:1px solid var(--green-deep)}
+.team-badge.contend{background:#fff;color:var(--green-deep);border:1.5px solid var(--gold-2)}
+.team-sec{margin-top:14px;border:1px solid #E9CF62;border-left:5px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,#FFFDF3,#fff);padding:12px 14px}
+.team-sec-h{font-weight:800;color:var(--green-deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.team-star{color:var(--gold-2)}
+.team-home{font-weight:700;color:var(--muted);font-size:.8rem}
+.team-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.team-card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 12px}
+.team-card .team-badge{margin-left:0}
+.team-bits{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.82rem;color:var(--ink)}
+.team-bits b{color:var(--muted);font-weight:700}
+.team-rule{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+.team-prior{margin:4px 0 0;font-size:.78rem;font-weight:700;color:var(--gold-ink)}
+.team-foot{margin:8px 0 0;font-size:.74rem;color:var(--muted)}
+.state-hits{padding:10px 16px;border-top:1px solid var(--line)}
+.state-hits-h{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.state-hit{appearance:none;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1161,8 +1191,9 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var prim = ev.filter(function (e) { return e.primary; }).map(function (e) { return e.code; });
     if (!prim.length) prim = evCode.slice(0, 4);
     var rest = evCode.filter(function (c) { return prim.indexOf(c) < 0; });
+    var stateLayer = buildStateLayerSafe(raw, names);
     SPORT_CACHE[sp] = {
-      raw: raw, meta: raw.meta || {}, status: raw.status || "live", statusNote: raw.statusNote || "",
+      SL: stateLayer, raw: raw, meta: raw.meta || {}, status: raw.status || "live", statusNote: raw.statusNote || "",
       EV: ev, EVCODE: evCode, NAMES: names, COMPS: comps, PROFILES: profiles, ENTRIES: entries,
       byProfile: bp, byShooter: bs, byComp: bc, shooterProfiles: spMap,
       PRIMARY: prim, REST: rest, YEARS: Object.keys(yrs).sort()
@@ -1171,6 +1202,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
 
   var CUR, EV, EVCODE, NAMES, COMPS, PROFILES, ENTRIES, byProfile, byShooter, byComp, shooterProfiles, PRIMARY, REST, HS_YEARS;
+  function buildStateLayerSafe(raw, names) { try { return buildStateLayer(raw, names); } catch (e) { return null; } }
   var state = { sport: "pistol", view: "rankings", q: "", ev: "all", cat: "all", year: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
                 comp: null, compEv: null, compCat: "all", aq: "", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
   var profNi = null, profEi = null, profFrom = "rankings";
@@ -1185,6 +1217,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     PROFILES = CUR.PROFILES; ENTRIES = CUR.ENTRIES;
     byProfile = CUR.byProfile; byShooter = CUR.byShooter; byComp = CUR.byComp; shooterProfiles = CUR.shooterProfiles;
     PRIMARY = CUR.PRIMARY; REST = CUR.REST; HS_YEARS = CUR.YEARS;
+    SL = CUR.SL || null;
+    if (SL) NAMES = SL.names;
     // Rebuild year buttons for Rankings and High Scores
     var ySeg = $("year-seg");
     if (ySeg) {
@@ -1509,6 +1543,29 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("lb-next").disabled = state.page >= pages;
     $("lb-pager").hidden = rows.length === 0;
     $("sort-sm").value = state.sort + ":" + state.dir;
+    renderStateSearchHint();
+  }
+  function renderStateSearchHint() {
+    var host = $("lb-state-hits");
+    if (!host) {
+      var anchor = $("lb-empty");
+      if (!anchor) return;
+      host = document.createElement("div");
+      host.id = "lb-state-hits";
+      host.className = "state-hits";
+      anchor.parentNode.insertBefore(host, anchor.nextSibling);
+    }
+    var q = state.q.trim().toLowerCase();
+    if (!SL || q.length < 2) { host.innerHTML = ""; host.hidden = true; return; }
+    var hits = [];
+    Object.keys(SL.stateOnly).forEach(function (k) {
+      var ni = +k;
+      if ((SL.byShooter[ni] || []).length && NAMES[ni].toLowerCase().indexOf(q) >= 0) hits.push(ni);
+    });
+    if (!hits.length) { host.innerHTML = ""; host.hidden = true; return; }
+    host.hidden = false;
+    host.innerHTML = '<p class="state-hits-h">Shooters with state-sanctioned scores only (not part of the Endorsed rankings):</p>' +
+      hits.slice(0, 12).map(function (ni) { return '<button type="button" class="state-hit" data-ni="' + ni + '">' + esc(NAMES[ni]) + " " + stateOnlyBadge(ni) + "</button>"; }).join("");
   }
 
   /* ---------- competitions ---------- */
@@ -1630,6 +1687,29 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
         best: Math.max.apply(null, use.map(function (p) { return p.best; })),
         n: use.reduce(function (a, p) { return a + p.n; }, 0), aps: bestAps, ei: evf != null ? evf : null });
     });
+    if (SL) {
+      Object.keys(SL.stateOnly).forEach(function (k) {
+        var ni = +k, srows = SL.byShooter[ni] || [];
+        if (!srows.length) return;
+        var codes = []; srows.forEach(function (e) { if (codes.indexOf(e.code) < 0) codes.push(e.code); });
+        if (state.ev !== "all" && codes.indexOf(state.ev) < 0) return;
+        if (q && NAMES[ni].toLowerCase().indexOf(q) === -1) return;
+        var use = state.ev !== "all" ? srows.filter(function (e) { return e.code === state.ev; }) : srows;
+        if (state.cat !== "all") {
+          use = use.filter(function (e) {
+            if (state.cat === "junior") return /junior|youth|jnr/i.test(e.cat);
+            if (state.cat === "para") return /sh1|sh2|wsps|para|P[1-4]|R[1-9]|PT[1-3]/i.test(e.cat + " " + e.code);
+            if (state.cat === "women") return e.cat === "Women" || /^W/.test(e.code);
+            if (state.cat === "men") return e.cat === "Men" || /^M/.test(e.code);
+            return true;
+          });
+          if (!use.length) return;
+        }
+        out.push({ ni: ni, name: NAMES[ni], codes: codes, stateOnly: true,
+          best: Math.max.apply(null, use.map(function (e) { return e.v; })),
+          n: use.length, aps: null, ei: null });
+      });
+    }
     var s = state.asort;
     out.sort(function (a, b) {
       if (s === "best") return b.best - a.best || a.name.localeCompare(b.name);
@@ -1642,9 +1722,15 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   function renderAthletes() {
     var list = athleteList(), slice = list.slice(0, state.athShown);
     $("ath-grid").innerHTML = slice.map(function (a) {
+      if (a.stateOnly) {
+        return '<button type="button" class="ath ath-state" data-ni="' + a.ni + '"><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
+          '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + stateOnlyBadge(a.ni) + teamBadgeSmall(a.ni) + '</span><span class="ath-meta">' + a.codes.map(codePill).join("") + "</span>" +
+          '<span class="ath-sub">Best (state) ' + a.best + " · " + a.n + " state score" + (a.n === 1 ? "" : "s") + "</span></span></button>";
+      }
+      var stN = SL && SL.byShooter[a.ni] ? SL.byShooter[a.ni].length : 0;
       return '<button type="button" class="ath" data-ni="' + a.ni + '"' + (a.ei != null ? ' data-ei="' + a.ei + '"' : "") + '><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
-        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
-        '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + "</span></span></button>";
+        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + teamBadgeSmall(a.ni) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
+        '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + (stN ? " · +" + stN + " state" : "") + "</span></span></button>";
     }).join("");
     $("ath-empty").hidden = list.length > 0;
     $("ath-count").textContent = list.length ? "Showing " + slice.length + " of " + list.length + " athletes" + (state.ev !== "all" ? " in " + evName(EVCODE.indexOf(state.ev)) : "") : "No matches";
@@ -1654,52 +1740,132 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   /* ---------- athlete profile (full page) ---------- */
   function openShooter(ni, ei, from) {
     if (state.view !== "profile") profFrom = from || state.view;
+    if (profNi !== ni) profScope = null;
     profNi = ni;
     var profs = (shooterProfiles[ni] || []).slice().sort(function (a, b) { return a.ei - b.ei; });
     profEi = ei != null && profs.some(function (p) { return p.ei === ei; }) ? ei : (profs[0] ? profs[0].ei : null);
+    profCode = profEi != null ? EVCODE[profEi] : null;
     setView("profile", true);
     setHash("#shooter=" + encodeURIComponent(NAMES[ni]));
     window.scrollTo(0, 0);
   }
+  var profCode = null;
   function renderProfile() {
-    var ni = profNi, profs = (shooterProfiles[ni] || []).slice().sort(function (a, b) { return a.ei - b.ei; });
+    var ni = profNi;
+    var profs = (shooterProfiles[ni] || []).slice().sort(function (a, b) { return a.ei - b.ei; });
     var all = byShooter[ni] || [];
-    var p = profs.filter(function (x) { return x.ei === profEi; })[0];
+    var sAll = (SL && SL.byShooter[ni]) || [];
+    var hasEnd = all.length > 0;
+    var hasSt = sAll.length > 0;
+    var scope = profScope || (hasEnd ? "endorsed" : "all");
+    if (scope === "endorsed" && !hasEnd) scope = "all";
+    profScope = scope;
+
+    // Event tabs: endorsed events first, then state-only event codes (only relevant when state scores are shown).
+    var tabs = profs.map(function (x) { return { ei: x.ei, code: EVCODE[x.ei] }; });
+    if (scope === "all" || !hasEnd) {
+      sAll.forEach(function (e) { if (!tabs.some(function (t) { return t.code === e.code; })) tabs.push({ ei: null, code: e.code }); });
+    }
+    if (!profCode || !tabs.some(function (t) { return t.code === profCode; })) profCode = tabs.length ? tabs[0].code : null;
+    var tab = tabs.filter(function (t) { return t.code === profCode; })[0] || null;
+    profEi = tab ? tab.ei : null;
+    var p = profs.filter(function (x) { return x.ei === profEi; })[0] || null;
+    var code = profCode;
+
     $("prof-back-label").textContent = profFrom === "competitions" ? "Back to competitions" : profFrom === "athletes" ? "Back to athletes" : profFrom === "overview" ? "Back to overview" : profFrom === "highscores" ? "Back to high scores" : "Back to rankings";
-    $("prof-evtabs").innerHTML = profs.length > 1 ? profs.map(function (x) {
-      return '<button type="button" role="tab" data-ei="' + x.ei + '" aria-selected="' + (x.ei === profEi) + '">' + esc(evName(x.ei)) + "</button>";
+    $("prof-evtabs").innerHTML = tabs.length > 1 ? tabs.map(function (x) {
+      return '<button type="button" role="tab" data-ei="' + (x.ei == null ? "" : x.ei) + '" data-code="' + esc(x.code) + '" aria-selected="' + (x.code === code) + '">' + esc(codeName(x.code)) + "</button>";
     }).join("") : "";
-    if (!p) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; return; }
-    var es = (byProfile[ni + "|" + p.ei] || []).slice().sort(function (a, b) { return COMPS[a.ci].date.localeCompare(COMPS[b.ci].date) || a.ci - b.ci; });
-    var meets = {}; es.forEach(function (e) { meets[COMPS[e.ci].date] = 1; });
-    var r = p.saRank;
+    if (!code) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; return; }
+
+    var endRows = p ? endorsedRowsFor(ni, p.ei) : [];
+    var stRows = stateRowsFor(ni, code);
+    var showAll = scope === "all";
+    var rows = sortRows(showAll ? endRows.concat(stRows) : endRows);
+    var stAllCount = sAll.length;
+    var stCodes = []; sAll.forEach(function (e) { if (stCodes.indexOf(e.code) < 0) stCodes.push(e.code); });
+
+    var meets = {}; endRows.forEach(function (e) { meets[e.date] = 1; });
+    var r = p ? p.saRank : null;
+    var stateOnly = !hasEnd && hasSt;
     $("hero-athlete").innerHTML =
-      '<div class="ah-badge' + (r == null ? " none" : medalCls(r)) + '">' + (r == null ? '<span class="n">—</span><span class="t">Unranked</span>' : '<span class="n">#' + r + '</span><span class="t">APS rank</span>') + "</div>" +
+      '<div class="ah-badge' + (r == null ? " none" : medalCls(r)) + '">' + (r == null ? '<span class="n">—</span><span class="t">' + (stateOnly ? "State only" : "Unranked") + '</span>' : '<span class="n">#' + r + '</span><span class="t">APS rank</span>') + "</div>" +
       '<div class="ah-main"><p class="hero-kicker">Athlete profile</p><h1 id="prof-name">' + esc(NAMES[ni]) + '</h1>' +
-      '<div class="ah-tags"><span class="ah-tag">' + esc(evName(p.ei)) + '</span><span class="ah-tag">AUS · Domestic</span></div></div>';
+      '<div class="ah-tags"><span class="ah-tag">' + esc(codeName(code)) + '</span><span class="ah-tag">AUS · Domestic</span>' +
+      (stateOnly ? stateOnlyBadge(ni) : (hasSt ? ' <span class="src-badge src-state">+' + stAllCount + " state score" + (stAllCount === 1 ? "" : "s") + "</span>" : "")) +
+      teamBadgeSmall(ni) + "</div></div>";
+
+    var toggle = (hasSt || !hasEnd) && (hasSt) ?
+      '<div class="scope-row"><div class="seg scope-seg" id="prof-scope" role="group" aria-label="Score sources">' +
+      '<button type="button" data-scope="endorsed" aria-pressed="' + (scope === "endorsed") + '"' + (hasEnd ? "" : " disabled") + ">Endorsed (Tier 1/2)</button>" +
+      '<button type="button" data-scope="all" aria-pressed="' + (scope === "all") + '">All Events</button></div>' +
+      (scope === "all" ? '<span class="scope-note">' + esc(STATE_NOTE) + "</span>" : '<span class="scope-note">Showing Endorsed (Tier 1/2) scores. Switch to All Events to include ' + stAllCount + " state-sanctioned score" + (stAllCount === 1 ? "" : "s") + ".</span>") +
+      "</div>" : "";
+
+    var kpis;
+    if (p) {
+      kpis = pk("Published APS", p.saAps == null ? "—" : p.saAps.toFixed(1)) +
+        pk("APS rank", r == null ? "Not ranked" : "#" + r) +
+        pk("Personal best", p.best) +
+        pk("Domestic avg", p.avg.toFixed(1)) +
+        pk("Top-3 avg", p.domAps == null ? "—" : p.domAps.toFixed(1)) +
+        pk("Meets shot", Object.keys(meets).length);
+    } else {
+      var vs = stRows.map(function (e) { return e.v; });
+      var best = vs.length ? Math.max.apply(null, vs) : null;
+      var avg = vs.length ? vs.reduce(function (a, b) { return a + b; }, 0) / vs.length : null;
+      var sm = {}; stRows.forEach(function (e) { sm[e.date + e.name] = 1; });
+      kpis = pk("Published APS", "—") + pk("APS rank", "Not ranked") +
+        pk("Best (state)", best == null ? "—" : best) + pk("Avg (state)", avg == null ? "—" : avg.toFixed(1)) +
+        pk("State scores", vs.length) + pk("State meets", Object.keys(sm).length);
+    }
+    var summary = hasEnd
+      ? all.length + " endorsed domestic score" + (all.length === 1 ? "" : "s") + " across " + profs.length + " event" + (profs.length === 1 ? "" : "s")
+      : "No endorsed scores recorded";
+    if (hasSt) summary += " · " + stAllCount + " state-sanctioned score" + (stAllCount === 1 ? "" : "s") + " across " + stCodes.length + " event" + (stCodes.length === 1 ? "" : "s");
 
     $("prof-head").innerHTML =
       '<div class="prof-avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/></g></svg><span class="ini">' + esc(initials(NAMES[ni]).toUpperCase()) + "</span></div>" +
-      '<div class="prof-info"><h2>' + esc(NAMES[ni]) + '</h2><p class="prof-ev">' + esc(EV[p.ei].name) + " · " + all.length + " domestic score" + (all.length === 1 ? "" : "s") + " across " + profs.length + " event" + (profs.length === 1 ? "" : "s") + "</p>" +
-      '<div class="prof-kpis">' +
-      pk("Published APS", p.saAps == null ? "—" : p.saAps.toFixed(1)) +
-      pk("APS rank", r == null ? "Not ranked" : "#" + r) +
-      pk("Personal best", p.best) +
-      pk("Domestic avg", p.avg.toFixed(1)) +
-      pk("Top-3 avg", p.domAps == null ? "—" : p.domAps.toFixed(1)) +
-      pk("Meets shot", Object.keys(meets).length) +
-      "</div></div>";
-    $("prof-chart-h").textContent = evName(p.ei) + " — score progression";
-    $("prof-chart").innerHTML = trend(es, p);
-    $("prof-results").innerHTML = '<table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th><th class="pos">Place</th><th>Field</th><th>Score</th></tr></thead><tbody>' +
-      es.slice().reverse().map(function (e) {
-        var field = ranked(byComp[e.ci + "|" + e.ei] || []);
-        var me = field.filter(function (x) { return x.e.ni === ni; })[0];
-        var place = me ? me.rank : null;
-        return '<tr><td class="l">' + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" +
-          (e.cat !== "Men" && e.cat !== "Women" ? ' <span class="na">(' + esc(e.cat) + ")</span>" : "") + "</td>" +
-          '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + "</td></tr>";
-      }).join("") + "</tbody></table>";
+      '<div class="prof-info"><h2>' + esc(NAMES[ni]) + (stateOnly ? " " + stateOnlyBadge(ni) : "") + '</h2><p class="prof-ev">' + esc(codeFullName(code)) + " · " + summary + "</p>" +
+      '<div class="prof-kpis">' + kpis + "</div>" + renderTeamSection(ni) + "</div>";
+
+    var headEl = $("prof-scope-host");
+    if (!headEl) {
+      headEl = document.createElement("div");
+      headEl.id = "prof-scope-host";
+      var grid = document.querySelector("#view-profile .prof-grid");
+      grid.parentNode.insertBefore(headEl, grid);
+    }
+    headEl.innerHTML = toggle;
+
+    $("prof-chart-h").textContent = codeName(code) + " — score progression" + (showAll && hasSt ? " (All Events)" : "");
+    var avgLine = p ? p.avg : null;
+    var bestV = p ? p.best : null;
+    $("prof-chart").innerHTML = trendRows(rows, avgLine, bestV, showAll && hasSt) +
+      (showAll && hasSt ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
+
+    var showSrc = hasSt;
+    $("prof-results").innerHTML = '<table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th>' + (showSrc ? '<th class="l">Source</th>' : "") + '<th class="pos">Place</th><th>Field</th><th>Score</th></tr></thead><tbody>' +
+      rows.slice().reverse().map(function (row) {
+        var catTxt = row.cat && row.cat !== "Men" && row.cat !== "Women" ? ' <span class="na">(' + esc(row.cat) + ")</span>" : "";
+        if (row.tier === "endorsed") {
+          var e = row.e;
+          var field = ranked(byComp[e.ci + "|" + e.ei] || []);
+          var me = field.filter(function (x) { return x.e.ni === ni; })[0];
+          var place = me ? me.rank : null;
+          return '<tr><td class="l">' + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" + catTxt + "</td>" +
+            (showSrc ? '<td class="l">' + endorsedBadge() + "</td>" : "") +
+            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + "</td></tr>";
+        }
+        var fld = SL.entries.filter(function (x) { return x.ci === row.sci && x.code === row.code; }).map(function (x) { return x.v; }).sort(function (a, b) { return b - a; });
+        var pl = fld.indexOf(row.v) + 1;
+        var c = SL.comps[row.sci];
+        return '<tr class="row-state"><td class="l">' + esc(fmtStateDate(c)) + '</td><td class="l">' + esc(row.name) + catTxt + "</td>" +
+          (showSrc ? '<td class="l">' + stateBadge(row.state) + "</td>" : "") +
+          '<td class="pos">' + (pl ? rankBadge(pl, true) : "—") + "</td><td>" + fld.length + '</td><td class="strong">' + row.v + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      (rows.length ? "" : '<p class="empty">No endorsed scores for this event.</p>') +
+      (showSrc && showAll ? '<p class="fineprint in-card">Place for state-sanctioned rows = position by score among state-sanctioned results recorded for that competition and event.</p>' : "");
   }
   function pk(l, v) { return '<div class="pk"><span class="l">' + esc(l) + '</span><span class="v">' + esc(v) + "</span></div>"; }
 
@@ -1743,6 +1909,183 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       k = +k; var anchor = es.length === 1 ? "middle" : k === 0 ? "start" : k === es.length - 1 ? "end" : "middle";
       s += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="' + anchor + '" font-size="11" fill="#5a6678">' + esc(fmtDate(COMPS[es[k].ci].date).replace(/ \d{2}(\d{2})$/, " '$1")) + "</text>";
     });
+    s += "</svg>";
+    return s;
+  }
+
+
+
+  /* ===================== State-sanctioned layer (profile / directory only) =====================
+     Endorsed (Tier 1/2) arrays drive every leaderboard, APS ranking, high score and overview count.
+     The state layer is read only by shooter profiles, the athlete directory and search hints. */
+  var SL = null;
+  var profScope = null;
+  var STATE_NOTE = "APS rankings and Top-3 averages use Endorsed (Tier 1/2) scores only. State-sanctioned scores appear on profiles for progression only.";
+
+  function buildStateLayer(raw, endorsedNames) {
+    var L = raw.stateLayer;
+    if (!L) return null;
+    var names = endorsedNames.concat(L.names || []);
+    var comps = (L.comps || []).map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], state: c[3] || "", prec: c[4] || "day" }; });
+    var evMeta = {};
+    (raw.events || []).forEach(function (e) { evMeta[e.code] = e; });
+    (L.events || []).forEach(function (e) { if (!evMeta[e.code]) evMeta[e.code] = e; });
+    var entries = (L.entries || []).map(function (e) { return { ni: e[0], code: e[1], ci: e[2], cat: e[3] || "", v: e[4], tier: "state" }; });
+    var byShooter = {}, shootersWithState = {};
+    entries.forEach(function (e) { (byShooter[e.ni] = byShooter[e.ni] || []).push(e); shootersWithState[e.ni] = 1; });
+    var stateOnly = {};
+    for (var i = endorsedNames.length; i < names.length; i++) stateOnly[i] = 1;
+    return { raw: L, present: !!L.present, names: names, comps: comps, evMeta: evMeta, entries: entries, byShooter: byShooter,
+      stateOnly: stateOnly, homeState: L.homeState || {}, teamTags: L.teamTags || {}, endorsedCount: endorsedNames.length };
+  }
+  function hasState(ni) { return !!(SL && SL.byShooter[ni] && SL.byShooter[ni].length); }
+  function isStateOnly(ni) { return !!(SL && SL.stateOnly[ni]); }
+  function stateShooterStates(ni) {
+    var seen = [];
+    ((SL && SL.byShooter[ni]) || []).forEach(function (e) { var s = SL.comps[e.ci].state; if (s && seen.indexOf(s) < 0) seen.push(s); });
+    return seen;
+  }
+  function stateBadge(st) { return '<span class="src-badge src-state">State' + (st ? " · " + esc(st) : "") + "</span>"; }
+  function endorsedBadge() { return '<span class="src-badge src-endorsed">Endorsed</span>'; }
+  function stateOnlyBadge(ni) {
+    var hs = SL && SL.homeState[ni];
+    var sts = hs ? [hs] : stateShooterStates(ni);
+    return '<span class="src-badge src-state" title="Only state-sanctioned scores recorded">State-sanctioned only' + (sts.length ? " · " + esc(sts.join("/")) : "") + "</span>";
+  }
+  function codeName(code) {
+    var i = EVCODE.indexOf(code);
+    if (i >= 0) return evName(i);
+    var m = SL && SL.evMeta[code];
+    return m ? (m.short || m.name) : code;
+  }
+  function codeFullName(code) {
+    var i = EVCODE.indexOf(code);
+    if (i >= 0) return EV[i].name;
+    var m = SL && SL.evMeta[code];
+    return m ? m.name : code;
+  }
+  function codePill(code) { return '<span class="ev-pill ev-' + esc(code) + '">' + esc(codeName(code)) + "</span>"; }
+  function fmtStateDate(c) {
+    if (!c) return "";
+    var p = String(c.date).split("-"), m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    if (c.prec === "year") return String(c.year || p[0]);
+    if (c.prec === "month") return m[parseInt(p[1], 10) - 1] + " " + p[0];
+    return fmtDate(c.date);
+  }
+  function teamTagsFor(ni) { return (SL && SL.teamTags[String(ni)]) || []; }
+  function teamBadgeSmall(ni) {
+    var t = teamTagsFor(ni);
+    if (!t.length) return "";
+    var best = t[0];
+    var label = best.state + " State Team · " + (best.status === "likely" ? "Likely" : "In contention");
+    return ' <span class="team-badge' + (best.status === "likely" ? " likely" : " contend") + '">' + esc(label) + (t.length > 1 ? " +" + (t.length - 1) : "") + "</span>";
+  }
+  function fmtScore(v) { return v == null ? "—" : (Math.round(v * 10) / 10).toString(); }
+  function renderTeamSection(ni) {
+    var tags = teamTagsFor(ni);
+    if (!tags.length) return "";
+    var hs = SL.homeState[ni];
+    var h = '<div class="team-sec"><div class="team-sec-h"><span class="team-star" aria-hidden="true">★</span> State team selection indicator' +
+      (hs ? ' <span class="team-home">Home state: ' + esc(hs) + "</span>" : "") + "</div><div class=\"team-cards\">";
+    tags.forEach(function (t) {
+      var likely = t.status === "likely";
+      var bits = [];
+      if (t.target_match) bits.push("<span><b>Target:</b> " + esc(t.target_match) + "</span>");
+      bits.push("<span><b>Event:</b> " + esc(codeFullName(t.event)) + (t.category && t.category !== "Open" ? " (" + esc(t.category) + ")" : "") + "</span>");
+      if (t.state_rank != null) bits.push("<span><b>State rank:</b> " + t.state_rank + (t.team_size ? " of top " + t.team_size : "") + "</span>");
+      else if (t.team_size) bits.push("<span><b>Team size:</b> " + t.team_size + "</span>");
+      if (t.qualifying_avg != null) bits.push("<span><b>Qualifying avg:</b> " + fmtScore(t.qualifying_avg) + "</span>");
+      bits.push("<span><b>Scores in window:</b> " + t.scores_in_window + (t.scores_required ? " of " + t.scores_required + " required" : "") + "</span>");
+      if (t.min_qualifying_score != null) bits.push("<span><b>Minimum qualifying score:</b> " + fmtScore(t.min_qualifying_score) + "</span>");
+      h += '<div class="team-card' + (likely ? " likely" : " contend") + '">' +
+        '<div class="team-card-t"><span class="team-badge' + (likely ? " likely" : " contend") + '">' + esc(t.state) + " State Team · " + (likely ? "Likely" : "In contention") + "</span></div>" +
+        '<div class="team-bits">' + bits.join("") + "</div>" +
+        (t.summary_rule ? '<p class="team-rule">' + esc(t.summary_rule) + "</p>" : "") +
+        (t.is_prior_cycle_baseline ? '<p class="team-prior">Based on prior-cycle criteria.</p>' : "") +
+        "</div>";
+    });
+    h += '</div><p class="team-foot">Indicative only, estimated from recorded scores against published state selection criteria. Not a selection decision.</p></div>';
+    return h;
+  }
+
+  function stateRowsFor(ni, code) {
+    return ((SL && SL.byShooter[ni]) || []).filter(function (e) { return code == null || e.code === code; }).map(function (e) {
+      var c = SL.comps[e.ci];
+      return { tier: "state", code: e.code, date: c.date, year: c.year, name: c.name, state: c.state, prec: c.prec, cat: e.cat, v: e.v, sci: e.ci };
+    });
+  }
+  function endorsedRowsFor(ni, ei) {
+    return (byProfile[ni + "|" + ei] || []).map(function (e) {
+      var c = COMPS[e.ci];
+      return { tier: "endorsed", code: EVCODE[e.ei], ei: e.ei, date: c.date, year: c.year, name: c.name, state: "", prec: "day", cat: e.cat, v: e.v, e: e };
+    });
+  }
+  function sortRows(rows) {
+    return rows.slice().sort(function (a, b) { return a.date.localeCompare(b.date) || (a.tier === b.tier ? 0 : a.tier === "endorsed" ? -1 : 1); });
+  }
+
+  function trendRows(rows, avg, best, showTier) {
+    if (!rows.length) return '<p class="empty">No scores recorded for this selection.</p>';
+    var W = 600, H = 270, L = 42, R = 14, T = 18, B = showTier ? 66 : 46;
+    var dates = rows.map(function (e) { return Date.parse(e.date + "T00:00:00Z"); });
+    var vs = rows.map(function (e) { return e.v; });
+    var t0 = Math.min.apply(null, dates), t1 = Math.max.apply(null, dates);
+    var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    if (avg != null) { lo = Math.min(lo, avg); hi = Math.max(hi, avg); }
+    var pad = Math.max(5, Math.round((hi - lo) * 0.15));
+    var y0 = Math.floor((lo - pad) / 5) * 5, y1 = Math.ceil((hi + pad) / 5) * 5;
+    if (y1 === y0) y1 = y0 + 5;
+    var pw = W - L - R, ph = H - T - B;
+    var X = function (t) { return t1 === t0 ? L + pw / 2 : L + ((t - t0) / (t1 - t0)) * pw; };
+    var Y = function (v) { return T + ph - ((v - y0) / (y1 - y0)) * ph; };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression chart">';
+    for (var i = 0; i <= 4; i++) {
+      var v = y0 + ((y1 - y0) * i) / 4, y = Y(v);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#DCE3DC"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5a6678">' + Math.round(v) + "</text>";
+    }
+    if (avg != null) {
+      var ya = Y(avg);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ya + '" y2="' + ya + '" stroke="#c9a000" stroke-dasharray="5 4" stroke-width="1.8"/>' +
+        '<text x="' + (W - R - 2) + '" y="' + (ya - 5) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8a6d00">Endorsed avg ' + avg.toFixed(1) + "</text>";
+    }
+    var pts = rows.map(function (e, k) { return [X(dates[k]), Y(e.v)]; });
+    var endPts = [], stPts = [];
+    rows.forEach(function (e, k) { (e.tier === "state" ? stPts : endPts).push(pts[k]); });
+    function poly(ps, stroke) {
+      if (ps.length < 2) return "";
+      return '<polyline fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round" points="' + ps.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>';
+    }
+    if (!showTier && pts.length > 1) {
+      s += '<polygon fill="rgba(0,107,63,.08)" points="' + L + "," + (T + ph) + " " + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + " " + (W - R) + "," + (T + ph) + '"/>';
+    }
+    s += poly(endPts, "#006B3F");
+    if (showTier) s += poly(stPts, "#C9960A").replace('stroke-width="2.2"', 'stroke-width="2.2" stroke-dasharray="6 4"');
+    else s += poly(stPts, "#006B3F");
+    rows.forEach(function (e, k) {
+      var isBest = best != null && e.v === best && e.tier !== "state";
+      var x = pts[k][0].toFixed(1), y = pts[k][1].toFixed(1);
+      var label = esc(e.name) + " · " + esc(e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date)) + " · " + e.v + (e.tier === "state" ? " · State" + (e.state ? " · " + esc(e.state) : "") : " · Endorsed") + (isBest ? " (personal best)" : "");
+      if (e.tier === "state" && showTier) {
+        var rr = 5.5;
+        s += '<polygon class="pt-state" points="' + x + "," + (pts[k][1] - rr).toFixed(1) + " " + (pts[k][0] + rr).toFixed(1) + "," + y + " " + x + "," + (pts[k][1] + rr).toFixed(1) + " " + (pts[k][0] - rr).toFixed(1) + "," + y + '" fill="#fff" stroke="#B8860B" stroke-width="2.2"><title>' + label + "</title></polygon>";
+      } else {
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + (isBest ? 6.5 : 4.5) + '" fill="' + (isBest ? "#F5B800" : "#006B3F") + '" stroke="#fff" stroke-width="1.8"><title>' + label + "</title></circle>";
+      }
+    });
+    var labels = {}, lastYear = null;
+    rows.forEach(function (e, k) { if (k === 0 || k === rows.length - 1 || e.year !== lastYear) labels[k] = 1; lastYear = e.year; });
+    Object.keys(labels).forEach(function (k) {
+      k = +k; var anchor = rows.length === 1 ? "middle" : k === 0 ? "start" : k === rows.length - 1 ? "end" : "middle";
+      var e = rows[k];
+      var txt = e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date);
+      s += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="' + anchor + '" font-size="11" fill="#5a6678">' + esc(txt.replace(/ \d{2}(\d{2})$/, " '$1")) + "</text>";
+    });
+    if (showTier) {
+      var ly = H - 8;
+      s += '<circle cx="' + (L + 6) + '" cy="' + (ly - 4) + '" r="4.5" fill="#006B3F"/><text x="' + (L + 16) + '" y="' + ly + '" font-size="11" fill="#3d4a43">Endorsed (Tier 1/2)</text>';
+      var lx = L + 130;
+      s += '<polygon points="' + lx + "," + (ly - 10) + " " + (lx + 6) + "," + (ly - 4) + " " + lx + "," + (ly + 2) + " " + (lx - 6) + "," + (ly - 4) + '" fill="#fff" stroke="#B8860B" stroke-width="2.2"/><text x="' + (lx + 12) + '" y="' + ly + '" font-size="11" fill="#3d4a43">State-sanctioned</text>';
+    }
     s += "</svg>";
     return s;
   }
@@ -2101,8 +2444,10 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (sw) { setSport(sw.dataset.switchSport, false); window.scrollTo(0, 0); return; }
       var dv = ev.target.closest("#up-callout [data-view], #sync-card [data-view]");
       if (dv) { setView(dv.dataset.view); window.scrollTo(0, 0); return; }
-      var t = ev.target.closest("#prof-evtabs button[data-ei]");
-      if (t) { profEi = +t.dataset.ei; renderProfile(); }
+      var t = ev.target.closest("#prof-evtabs button[data-code]");
+      if (t) { profCode = t.dataset.code; profEi = t.dataset.ei !== "" ? +t.dataset.ei : null; renderProfile(); return; }
+      var sc = ev.target.closest("#prof-scope button[data-scope]");
+      if (sc && !sc.disabled) { profScope = sc.dataset.scope; renderProfile(); }
     });
     window.addEventListener("hashchange", fromHash);
   }
