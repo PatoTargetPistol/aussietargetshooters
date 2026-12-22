@@ -706,28 +706,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 .src-badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;vertical-align:middle}
 .src-endorsed{background:var(--navy-soft);color:var(--green-deep);border:1px solid #b9d6c5}
 .src-state{background:#FFF6D1;color:var(--gold-ink);border:1px solid #E9CF62}
-.ah-tags .src-badge,.ah-tags .team-badge{margin-left:4px}
 .scope-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
 .scope-seg button[aria-pressed="true"]{background:var(--green-deep);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
 .scope-seg button[disabled]{opacity:.45;cursor:not-allowed}
 .scope-note{font-size:.82rem;color:var(--muted);flex:1 1 260px}
 .chart-note{margin:6px 4px 0}
 .row-state td{background:#FFFDF3}
-.team-badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;vertical-align:middle;margin-left:6px}
-.team-badge.likely{background:var(--green-deep);color:var(--gold);border:1px solid var(--green-deep)}
-.team-badge.contend{background:#fff;color:var(--green-deep);border:1.5px solid var(--gold-2)}
-.team-sec{margin-top:14px;border:1px solid #E9CF62;border-left:5px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,#FFFDF3,#fff);padding:12px 14px}
-.team-sec-h{font-weight:800;color:var(--green-deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.92rem}
-.team-star{color:var(--gold-2)}
-.team-home{font-weight:700;color:var(--muted);font-size:.8rem}
-.team-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
-.team-card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 12px}
-.team-card .team-badge{margin-left:0}
-.team-bits{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.82rem;color:var(--ink)}
-.team-bits b{color:var(--muted);font-weight:700}
-.team-rule{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
-.team-prior{margin:4px 0 0;font-size:.78rem;font-weight:700;color:var(--gold-ink)}
-.team-foot{margin:8px 0 0;font-size:.74rem;color:var(--muted)}
 .state-hits{padding:10px 16px;border-top:1px solid var(--line)}
 .state-hits-h{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
 .state-hit{appearance:none;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
@@ -743,6 +727,145 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   #view-rankings table.rank-tbl .rk.unranked{font-size:.72rem}
   #view-rankings table.rank-tbl .rk.plain{min-width:0;padding:0}
 }
+
+/* shooter profile features */
+.mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;align-items:stretch}
+.mk-grid.two{grid-template-columns:1fr 1fr}
+.mk-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.mk-card h2{margin:0;font-size:1.02rem}
+.mk-card .section-h{margin-bottom:10px}
+.mk-sub{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.mk-data{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-top:8px;background:#f1f4f1;color:#3d4a43;border:1px solid var(--line)}
+.mk-data.end{background:var(--navy-soft);color:var(--green-deep);border-color:#b9d6c5}
+.form-main{display:flex;align-items:center;gap:14px;margin-top:4px}
+.form-arrow{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;flex:none}
+.form-arrow.up{background:var(--green-deep);color:var(--gold)}
+.form-arrow.down{background:#fff;color:#9a3b2e;border:3px solid #d9a59b}
+.form-arrow.flat{background:#f1f4f1;color:#3d4a43}
+.form-num{font-size:2rem;font-weight:800;color:var(--green-deep);line-height:1}
+.form-lbl{font-size:.78rem;color:var(--muted);font-weight:700}
+.form-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.form-cmp div{background:#f7faf8;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.form-cmp .l{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.form-cmp .v{font-weight:800;font-size:1.15rem;color:var(--ink)}
+.last5{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.last5 span{font-size:.78rem;font-weight:800;border-radius:4px;padding:3px 7px;background:#fff;border:1px solid var(--line-2);color:var(--green-deep)}
+.last5 span.st{background:#FFF6D1;border-color:#E9CF62;color:var(--gold-ink)}
+.gap-item{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:9px 12px;margin-top:8px;background:#fff}
+.gap-big{font-size:1.35rem;font-weight:800;color:var(--green-deep)}
+.gap-txt{font-size:.84rem;color:var(--ink);margin-top:2px}
+.gap-meta{font-size:.74rem;color:var(--muted);margin-top:3px}
+.grade-badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 10px;font-weight:800;font-size:.82rem;letter-spacing:.04em;border:1.5px solid var(--green-deep);background:#fff;color:var(--green-deep)}
+.grade-badge.Elite{background:var(--green-deep);color:var(--gold);border-color:var(--green-deep)}
+.grade-badge.A{background:var(--gold);color:var(--green-ink);border-color:var(--gold-3)}
+.grade-badge.B{background:var(--navy-soft);color:var(--green-deep)}
+.grade-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.grade-big{font-size:2.2rem;font-weight:800;line-height:1;padding:10px 16px;border-radius:8px}
+.grade-scale{display:flex;gap:3px;margin-top:12px}
+.grade-scale div{flex:1;text-align:center;font-size:.7rem;font-weight:800;padding:5px 2px;border-radius:4px;background:#f1f4f1;color:#5a6678;border:1px solid var(--line)}
+.grade-scale div.on{background:var(--green-deep);color:var(--gold);border-color:var(--green-deep)}
+.grade-scale small{display:block;font-weight:700;font-size:.62rem;opacity:.85}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+.ms{border:1px solid var(--line);border-radius:8px;padding:9px 10px;display:flex;gap:9px;align-items:flex-start;background:#fff}
+.ms.locked{opacity:.62;background:#f7f8f7}
+.ms .ico{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;background:var(--gold);color:var(--green-ink);border:2px solid var(--gold-3)}
+.ms.locked .ico{background:#e6eae7;color:#6b7670;border-color:#cfd6d1}
+.ms .t{font-weight:800;font-size:.84rem;color:var(--ink)}
+.ms .d{font-size:.72rem;color:var(--muted)}
+.tag-pb{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.05em;border-radius:3px;padding:1px 5px;margin-left:5px;background:var(--gold);color:var(--green-ink);border:1px solid var(--gold-3);vertical-align:middle}
+.tag-sb{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.05em;border-radius:3px;padding:1px 5px;margin-left:4px;background:#fff;color:var(--green-deep);border:1.5px solid var(--green);vertical-align:middle}
+.tag-pb.past{background:#FFF6D1;color:var(--gold-ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:#3d4a43;margin:6px 4px 0}
+.ser-bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px;padding:0 4px}
+.ser-bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.ser-bars .bar{width:100%;background:var(--green);border-radius:3px 3px 0 0;min-height:2px}
+.ser-bars .b.best .bar{background:var(--gold-2)}
+.ser-bars .v{font-size:.72rem;font-weight:800;color:var(--green-deep)}
+.ser-bars .n{font-size:.68rem;color:var(--muted)}
+.ser-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ser-kpis div{background:#f7faf8;border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.ser-kpis .l{display:block;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ser-kpis .v{font-weight:800;font-size:1.05rem;color:var(--green-deep)}
+.mini-tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+.mini-tbl th,.mini-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mini-tbl th.l,.mini-tbl td.l{text-align:left}
+.mini-tbl th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.h2h-head{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:6px}
+.h2h-name{font-size:1.2rem;font-weight:800;color:var(--green-deep)}
+.h2h-name.r{text-align:right}
+.h2h-score{font-size:1.6rem;font-weight:800;color:var(--green-ink);background:var(--gold);border-radius:8px;padding:4px 14px;white-space:nowrap}
+.h2h-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
+.h2h-tbl td,.h2h-tbl th{padding:6px 8px;border-bottom:1px solid var(--line)}
+.h2h-tbl td.m{text-align:center;color:var(--muted);font-size:.78rem;font-weight:700}
+.h2h-tbl td.a{text-align:right;font-weight:800}
+.h2h-tbl td.b{text-align:left;font-weight:800}
+.h2h-tbl td.win{color:var(--green-deep);background:#EAF5EE}
+.h2h-tbl td.lose{color:#6b7670}
+.h2h-pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.h2h-pick select{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--gold);border-radius:6px;color:var(--green-ink);background:#fff;max-width:100%}
+.gtbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.gtbl th,.gtbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.gtbl th.l,.gtbl td.l{text-align:left}
+.gtbl th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f7faf8}
+.gtbl td.na{color:var(--muted);font-style:italic;text-align:left}
+.method{font-size:.88rem;line-height:1.5}
+.method li{margin:4px 0}
+@media (max-width:900px){.mk-grid,.mk-grid.two{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.mk-grid,.mk-grid.two{grid-template-columns:1fr}.ser-kpis{grid-template-columns:repeat(2,1fr)}.h2h-name{font-size:1rem}.h2h-score{font-size:1.2rem;padding:3px 10px}.ms-list{grid-template-columns:repeat(2,1fr)}}
+/* give tables full width so Score + PB/SB tags are visible without sideways scrolling */
+#view-profile .prof-grid{grid-template-columns:1fr}
+#mk-bottom .mk-grid.two{grid-template-columns:1fr 1.25fr}
+.mini-tbl td.l{white-space:normal}
+@media (max-width:900px){#mk-bottom .mk-grid.two{grid-template-columns:1fr}}
+#mk-bottom .mk-grid.two{grid-template-columns:1fr}
+@media (max-width:640px){
+  #prof-results .rank-tbl th:nth-child(n),#prof-results .rank-tbl td{padding-left:5px;padding-right:5px;font-size:.78rem}
+  #prof-results .rank-tbl th.pos,#prof-results .rank-tbl td.pos,#prof-results .rank-tbl th:nth-last-child(2),#prof-results .rank-tbl td:nth-last-child(2){display:none}
+  #prof-results .rank-tbl td.l{white-space:normal}
+  #prof-results .rank-tbl td.strong{white-space:nowrap}
+  .tag-pb,.tag-sb{margin-left:3px}
+}
+@media (max-width:640px){
+  #prof-results .rank-tbl th:nth-child(3),#prof-results .rank-tbl td:nth-child(3){display:none}
+  #prof-results .rank-tbl{table-layout:auto;width:100%}
+  #prof-results .rank-tbl td:first-child{white-space:nowrap}
+}
+.h2h-tbl tr.m-meet{display:none}
+@media (max-width:640px){
+  #mk-h2h .h2h-tbl td.m{display:none}
+  #mk-h2h .h2h-tbl tr.m-meet{display:table-row}
+  #mk-h2h .h2h-tbl tr.m-meet td{text-align:center;color:var(--muted);font-size:.74rem;font-weight:700;padding-top:0;background:#fafbfa}
+  #mk-h2h .h2h-tbl td.a,#mk-h2h .h2h-tbl td.b{border-bottom:none}
+  #mk-h2h .h2h-tbl td.b{text-align:right}
+}
+@media (max-width:640px){
+  #mk-h2h .h2h-tbl{table-layout:fixed;width:100%}
+  #mk-h2h .h2h-tbl th:first-child,#mk-h2h .h2h-tbl th:last-child{width:50%}
+  #mk-h2h .h2h-tbl th:nth-child(2){display:none}
+  #mk-h2h .h2h-tbl tr.m-meet td{white-space:normal;word-break:break-word}
+}
+#mk-series tr.m-ser{display:none}
+@media (max-width:640px){
+  #mk-series .mini-tbl th:nth-child(n+3),#mk-series .mini-tbl td:nth-child(n+3){display:none}
+  #mk-series .mini-tbl tr.m-ser{display:table-row}
+  #mk-series .mini-tbl tr.m-ser td{display:table-cell;text-align:left;font-size:.76rem;color:var(--muted);padding-top:0;white-space:normal;background:#fafbfa}
+  #mk-series .mini-tbl tr.m-ser td:first-child{display:none}
+  #mk-series .mini-tbl td:nth-child(-n+2){border-bottom:none}
+  #mk-series .mini-tbl{width:100%;table-layout:auto}
+}
+.gtbl tr.g-m{display:none}
+@media (max-width:640px){
+  .gtbl thead,.gtbl tbody tr:not(.g-m){display:none}
+  .gtbl tr.g-m{display:table-row}
+  .gtbl tr.g-m td{text-align:left;white-space:normal;font-size:.82rem;line-height:1.45;padding:8px 4px}
+  .gtbl{width:100%}
+}
+
+.grades-link{font-weight:700}
+#view-grades .mk-card{margin-top:14px}
+
+/* Rank within state (profile hero) */
+.ah-tag.state-rank{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;vertical-align:middle;margin-left:6px;background:#fff;color:var(--green-deep);border:1.5px solid var(--green-deep)}
 </style>
 </head>
 <body>
@@ -1139,6 +1262,25 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
             <p class="fineprint in-card">Place = position by qualification score among finishers in this dataset for that competition and event.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-grades" hidden aria-labelledby="grades-h">
+      <div class="wrap">
+        <div class="prof-toolbar">
+          <button type="button" class="link-arrow back" id="grades-back" data-view="rankings"><span aria-hidden="true">←</span> <span>Back to rankings</span></button>
+        </div>
+        <div class="section-h"><h2 id="grades-h">Official grade tables</h2><p>The published grading systems used for ISSF pistol, rifle and shotgun in Australia, with how a shooter's grade is determined.</p></div>
+        <div class="mk-card method"><b>About these tables</b>
+          <ul class="method">
+            <li>Pistol: grades Master, A, B, C and D, with separate junior tables where published. Men's and Women's 10m Air Pistol and 25m Pistol use the same scores.</li>
+            <li>Rifle: national grades A, B, C and D (3 Positions: A, B and C).</li>
+            <li>Shotgun: ISSF Trap and ISSF Skeet grades AA, A, B and C, set by percentage of targets hit.</li>
+            <li>Where no official table was found for an event, no grade is shown.</li>
+            <li>Grades are separate from APS rankings, which stay Endorsed (Tier 1/2) only.</li>
+          </ul>
+        </div>
+        <div id="grades-host"></div>
       </div>
     </section>
 
@@ -1767,12 +1909,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("ath-grid").innerHTML = slice.map(function (a) {
       if (a.stateOnly) {
         return '<button type="button" class="ath ath-state" data-ni="' + a.ni + '"><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
-          '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + stateOnlyBadge(a.ni) + teamBadgeSmall(a.ni) + '</span><span class="ath-meta">' + a.codes.map(codePill).join("") + "</span>" +
+          '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + stateOnlyBadge(a.ni) + '</span><span class="ath-meta">' + a.codes.map(codePill).join("") + "</span>" +
           '<span class="ath-sub">Best (state) ' + a.best + " · " + a.n + " state score" + (a.n === 1 ? "" : "s") + "</span></span></button>";
       }
       var stN = SL && SL.byShooter[a.ni] ? SL.byShooter[a.ni].length : 0;
       return '<button type="button" class="ath" data-ni="' + a.ni + '"' + (a.ei != null ? ' data-ei="' + a.ei + '"' : "") + '><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
-        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + teamBadgeSmall(a.ni) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
+        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
         '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + (stN ? " · +" + stN + " state" : "") + "</span></span></button>";
     }).join("");
     $("ath-empty").hidden = list.length > 0;
@@ -1819,7 +1961,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("prof-evtabs").innerHTML = tabs.length > 1 ? tabs.map(function (x) {
       return '<button type="button" role="tab" data-ei="' + (x.ei == null ? "" : x.ei) + '" data-code="' + esc(x.code) + '" aria-selected="' + (x.code === code) + '">' + esc(codeName(x.code)) + "</button>";
     }).join("") : "";
-    if (!code) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; return; }
+    if (!code) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; if ($("pf-host")) $("pf-host").innerHTML = ""; return; }
 
     var endRows = p ? endorsedRowsFor(ni, p.ei) : [];
     var stRows = stateRowsFor(ni, code);
@@ -1836,7 +1978,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       '<div class="ah-main"><p class="hero-kicker">Athlete profile</p><h1 id="prof-name">' + esc(NAMES[ni]) + '</h1>' +
       '<div class="ah-tags"><span class="ah-tag">' + esc(codeName(code)) + '</span><span class="ah-tag">AUS · Domestic</span>' +
       (stateOnly ? stateOnlyBadge(ni) : (hasSt ? ' <span class="src-badge src-state">+' + stAllCount + " state score" + (stAllCount === 1 ? "" : "s") + "</span>" : "")) +
-      teamBadgeSmall(ni) + "</div></div>";
+      stateRankBadge(ni, code) + "</div></div>";
 
     var toggle = (hasSt || !hasEnd) && (hasSt) ?
       '<div class="scope-row"><div class="seg scope-seg" id="prof-scope" role="group" aria-label="Score sources">' +
@@ -1870,7 +2012,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     $("prof-head").innerHTML =
       '<div class="prof-avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/></g></svg><span class="ini">' + esc(initials(NAMES[ni]).toUpperCase()) + "</span></div>" +
       '<div class="prof-info"><h2>' + esc(NAMES[ni]) + (stateOnly ? " " + stateOnlyBadge(ni) : "") + '</h2><p class="prof-ev">' + esc(codeFullName(code)) + " · " + summary + "</p>" +
-      '<div class="prof-kpis">' + kpis + "</div>" + renderTeamSection(ni) + "</div>";
+      '<div class="prof-kpis">' + kpis + "</div>" + "</div>";
 
     var headEl = $("prof-scope-host");
     if (!headEl) {
@@ -1888,27 +2030,8 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       (showAll && hasSt ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
 
     var showSrc = hasSt;
-    $("prof-results").innerHTML = '<table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th>' + (showSrc ? '<th class="l">Source</th>' : "") + '<th class="pos">Place</th><th>Field</th><th>Score</th></tr></thead><tbody>' +
-      rows.slice().reverse().map(function (row) {
-        var catTxt = row.cat && row.cat !== "Men" && row.cat !== "Women" ? ' <span class="na">(' + esc(row.cat) + ")</span>" : "";
-        if (row.tier === "endorsed") {
-          var e = row.e;
-          var field = ranked(byComp[e.ci + "|" + e.ei] || []);
-          var me = field.filter(function (x) { return x.e.ni === ni; })[0];
-          var place = me ? me.rank : null;
-          return '<tr><td class="l">' + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" + catTxt + "</td>" +
-            (showSrc ? '<td class="l">' + endorsedBadge() + "</td>" : "") +
-            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + "</td></tr>";
-        }
-        var fld = SL.entries.filter(function (x) { return x.ci === row.sci && x.code === row.code; }).map(function (x) { return x.v; }).sort(function (a, b) { return b - a; });
-        var pl = fld.indexOf(row.v) + 1;
-        var c = SL.comps[row.sci];
-        return '<tr class="row-state"><td class="l">' + esc(fmtStateDate(c)) + '</td><td class="l">' + esc(row.name) + catTxt + "</td>" +
-          (showSrc ? '<td class="l">' + stateBadge(row.state) + "</td>" : "") +
-          '<td class="pos">' + (pl ? rankBadge(pl, true) : "—") + "</td><td>" + fld.length + '</td><td class="strong">' + row.v + "</td></tr>";
-      }).join("") + "</tbody></table>" +
-      (rows.length ? "" : '<p class="empty">No endorsed scores for this event.</p>') +
-      (showSrc && showAll ? '<p class="fineprint in-card">Place for state-sanctioned rows = position by score among state-sanctioned results recorded for that competition and event.</p>' : "");
+    $("prof-results").innerHTML = pfResultsTable(ni, code, rows, showSrc);
+    pfRenderFeatures(ni, code);
   }
   function pk(l, v) { return '<div class="pk"><span class="l">' + esc(l) + '</span><span class="v">' + esc(v) + "</span></div>"; }
 
@@ -1973,13 +2096,13 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     var evMeta = {};
     (raw.events || []).forEach(function (e) { evMeta[e.code] = e; });
     (L.events || []).forEach(function (e) { if (!evMeta[e.code]) evMeta[e.code] = e; });
-    var entries = (L.entries || []).map(function (e) { return { ni: e[0], code: e[1], ci: e[2], cat: e[3] || "", v: e[4], tier: "state" }; });
+    var entries = (L.entries || []).map(function (e, i) { return { ni: e[0], code: e[1], ci: e[2], cat: e[3] || "", v: e[4], tier: "state", idx: i }; });
     var byShooter = {}, shootersWithState = {};
     entries.forEach(function (e) { (byShooter[e.ni] = byShooter[e.ni] || []).push(e); shootersWithState[e.ni] = 1; });
     var stateOnly = {};
     for (var i = endorsedNames.length; i < names.length; i++) stateOnly[i] = 1;
     return { raw: L, present: !!L.present, names: names, comps: comps, evMeta: evMeta, entries: entries, byShooter: byShooter,
-      stateOnly: stateOnly, homeState: L.homeState || {}, teamTags: L.teamTags || {}, endorsedCount: endorsedNames.length };
+      stateOnly: stateOnly, homeState: L.homeState || {}, endorsedCount: endorsedNames.length };
   }
   function hasState(ni) { return !!(SL && SL.byShooter[ni] && SL.byShooter[ni].length); }
   function isStateOnly(ni) { return !!(SL && SL.stateOnly[ni]); }
@@ -2015,46 +2138,12 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     if (c.prec === "month") return m[parseInt(p[1], 10) - 1] + " " + p[0];
     return fmtDate(c.date);
   }
-  function teamTagsFor(ni) { return (SL && SL.teamTags[String(ni)]) || []; }
-  function teamBadgeSmall(ni) {
-    var t = teamTagsFor(ni);
-    if (!t.length) return "";
-    var best = t[0];
-    var label = best.state + " State Team · " + (best.status === "likely" ? "Likely" : "In contention");
-    return ' <span class="team-badge' + (best.status === "likely" ? " likely" : " contend") + '">' + esc(label) + (t.length > 1 ? " +" + (t.length - 1) : "") + "</span>";
-  }
   function fmtScore(v) { return v == null ? "—" : (Math.round(v * 10) / 10).toString(); }
-  function renderTeamSection(ni) {
-    var tags = teamTagsFor(ni);
-    if (!tags.length) return "";
-    var hs = SL.homeState[ni];
-    var h = '<div class="team-sec"><div class="team-sec-h"><span class="team-star" aria-hidden="true">★</span> State team selection indicator' +
-      (hs ? ' <span class="team-home">Home state: ' + esc(hs) + "</span>" : "") + "</div><div class=\"team-cards\">";
-    tags.forEach(function (t) {
-      var likely = t.status === "likely";
-      var bits = [];
-      if (t.target_match) bits.push("<span><b>Target:</b> " + esc(t.target_match) + "</span>");
-      bits.push("<span><b>Event:</b> " + esc(codeFullName(t.event)) + (t.category && t.category !== "Open" ? " (" + esc(t.category) + ")" : "") + "</span>");
-      if (t.state_rank != null) bits.push("<span><b>State rank:</b> " + t.state_rank + (t.team_size ? " of top " + t.team_size : "") + "</span>");
-      else if (t.team_size) bits.push("<span><b>Team size:</b> " + t.team_size + "</span>");
-      if (t.qualifying_avg != null) bits.push("<span><b>Qualifying avg:</b> " + fmtScore(t.qualifying_avg) + "</span>");
-      bits.push("<span><b>Scores in window:</b> " + t.scores_in_window + (t.scores_required ? " of " + t.scores_required + " required" : "") + "</span>");
-      if (t.min_qualifying_score != null) bits.push("<span><b>Minimum qualifying score:</b> " + fmtScore(t.min_qualifying_score) + "</span>");
-      h += '<div class="team-card' + (likely ? " likely" : " contend") + '">' +
-        '<div class="team-card-t"><span class="team-badge' + (likely ? " likely" : " contend") + '">' + esc(t.state) + " State Team · " + (likely ? "Likely" : "In contention") + "</span></div>" +
-        '<div class="team-bits">' + bits.join("") + "</div>" +
-        (t.summary_rule ? '<p class="team-rule">' + esc(t.summary_rule) + "</p>" : "") +
-        (t.is_prior_cycle_baseline ? '<p class="team-prior">Based on prior-cycle criteria.</p>' : "") +
-        "</div>";
-    });
-    h += '</div><p class="team-foot">Indicative only, estimated from recorded scores against published state selection criteria. Not a selection decision.</p></div>';
-    return h;
-  }
 
   function stateRowsFor(ni, code) {
     return ((SL && SL.byShooter[ni]) || []).filter(function (e) { return code == null || e.code === code; }).map(function (e) {
       var c = SL.comps[e.ci];
-      return { tier: "state", code: e.code, date: c.date, year: c.year, name: c.name, state: c.state, prec: c.prec, cat: e.cat, v: e.v, sci: e.ci };
+      return { tier: "state", code: e.code, date: c.date, year: c.year, name: c.name, state: c.state, prec: c.prec, cat: e.cat, v: e.v, sci: e.ci, idx: e.idx };
     });
   }
   function endorsedRowsFor(ni, ei) {
@@ -2335,7 +2424,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile", "syncing"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile", "grades", "syncing"];
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
     applySportData(sp);
@@ -2374,6 +2463,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
       if (v === "highscores") renderHighScores();
       if (v === "upcoming") renderUpcoming();
       if (v === "criteria") renderCriteria();
+      if (v === "grades") ogRenderGrades();
     }
     renderHero(); renderPills();
     if (!keepHash && v !== "profile") {
@@ -2509,7 +2599,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     if (h.indexOf("shooter=") === 0) {
       var name = decodeURIComponent(h.slice(8)), ni = NAMES.indexOf(name);
       if (ni >= 0) { if (!(state.view === "profile" && profNi === ni)) openShooter(ni, null); }
-    } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria"].indexOf(h) >= 0) {
+    } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
       setView(h, true);
     } else if (state.view === "profile") {
       setView(profFrom === "profile" ? "rankings" : profFrom, true);
@@ -2702,6 +2792,654 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
     window.scrollTo(0, 0);
   });
 
+  /* ===================== Shooter profile features =====================
+     PB / season-best tags, current form, gap to next target, official grade card,
+     milestones, series breakdown and head-to-head. Everything is computed in the
+     browser from the site data (entries, state layer, series/grade side arrays), so it stays correct after each rebuild.
+     Features use All Events (Endorsed + state-sanctioned) scores for the selected event,
+     except ranking figures (APS, APS rank, Top-3 avg) which stay Endorsed (Tier 1/2) only. */
+  var PF_CACHE = {};
+  function pfData() {
+    var sp = state.sport;
+    if (PF_CACHE[sp]) return PF_CACHE[sp];
+    var raw = CUR.raw, det = raw.detail || [], sdet = (raw.stateLayer && raw.stateLayer.detail) || [];
+    var rows = [], byShooter = {};
+    (raw.entries || []).forEach(function (e, i) {
+      var c = COMPS[e[2]], d = det[i] || ["", ""];
+      var r = { tier: "endorsed", idx: i, ni: e[0], code: EVCODE[e[1]], ci: e[2], cat: e[3] || "", v: e[4], date: c.date, year: c.year, comp: c.name, state: "", prec: "day", seriesTxt: d[0] || "", grade: d[1] || "" };
+      rows.push(r); (byShooter[r.ni] = byShooter[r.ni] || []).push(r);
+    });
+    if (SL) SL.entries.forEach(function (e, i) {
+      var c = SL.comps[e.ci], d = sdet[i] || ["", ""];
+      var r = { tier: "state", idx: i, ni: e.ni, code: e.code, ci: e.ci, cat: e.cat || "", v: e.v, date: c.date, year: c.year, comp: c.name, state: c.state, prec: c.prec, seriesTxt: d[0] || "", grade: d[1] || "" };
+      rows.push(r); (byShooter[r.ni] = byShooter[r.ni] || []).push(r);
+    });
+    var fields = {};
+    rows.forEach(function (r) { var k = r.tier + "|" + r.ci + "|" + r.code; (fields[k] = fields[k] || []).push(r.v); });
+    Object.keys(fields).forEach(function (k) { fields[k].sort(function (a, b) { return b - a; }); });
+    var evMeta = {};
+    EV.forEach(function (e) { evMeta[e.code] = e; });
+    if (SL) Object.keys(SL.evMeta).forEach(function (c) { if (!evMeta[c]) evMeta[c] = SL.evMeta[c]; });
+    var X = { rows: rows, byShooter: byShooter, fields: fields, evMeta: evMeta };
+    PF_CACHE[sp] = X;
+    return X;
+  }
+  function pfSort(rs) {
+    return rs.slice().sort(function (a, b) {
+      return a.date.localeCompare(b.date) || (a.tier === b.tier ? (a.ci - b.ci) : a.tier === "endorsed" ? -1 : 1);
+    });
+  }
+  function pfRows(ni, code) {
+    var rs = pfData().byShooter[ni] || [];
+    if (code != null) rs = rs.filter(function (r) { return r.code === code; });
+    return pfSort(rs);
+  }
+  function pfMean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+  function pfR1(x) { return x == null ? null : Math.round((x + 1e-9) * 10) / 10; }
+  function pfF1(v) { return v == null ? "—" : Number(v).toFixed(1); }
+  function pfFmt(v) { if (v == null) return "—"; return Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toFixed(1); }
+  function pfDate(r) { return r.tier === "state" ? fmtStateDate(r) : fmtDate(r.date); }
+  function pfPlace(r) {
+    var f = pfData().fields[r.tier + "|" + r.ci + "|" + r.code] || [];
+    return { place: f.indexOf(r.v) + 1, field: f.length };
+  }
+
+  /* PB / season best */
+  function pfPbSb(rs) {
+    var pb = null, sb = {}, out = [];
+    rs.forEach(function (r) {
+      var a = {}; Object.keys(r).forEach(function (k) { a[k] = r[k]; });
+      a.pbThen = pb === null || r.v > pb;
+      if (a.pbThen) pb = r.v;
+      out.push(a);
+    });
+    if (out.length) {
+      var best = Math.max.apply(null, out.map(function (r) { return r.v; }));
+      var yb = {};
+      out.forEach(function (r) { yb[r.year] = Math.max(yb[r.year] == null ? -Infinity : yb[r.year], r.v); });
+      out.forEach(function (r) { r.isPB = r.v === best; r.isSB = r.v === yb[r.year]; });
+    }
+    return out;
+  }
+  function pfTags(a) {
+    var t = "";
+    if (a.isPB) t += '<span class="tag-pb" title="Personal best">PB</span>';
+    else if (a.pbThen) t += '<span class="tag-pb past" title="Personal best at the time">PB then</span>';
+    if (a.isSB) t += '<span class="tag-sb" title="Season best ' + a.year + '">SB ' + String(a.year).slice(2) + "</span>";
+    return t;
+  }
+
+  /* Current form */
+  function pfForm(rs) {
+    if (!rs.length) return null;
+    var season = Math.max.apply(null, rs.map(function (r) { return r.year; }));
+    var srs = rs.filter(function (r) { return r.year === season; }).map(function (r) { return r.v; });
+    var last = rs.slice(-5);
+    var la = pfMean(last.map(function (r) { return r.v; })), sa = pfMean(srs);
+    var diff = la - sa;
+    return { season: season, seasonAvg: pfR1(sa), seasonN: srs.length, lastN: last.length, lastAvg: pfR1(la), diff: pfR1(diff),
+      dir: diff > 0.049 ? "up" : diff < -0.049 ? "down" : "flat", last: last };
+  }
+  function pfFormCard(rs) {
+    var f = pfForm(rs);
+    var h = '<div class="mk-card" id="mk-form"><div class="section-h sm in-card"><h2>Current form</h2></div>';
+    if (!f) return h + '<p class="empty">No scores.</p></div>';
+    var arrow = f.dir === "up" ? "▲" : f.dir === "down" ? "▼" : "▬";
+    var d = Math.abs(f.diff);
+    h += '<div class="form-main"><div class="form-arrow ' + f.dir + '" aria-hidden="true">' + arrow + '</div><div><div class="form-num">' + pfF1(f.lastAvg) + '</div><div class="form-lbl">Last ' + f.lastN + " score" + (f.lastN === 1 ? "" : "s") + ' average</div></div></div>';
+    h += '<div class="form-cmp"><div><span class="l">' + f.season + ' season avg</span><span class="v">' + pfF1(f.seasonAvg) + '</span></div><div><span class="l">Difference</span><span class="v">' + (f.diff > 0 ? "+" : "") + pfF1(f.diff) + "</span></div></div>";
+    h += '<div class="last5">' + f.last.map(function (r) { return '<span class="' + (r.tier === "state" ? "st" : "") + '" title="' + esc(r.comp) + " · " + esc(pfDate(r)) + '">' + pfFmt(r.v) + "</span>"; }).join("") + "</div>";
+    h += '<p class="mk-sub">' + (f.dir === "up" ? "Up: the last " + f.lastN + " scores average " + pfF1(d) + " above" : f.dir === "down" ? "Down: the last " + f.lastN + " scores average " + pfF1(d) + " below" : "Level with") + " the " + f.season + " season average (" + f.seasonN + " score" + (f.seasonN === 1 ? "" : "s") + "). Gold-tinted chips are state-sanctioned scores.</p>";
+    return h + '<span class="mk-data">Data: All Events (Endorsed + state), this event</span></div>';
+  }
+
+  /* Gap to next target */
+  function pfProfileOf(ni, code) {
+    var ei = EVCODE.indexOf(code);
+    if (ei < 0) return null;
+    return (shooterProfiles[ni] || []).filter(function (p) { return p.ei === ei; })[0] || null;
+  }
+  function pfApsGap(ni, code) {
+    var p = pfProfileOf(ni, code);
+    if (!p) return { available: false, reason: "No Endorsed (Tier 1/2) scores in this event, so no ranking position." };
+    var ei = EVCODE.indexOf(code);
+    var ps = PROFILES.filter(function (q) { return q.ei === ei; });
+    var names = CUR.NAMES;
+    if (p.saAps != null) {
+      var above = ps.filter(function (q) { return q.saAps != null && q.saRank != null && q.saRank < p.saRank; });
+      if (!above.length) return { available: true, basis: "Published APS", rank: p.saRank, value: p.saAps, top: true };
+      var br = Math.max.apply(null, above.map(function (q) { return q.saRank; }));
+      var t = above.filter(function (q) { return q.saRank === br; });
+      var tv = Math.min.apply(null, t.map(function (q) { return q.saAps; }));
+      return { available: true, basis: "Published APS", rank: p.saRank, value: p.saAps, targetRank: br, targetValue: tv, gap: pfR1(tv - p.saAps),
+        targetNames: t.filter(function (q) { return q.saAps === tv; }).map(function (q) { return names[q.ni]; }).slice(0, 2) };
+    }
+    if (p.domAps == null) return { available: false, reason: "Position #" + p.rank + " in this event's ranking list, but fewer than 3 Endorsed scores, so there is no Top-3 average to measure a points gap." };
+    var ab2 = ps.filter(function (q) { return q.rank < p.rank && q.domAps != null; });
+    if (!ab2.length) return { available: true, basis: "Top-3 avg", rank: p.rank, value: p.domAps, top: true };
+    var br2 = Math.max.apply(null, ab2.map(function (q) { return q.rank; }));
+    var t2 = ab2.filter(function (q) { return q.rank === br2; });
+    var tv2 = Math.min.apply(null, t2.map(function (q) { return q.domAps; }));
+    return { available: true, basis: "Top-3 avg (ranking list position)", rank: p.rank, value: p.domAps, targetRank: br2, targetValue: tv2, gap: pfR1(tv2 - p.domAps),
+      targetNames: t2.filter(function (q) { return q.domAps === tv2; }).map(function (q) { return names[q.ni]; }).slice(0, 2) };
+  }
+  var PF_FAM = { M10AP: ["M10AP", "AP10"], W10AP: ["W10AP", "AP10"], M10AR: ["M10AR", "AR10"], W10AR: ["W10AR", "AR10"], M50RP: ["M50RP", "R50P"], W50RP: ["W50RP", "R50P"], M50R3P: ["M50R3P", "R503P"], W50R3P: ["W50R3P", "R503P"], MTR: ["MTR", "TR"], WTR: ["WTR", "TR"], MSK: ["MSK", "SK"], WSK: ["WSK", "SK"] };
+  function pfGapCard(ni, code) {
+    var h = '<div class="mk-card" id="mk-gap"><div class="section-h sm in-card"><h2>Gap to next target</h2></div>';
+    var g = pfApsGap(ni, code);
+    if (g.available) {
+      if (g.top) h += '<div class="gap-item"><div class="gap-big">#' + g.rank + '</div><div class="gap-txt">Top of the ' + esc(g.basis) + " list for this event.</div></div>";
+      else h += '<div class="gap-item"><div class="gap-big">' + pfF1(g.gap) + ' <span style="font-size:.8rem">pts</span></div><div class="gap-txt">behind #' + g.targetRank + " (" + esc((g.targetNames || []).join(" / ")) + ", " + esc(g.basis) + " " + pfF1(g.targetValue) + "). Currently #" + g.rank + " with " + pfF1(g.value) + '.</div><div class="gap-meta">' + esc(g.basis) + " · Endorsed (Tier 1/2) only</div></div>";
+    } else h += '<div class="gap-item"><div class="gap-txt">' + esc(g.reason) + "</div></div>";
+    return h + '<span class="mk-data end">Ranking gap: Endorsed (Tier 1/2) only</span></div>';
+  }
+
+  /* Rank within state (Endorsed Tier 1/2 only, home state from the site's home-state data) */
+  var SR_CACHE = {};
+  function srTable() {
+    var sp = state.sport;
+    if (SR_CACHE[sp]) return SR_CACHE[sp];
+    var home = (SL && SL.homeState) || {};
+    var byEv = {};
+    PROFILES.forEach(function (p) { (byEv[p.ei] = byEv[p.ei] || []).push(p); });
+    var out = {};
+    Object.keys(byEv).forEach(function (ei) {
+      var rows = byEv[ei].map(function (p) { return { ni: p.ni, name: NAMES[p.ni] || p.name, saAps: p.saAps, saRank: p.saRank, best: p.best }; });
+      // Same order as the national ranking list sorted by Published APS (descending).
+      rows.sort(function (a, b) {
+        var x = a.saAps, y = b.saAps, xn = x == null, yn = y == null;
+        if (xn && yn) return (b.best - a.best) || a.name.localeCompare(b.name);
+        if (xn) return 1; if (yn) return -1;
+        if (x !== y) return y - x;
+        var ar = a.saRank, br = b.saRank;
+        if (ar != null && br != null && ar !== br) return ar - br;
+        if (ar != null && br == null) return -1;
+        if (ar == null && br != null) return 1;
+        return (b.best - a.best) || a.name.localeCompare(b.name);
+      });
+      var groups = {};
+      rows.forEach(function (r) { var st = home[String(r.ni)]; if (st) (groups[st] = groups[st] || []).push(r.ni); });
+      Object.keys(groups).forEach(function (st) {
+        groups[st].forEach(function (ni, i) { out[ni + '|' + ei] = { state: st, rank: i + 1, of: groups[st].length }; });
+      });
+    });
+    SR_CACHE[sp] = out;
+    return out;
+  }
+  function stateRankOf(ni, code) {
+    var ei = EVCODE.indexOf(code);
+    if (ei < 0) return null;              // state-only event: no Endorsed ranking
+    if (!(byProfile[ni + '|' + ei] || []).length) return null;  // no Endorsed score in this event
+    return srTable()[ni + '|' + ei] || null;  // no home state -> none
+  }
+  function stateRankBadge(ni, code) {
+    var r = stateRankOf(ni, code);
+    if (!r) return '';
+    return ' <span class="ah-tag state-rank" title="Position among ' + esc(r.state) + ' shooters in this event, ordered as in the national ranking list (Endorsed Tier 1/2 only)">' + esc(r.state) + ' rank ' + r.rank + ' of ' + r.of + '</span>';
+  }
+
+  /* Official grades */
+  var OG_P = {
+    M10AP: ["10m Air Pistol Men", [["Master", 575], ["A", 560], ["B", 540], ["C", 500]]],
+    W10AP: ["10m Air Pistol Women", [["Master", 575], ["A", 560], ["B", 540], ["C", 500]]],
+    AP10: ["10m Air Pistol (Men/Women same bands)", [["Master", 575], ["A", 560], ["B", 540], ["C", 500]]],
+    M25RF: ["25m Rapid Fire", [["Master", 575], ["A", 560], ["B", 525], ["C", 470]]],
+    STD25: ["25m Standard Pistol", [["Master", 570], ["A", 555], ["B", 530], ["C", 500]]],
+    CFP25: ["25m Centre Fire Pistol", [["Master", 583], ["A", 565], ["B", 540], ["C", 500]]],
+    M25P: ["25m Pistol Men", [["Master", 580], ["A", 555], ["B", 530], ["C", 480]]],
+    W25P: ["25m Pistol Women", [["Master", 580], ["A", 555], ["B", 530], ["C", 480]]],
+    P25: ["25m Pistol (Men/Women same bands)", [["Master", 580], ["A", 555], ["B", 530], ["C", 480]]],
+    P50: ["50m Pistol", [["Master", 555], ["A", 540], ["B", 510], ["C", 465]]]
+  };
+  var OG_PJ = {
+    M10AP: [["Master", 565], ["A", 540], ["B", 510], ["C", 450]], W10AP: [["Master", 565], ["A", 540], ["B", 510], ["C", 450]], AP10: [["Master", 565], ["A", 540], ["B", 510], ["C", 450]],
+    M25RF: [["Master", 565], ["A", 545], ["B", 515], ["C", 460]], STD25: [["Master", 560], ["A", 550], ["B", 510], ["C", 465]],
+    M25P: [["Master", 580], ["A", 550], ["B", 510], ["C", 465]], W25P: [["Master", 580], ["A", 550], ["B", 510], ["C", 465]], P25: [["Master", 580], ["A", 550], ["B", 510], ["C", 465]],
+    P50: [["Master", 545], ["A", 530], ["B", 500], ["C", 450]]
+  };
+  var OG_R_PRONE = ["50m Prone", [["A", 591], ["B", 576], ["C", 564]]], OG_R_AIR = ["10m Air Rifle 60", [["A", 590], ["B", 575], ["C", 550]]], OG_R_3P = ["50m 3 Positions 3x20", [["A", 570], ["B", 550]]];
+  var OG_R = { R50P: OG_R_PRONE, M50RP: OG_R_PRONE, W50RP: OG_R_PRONE, AR10: OG_R_AIR, M10AR: OG_R_AIR, W10AR: OG_R_AIR, R503P: OG_R_3P, M50R3P: OG_R_3P, W50R3P: OG_R_3P };
+  var OG_TR = ["ISSF Trap", [["AA", 92.5], ["A", 86.0], ["B", 79.5], ["C", 72.0]]], OG_SK = ["ISSF Skeet", [["AA", 93.5], ["A", 85.5], ["B", 75.0], ["C", 68.0]]];
+  var OG_S = { MTR: OG_TR, WTR: OG_TR, TR: OG_TR, MSK: OG_SK, WSK: OG_SK, SK: OG_SK };
+  var OG_OK = { Master: 1, A: 1, B: 1, C: 1, D: 1, AA: 1 };
+  function ogBand(v, bands, lowest) {
+    for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] - 1e-9) return bands[i][0];
+    return lowest;
+  }
+  function ogOfficial(ni, code) {
+    var disc = state.sport;
+    var rs = pfRows(ni, code);
+    var rec = rs.filter(function (r) { return OG_OK[r.grade]; });
+    var o = { recorded: rec };
+    var jr = rs.filter(function (r) { return /junior|youth/i.test(r.cat || ""); }).length;
+    o.juniorRows = jr; o.nRows = rs.length;
+    if (disc === "pistol") {
+      if (!OG_P[code]) { o.available = false; o.reason = "No official grading table found for this event."; return o; }
+      var name = OG_P[code][0], bands = OG_P[code][1];
+      var jun = jr > 0 && jr === rs.length && !!OG_PJ[code];
+      if (jun) { bands = OG_PJ[code]; name += " Junior"; }
+      o.available = true; o.system = "pistol"; o.table = name; o.bands = bands; o.lowest = "D"; o.juniorTable = jun;
+      o.mixedJunior = jr > 0 && jr < rs.length;
+      var best = rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null;
+      o.best = best;
+      o.reached = best != null ? ogBand(best, bands, "D") : null;
+      var breaks = [];
+      bands.forEach(function (b) {
+        var hit = rs.filter(function (r) { return r.v >= b[1]; })[0];
+        if (hit) breaks.push({ grade: b[0], cut: b[1], date: hit.date, v: hit.v, prec: hit.prec, tier: hit.tier, year: hit.year });
+      });
+      o.breaks = breaks;
+      var latest = rec.length ? rec[rec.length - 1] : null;
+      o.latestRecorded = latest;
+      if (latest) {
+        o.grade = latest.grade; o.basis = "recorded";
+        var gs = {}; rec.forEach(function (r) { gs[r.grade] = 1; });
+        o.recordedVaries = Object.keys(gs).length > 1;
+      } else if (o.reached) { o.grade = o.reached; o.basis = "reached"; }
+      else { o.grade = null; o.basis = null; }
+    } else if (disc === "rifle") {
+      if (!OG_R[code]) { o.available = false; o.reason = "No official national grading table found for this event."; return o; }
+      var rn = OG_R[code][0], rb = OG_R[code][1];
+      o.available = true; o.system = "rifle"; o.table = rn; o.bands = rb; o.lowest = rb.length === 2 ? "C" : "D";
+      var last = rs.length ? rs[rs.length - 1] : null;
+      if (last) o.latest = { row: last, v: last.v, band: ogBand(last.v, rb, o.lowest) };
+      var rbest = rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null;
+      o.best = rbest; o.bestBand = rbest != null ? ogBand(rbest, rb, o.lowest) : null;
+      o.grade = null; o.basis = "scale-only";
+    } else {
+      if (!OG_S[code]) { o.available = false; o.reason = "No official grading table found for this event."; return o; }
+      o.available = true; o.system = "shotgun"; o.table = OG_S[code][0]; o.bands = OG_S[code][1]; o.lowest = "C";
+      var sl = rec.length ? rec[rec.length - 1] : null;
+      o.latestRecorded = sl;
+      o.grade = sl ? sl.grade : null; o.basis = sl ? "recorded" : null;
+    }
+    return o;
+  }
+  function ogLabel(g) { return g == null ? "—" : g + " Grade"; }
+  function ogScale(o, on) {
+    var bands = o.bands.slice().reverse(), cells = [];
+    var lowestCut = o.bands[o.bands.length - 1][1];
+    if (o.system !== "shotgun") cells.push([o.lowest, "< " + pfFmt(lowestCut)]);
+    bands.forEach(function (x, i) {
+      var next = bands[i + 1], lab;
+      if (o.system === "shotgun") lab = next ? pfFmt(x[1]) + "% – < " + pfFmt(next[1]) + "%" : pfFmt(x[1]) + "% +";
+      else lab = next ? pfFmt(x[1]) + " – " + pfFmt(next[1] - 1) : pfFmt(x[1]) + " +";
+      cells.push([x[0], lab]);
+    });
+    return '<div class="grade-scale">' + cells.map(function (c) { return '<div class="' + (c[0] === on ? "on" : "") + '">' + c[0] + "<small>" + c[1] + "</small></div>"; }).join("") + "</div>";
+  }
+  var OG_LINK = '<a href="#grades" class="grades-link">See official grade tables</a>';
+  function ogGradeCard(ni, code) {
+    var o = ogOfficial(ni, code);
+    var h = '<div class="mk-card" id="mk-grade"><div class="section-h sm in-card"><h2>Grade</h2></div>';
+    if (!o.available) return h + '<p class="mk-sub">' + esc(o.reason) + '</p><p class="mk-sub">' + OG_LINK + "</p></div>";
+    if (o.system === "pistol") {
+      if (o.grade) {
+        h += '<div class="grade-wrap"><div class="grade-badge grade-big ' + o.grade + '">' + ogLabel(o.grade) + '</div><div><div class="form-lbl">' +
+          (o.basis === "recorded" ? "Grade recorded on results" : "Highest grade score reached in recorded results") + "</div>" +
+          '<div class="form-lbl">' + (o.basis === "recorded" ? "Latest recorded: " + esc(pfDate(o.latestRecorded)) : "") + "</div>" +
+          '<div class="form-lbl">' + esc(codeFullName(code)) + " · " + esc(o.table) + " grading table</div></div></div>";
+      } else h += '<p class="mk-sub">No grade recorded for this shooter in this event.</p>';
+      h += ogScale(o, o.grade);
+      if (o.juniorTable) h += '<p class="mk-sub">Junior grading table used: all recorded scores in this event were shot as a junior.</p>';
+      else if (o.mixedJunior) h += '<p class="mk-sub">Some scores were shot as a junior; the open table is shown.</p>';
+      h += "<p class=\"mk-sub\">How grades change: a shooter moves up a grade (breaks grade) by shooting that grade's minimum score once. A break to Master is recognised only at approved international, national, state/territory championship or sanctioned open competitions; lower breaks are also recognised at club matches. Downgrading is voluntary, by application, if the shooter has not shot their grade score in the previous twelve months.</p>";
+      if (o.breaks.length) h += '<p class="mk-sub">Grade scores reached in recorded results: ' + o.breaks.slice().reverse().map(function (x) { return ogLabel(x.grade) + " (" + pfFmt(x.cut) + ") on " + esc(pfDate(x)) + " with " + pfFmt(x.v); }).join("; ") + ".</p>";
+      var order = ["D", "C", "B", "A", "Master"];
+      if (o.reached && o.grade && order.indexOf(o.reached) > order.indexOf(o.grade)) h += '<p class="mk-sub">A score at ' + ogLabel(o.reached) + " level (" + pfFmt(o.best) + ") appears in the recorded results, above the latest recorded grade.</p>";
+      if (o.recordedVaries) h += '<p class="mk-sub">Recorded grades in this event: ' + o.recorded.map(function (r) { return esc(r.grade) + " (" + esc(pfDate(r)) + ")"; }).join(", ") + ".</p>";
+      h += '<p class="mk-sub">Grades can change through grade breaks or voluntary downgrades that are not visible in results, so the official grade may differ. ' + OG_LINK + "</p>";
+      return h + '<span class="mk-data">Data: All Events (Endorsed + state), this event</span></div>';
+    }
+    if (o.system === "rifle") {
+      var L = o.latest;
+      h += '<div class="grade-wrap"><div class="grade-badge grade-big ' + (L ? L.band : "") + '">' + (L ? ogLabel(L.band) : "—") + '</div><div><div class="form-lbl">Grade band of the latest score' + (L ? " (" + pfFmt(L.v) + ", " + esc(pfDate(L.row)) + ")" : "") + "</div>" +
+        '<div class="form-lbl">Best score ' + pfFmt(o.best) + " · " + ogLabel(o.bestBand) + " band</div>" +
+        '<div class="form-lbl">' + esc(codeFullName(code)) + " · national " + esc(o.table) + " grading scale</div></div></div>";
+      h += ogScale(o, L ? L.band : null);
+      h += "<p class=\"mk-sub\">The national scale sets the score range for each grade. No national rule for how a shooter's grade is assigned or changed was found, and grades entered on some results do not match the scale, so no personal grade is shown.</p>";
+      h += '<p class="mk-sub">The national scale uses whole-number scoring for grading; decimal scores are placed by the published boundaries as written. ' + OG_LINK + "</p>";
+      return h + '<span class="mk-data">Data: All Events (Endorsed + state), this event</span></div>';
+    }
+    if (o.grade) {
+      h += '<div class="grade-wrap"><div class="grade-badge grade-big ' + o.grade + '">' + ogLabel(o.grade) + '</div><div><div class="form-lbl">Grade recorded on results</div>' +
+        '<div class="form-lbl">Latest recorded: ' + esc(pfDate(o.latestRecorded)) + "</div>" +
+        '<div class="form-lbl">' + esc(codeFullName(code)) + " · " + esc(o.table) + " grading</div></div></div>";
+    } else h += '<p class="mk-sub">No grade recorded for this shooter in this event.</p>';
+    h += ogScale(o, o.grade);
+    h += "<p class=\"mk-sub\">Grades are set by percentage of targets hit, from recorded scores since 1 January 2021. The long-term grade averages the best 25 of the last 50 scores; the recent grade averages the best 10 of the last 20. The shooter's grade is the higher of the two, and never below C. At least 4 scores are needed before a grade is calculated.</p>";
+    h += '<p class="mk-sub">That calculation uses the full official score record, including events shorter than the full course, which are not held here. ' + (o.grade ? "The grade shown is the one recorded on results. " : "") + OG_LINK + "</p>";
+    return h + '<span class="mk-data">Data: All Events (Endorsed + state), this event</span></div>';
+  }
+
+  /* Milestones */
+  var PF_SCORE_MS = { pistol: [500, 525, 550, 560, 570, 580], rifle: [580, 600, 610, 620, 625, 630], shotgun: [90, 100, 110, 115, 120, 125] };
+  var PF_COUNT_MS = [10, 25, 50, 100];
+  var PF_VENUE_BY_DATE = { "pistol|ISSF Open|2025-04-25": "WA", "rifle|TRA National Championships|2024-04-16": "QLD", "rifle|TRA Nationals|2025-03-31": "SA", "rifle|TRA Nationals|2026-04-16": "QLD" };
+  function pfVenue(disc, r) {
+    if (r.tier === "state") return r.state || null;
+    var n = r.comp;
+    if (PF_VENUE_BY_DATE[disc + "|" + n + "|" + r.date]) return PF_VENUE_BY_DATE[disc + "|" + n + "|" + r.date];
+    if (disc === "pistol" && n.indexOf("TPA") === 0) return "QLD";
+    if (disc === "pistol" && n.indexOf("PA Nationals") === 0) return "QLD";
+    if (disc === "pistol" && n === "ISSF State Championships") return null;
+    if (disc === "shotgun" && n.indexOf("ACTA") === 0) return null;
+    if (n.indexOf("QTS") >= 0) return "QLD";
+    if (n.indexOf("SACTA") >= 0 || n.indexOf("SA State") === 0) return "SA";
+    if (n.indexOf("Wray") >= 0) return "VIC";
+    var rules = [[/\bACT\b|Canberra/, "ACT"], [/\bNSW|Sydney|Cessnock|Vintage/, "NSW"], [/\bQLD|BISC|PSQ|Brisbane/, "QLD"],
+      [/SARPA|Adelaide|Wingfield|TRSA/, "SA"], [/\bWA\b|WAPA|Cockburn|Whiteman/, "WA"], [/VAPA|\bVIC\b|MISC|Melbourne|Yarra|Yackandandah|TRV|VCTA/, "VIC"],
+      [/New South Wales/, "NSW"], [/Queensland/, "QLD"], [/South Australian/, "SA"], [/West Australian/, "WA"], [/Victorian/, "VIC"]];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(n)) return rules[i][1];
+    return null;
+  }
+  function pfMilestones(ni, code) {
+    var rs = pfRows(ni, code), allr = pfRows(ni, null);
+    var best = rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null;
+    var items = (PF_SCORE_MS[state.sport] || []).map(function (t) {
+      var hit = rs.filter(function (r) { return r.v >= t; })[0];
+      return { label: "First " + t, achieved: !!hit, row: hit || null, detail: hit ? null : (best != null ? pfFmt(pfR1(t - best)) + " to go" : null) };
+    });
+    var score = items.filter(function (i) { return i.achieved; }).concat(items.filter(function (i) { return !i.achieved; }).slice(0, 1));
+    var cnt = [];
+    for (var k = 0; k < PF_COUNT_MS.length; k++) {
+      var c = PF_COUNT_MS[k];
+      if (rs.length >= c) cnt.push({ label: c + "th score", achieved: true, row: rs[c - 1] });
+      else { cnt.push({ label: c + "th score", achieved: false, detail: (c - rs.length) + " to go" }); break; }
+    }
+    var states = [], unknown = 0;
+    allr.forEach(function (r) { var v = pfVenue(state.sport, r); if (v) { if (states.indexOf(v) < 0) states.push(v); } else unknown++; });
+    states.sort();
+    var st = [[2, "2 states"], [3, "3 states"], [5, "5 states"]].map(function (x) {
+      return { label: "Shot in " + x[1], achieved: states.length >= x[0], detail: states.length >= x[0] ? null : (x[0] - states.length) + " more" };
+    });
+    return { score: score, count: cnt, states: st, stateList: states, unknown: unknown };
+  }
+  function pfMilestonesCard(ni, code) {
+    var m = pfMilestones(ni, code);
+    function item(x, ico) {
+      return '<div class="ms' + (x.achieved ? "" : " locked") + '"><div class="ico">' + (x.achieved ? ico : "🔒") + '</div><div><div class="t">' + esc(x.label) + '</div><div class="d">' +
+        (x.achieved ? (x.row ? esc(pfDate(x.row)) + (x.row.comp ? " · " + esc(x.row.comp) : "") : "Achieved") : esc(x.detail || "Not yet")) + "</div></div></div>";
+    }
+    var h = '<div class="mk-card" id="mk-milestones" style="margin-top:14px"><div class="section-h sm in-card"><h2>Milestones</h2></div><div class="ms-list">';
+    m.score.forEach(function (x) { h += item(x, "★"); });
+    m.count.forEach(function (x) { h += item(x, "#"); });
+    m.states.forEach(function (x) { h += item(x, "◉"); });
+    h += '</div><p class="mk-sub">Competed in ' + m.stateList.length + " state" + (m.stateList.length === 1 ? "" : "s") + ": " + esc(m.stateList.join(", ") || "—") +
+      (m.unknown ? " (" + m.unknown + " score" + (m.unknown === 1 ? "" : "s") + " at meets with no recorded venue state not counted)" : "") + ". Score and count milestones are for " + esc(codeFullName(code)) + "; states count all events.</p>";
+    return h + '<span class="mk-data">Data: All Events (Endorsed + state)</span></div>';
+  }
+
+  /* Series breakdown */
+  function pfNums(t) { var m = String(t || "").match(/\d+(?:\.\d+)?/g) || []; return m.map(Number); }
+  function pfParseSeries(disc, text, score) {
+    if (text == null || !String(text).trim()) return [null, "no_series_recorded"];
+    var t = String(text).trim(), n = pfNums(t);
+    if (disc === "shotgun") {
+      if (n.length === 5 && n.every(function (x) { return x <= 25; })) return Math.abs(n.reduce(function (a, b) { return a + b; }, 0) - score) < 0.01 ? [n, "ok"] : [null, "mismatch"];
+      return [null, "unparseable"];
+    }
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    if (disc === "rifle") {
+      if (n.length === 6) return Math.abs(sum(n) - score) < 0.65 ? [n, "ok"] : [null, "mismatch"];
+      if (n.length === 3 && n.every(function (x) { return x > 109; })) return Math.abs(sum(n) - score) < 0.65 ? [n, "ok"] : [null, "mismatch"];
+      if (n.length === 9 && /[KPS]:/.test(t)) {
+        var six = [], re = /(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g, mm;
+        while ((mm = re.exec(t))) { six.push(parseFloat(mm[1])); six.push(parseFloat(mm[2])); }
+        if (six.length === 6) return Math.abs(sum(six) - score) < 0.65 ? [six, "ok"] : [null, "mismatch"];
+      }
+      return [null, "unparseable"];
+    }
+    var s6;
+    if (t.indexOf("(") >= 0) s6 = pfNums(t.replace(/\([^)]*\)/g, " "));
+    else s6 = n.filter(function (x) { return x <= 109; });
+    if (s6.length !== 6) return [null, "incomplete_series"];
+    if (s6.some(function (x) { return x > 109; })) return [null, "unparseable"];
+    return Math.abs(sum(s6) - score) < 0.01 ? [s6, "ok"] : [null, "mismatch"];
+  }
+  function pfPsd(a) { var m = pfMean(a); return Math.sqrt(pfMean(a.map(function (x) { return (x - m) * (x - m); }))); }
+  function pfSeriesCard(ni, code) {
+    var disc = state.sport, rs = pfRows(ni, code);
+    var withs = [], excl = {};
+    rs.forEach(function (r) {
+      var p = pfParseSeries(disc, r.seriesTxt, r.v);
+      if (p[0]) withs.push({ r: r, s: p[0] }); else excl[p[1]] = (excl[p[1]] || 0) + 1;
+    });
+    var h = '<div class="mk-card" id="mk-series"><div class="section-h sm in-card"><h2>Series breakdown</h2></div>';
+    var parts = [];
+    if (excl.mismatch) parts.push(excl.mismatch + " where the series do not add up to the score");
+    if (excl.incomplete_series) parts.push(excl.incomplete_series + " with incomplete series");
+    if (excl.unparseable) parts.push(excl.unparseable + " with series that could not be read as separate series");
+    if (excl.no_series_recorded) parts.push(excl.no_series_recorded + " with no series recorded");
+    if (!withs.length) return h + '<p class="mk-sub">No scores with usable series for this event' + (parts.length ? " (" + parts.join(", ") + ")" : "") + ".</p></div>";
+    var n = withs[0].s.length;
+    var same = withs.filter(function (x) { return x.s.length === n; });
+    var allser = []; withs.forEach(function (x) { allser = allser.concat(x.s); });
+    var posAvg = [];
+    for (var i = 0; i < n; i++) posAvg.push(pfR1(pfMean(same.map(function (x) { return x.s[i]; }))));
+    var lo = Math.min.apply(null, posAvg), hi = Math.max.apply(null, posAvg);
+    var base = Math.max(0, lo - (hi - lo) * 1.2 - 0.5);
+    h += '<p class="mk-sub" style="margin-top:0">Average per series position across ' + withs.length + " of " + rs.length + ' scores</p><div class="ser-bars">' + posAvg.map(function (v, i) {
+      var pct = hi > base ? Math.max(4, (v - base) / (hi - base) * 100) : 50;
+      return '<div class="b' + (v === hi ? " best" : "") + '"><span class="v">' + pfF1(v) + '</span><div class="bar" style="height:' + pct.toFixed(0) + '%"></div><span class="n">S' + (i + 1) + "</span></div>";
+    }).join("") + "</div>";
+    var sds = withs.filter(function (x) { return x.s.length > 1; }).map(function (x) { return pfPsd(x.s); });
+    var half = Math.floor(n / 2);
+    var fh = pfMean(same.map(function (x) { return pfMean(x.s.slice(0, half)); })), sh = pfMean(same.map(function (x) { return pfMean(x.s.slice(-half)); }));
+    var diff = pfR1(sh) - pfR1(fh);
+    h += '<div class="ser-kpis">' +
+      '<div><span class="l">Best series</span><span class="v">' + pfFmt(Math.max.apply(null, allser)) + "</span></div>" +
+      '<div><span class="l">Average series</span><span class="v">' + pfF1(pfR1(pfMean(allser))) + "</span></div>" +
+      '<div><span class="l">Consistency</span><span class="v">± ' + (sds.length ? pfF1(pfR1(pfMean(sds))) : "—") + "</span></div>" +
+      '<div><span class="l">First series avg</span><span class="v">' + pfF1(pfR1(pfMean(same.map(function (x) { return x.s[0]; })))) + "</span></div>" +
+      '<div><span class="l">Last series avg</span><span class="v">' + pfF1(pfR1(pfMean(same.map(function (x) { return x.s[x.s.length - 1]; })))) + "</span></div>" +
+      '<div><span class="l">Second half vs first</span><span class="v">' + (diff > 0 ? "+" : "") + pfF1(diff) + "</span></div></div>";
+    h += '<p class="mk-sub">Consistency = average spread (standard deviation) between series within a match; lower is steadier. ' +
+      (Math.abs(diff) < 0.05 ? "Even across the match." : diff > 0 ? "Finishes stronger: second half averages " + pfF1(diff) + " more than the first half." : "Starts stronger: second half averages " + pfF1(-diff) + " less than the first half.") + "</p>";
+    if (parts.length) h += '<p class="mk-sub">Excluded: ' + parts.join("; ") + ".</p>";
+    var ms = withs.slice(-6).reverse();
+    h += '<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th>' + posAvg.map(function (_, i) { return "<th>S" + (i + 1) + "</th>"; }).join("") + '<th>Total</th></tr></thead><tbody>' +
+      ms.map(function (m) {
+        return '<tr><td class="l">' + esc(pfDate(m.r)) + '</td><td class="l">' + esc(m.r.comp) + (m.r.tier === "state" ? ' <span class="src-badge src-state">State</span>' : "") + "</td>" + posAvg.map(function (_, i) { return "<td>" + (m.s[i] != null ? pfFmt(m.s[i]) : "—") + "</td>"; }).join("") + "<td><b>" + pfFmt(m.r.v) + "</b></td></tr>" +
+          '<tr class="m-ser"><td colspan="2"></td><td colspan="' + (posAvg.length + 1) + '">' + posAvg.map(function (_, i) { return "S" + (i + 1) + " " + (m.s[i] != null ? pfFmt(m.s[i]) : "—"); }).join(" · ") + " · Total <b>" + pfFmt(m.r.v) + "</b></td></tr>";
+      }).join("") + "</tbody></table></div>";
+    return h + '<span class="mk-data">Data: All Events (Endorsed + state), this event</span></div>';
+  }
+
+  /* Head-to-head */
+  var pfOpp = {};
+  function pfMeetKey(r) { return r.tier === "endorsed" ? "e|" + r.ci : "s|" + r.comp + "|" + (r.prec !== "day" ? r.date.slice(0, 7) : r.date); }
+  function pfOpponents(ni, code) {
+    var c = {};
+    pfData().rows.forEach(function (r) { if (r.code === code && r.ni !== ni) c[r.ni] = (c[r.ni] || 0) + 1; });
+    var mine = {};
+    pfRows(ni, code).forEach(function (r) { mine[pfMeetKey(r)] = 1; });
+    var list = Object.keys(c).map(function (o) {
+      o = +o;
+      var shared = {}, meets = {};
+      pfRows(o, code).forEach(function (r) { var k = pfMeetKey(r); if (mine[k]) shared[k] = 1; });
+      return { ni: o, name: NAMES[o], shared: Object.keys(shared).length, scores: c[o] };
+    });
+    var sharedOnly = list.filter(function (o) { return o.shared > 0; });
+    if (sharedOnly.length) list = sharedOnly;
+    list.sort(function (a, b) { return (b.shared - a.shared) || (b.scores - a.scores) || a.name.localeCompare(b.name); });
+    return list;
+  }
+  function pfH2H(a, b, code) {
+    var ra = pfRows(a, code), rb = pfRows(b, code);
+    var ma = {}, mb = {};
+    ra.forEach(function (r) { (ma[pfMeetKey(r)] = ma[pfMeetKey(r)] || []).push(r); });
+    rb.forEach(function (r) { (mb[pfMeetKey(r)] = mb[pfMeetKey(r)] || []).push(r); });
+    var shared = [];
+    Object.keys(ma).forEach(function (k) {
+      if (!mb[k]) return;
+      var r0 = ma[k][0];
+      shared.push({ row: r0, date: r0.date, comp: r0.comp, tier: r0.tier, a: Math.max.apply(null, ma[k].map(function (x) { return x.v; })), b: Math.max.apply(null, mb[k].map(function (x) { return x.v; })) });
+    });
+    shared.sort(function (x, y) { return x.date.localeCompare(y.date); });
+    function summ(ni, rs) {
+      var p = pfProfileOf(ni, code);
+      return { ni: ni, name: NAMES[ni], scores: rs.length, best: rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null,
+        avg: rs.length ? pfR1(pfMean(rs.map(function (r) { return r.v; }))) : null,
+        aps: p ? p.saAps : null, apsRank: p ? p.saRank : null, top3: p ? p.domAps : null, listRank: p ? p.rank : null, form: pfForm(rs) };
+    }
+    return { a: summ(a, ra), b: summ(b, rb), shared: shared,
+      aWins: shared.filter(function (x) { return x.a > x.b; }).length, bWins: shared.filter(function (x) { return x.b > x.a; }).length, ties: shared.filter(function (x) { return x.a === x.b; }).length };
+  }
+  function pfH2HCard(ni, code) {
+    var h = '<div class="mk-card" id="mk-h2h"><div class="section-h sm in-card"><h2>Head-to-head</h2></div>';
+    var ops = pfOpponents(ni, code);
+    if (!ops.length) return h + '<p class="mk-sub">No other shooters recorded in this event.</p></div>';
+    var key = state.sport + "|" + ni + "|" + code;
+    var opp = pfOpp[key];
+    if (opp == null || !ops.some(function (o) { return o.ni === opp; })) opp = ops[0].ni;
+    h += '<div class="h2h-pick"><label for="h2h-sel" class="form-lbl">Compare ' + esc(NAMES[ni]) + ' with</label><select id="h2h-sel">' + ops.map(function (o) {
+      return '<option value="' + o.ni + '"' + (o.ni === opp ? " selected" : "") + ">" + esc(o.name) + " (" + o.shared + " shared meet" + (o.shared === 1 ? "" : "s") + ")</option>";
+    }).join("") + "</select></div>";
+    var H = pfH2H(ni, opp, code), a = H.a, c = H.b;
+    h += '<div class="h2h-head"><div><div class="h2h-name"><button type="button" class="name-btn" data-pf-ni="' + a.ni + '">' + esc(a.name) + '</button></div><div class="form-lbl">' + esc(codeFullName(code)) + '</div></div><div class="h2h-score">' + H.aWins + " – " + H.bWins + (H.ties ? " (" + H.ties + " tied)" : "") + '</div><div style="text-align:right"><div class="h2h-name r"><button type="button" class="name-btn" data-pf-ni="' + c.ni + '">' + esc(c.name) + '</button></div><div class="form-lbl">' + esc(codeFullName(code)) + "</div></div></div>";
+    function row(l, va, vb, better, na, nb) {
+      var ca = "", cb = "";
+      if (better && na != null && nb != null && na !== nb) { var aw = better === "high" ? na > nb : na < nb; ca = aw ? "win" : "lose"; cb = aw ? "lose" : "win"; }
+      return '<tr><td class="a ' + ca + '">' + va + '</td><td class="m">' + l + '</td><td class="b ' + cb + '">' + vb + "</td></tr>";
+    }
+    var rk = function (x) { return x.apsRank != null ? "#" + x.apsRank + ' <span class="form-lbl">APS</span>' : (x.listRank != null ? "#" + x.listRank + ' <span class="form-lbl">list</span>' : "—"); };
+    var ga = ogOfficial(a.ni, code), gc = ogOfficial(c.ni, code);
+    h += '<table class="h2h-tbl"><tbody>' +
+      row("APS rank", rk(a), rk(c), null) +
+      row("Published APS", a.aps != null ? pfF1(a.aps) : "—", c.aps != null ? pfF1(c.aps) : "—", "high", a.aps, c.aps) +
+      row("Top-3 avg", a.top3 != null ? pfF1(a.top3) : "—", c.top3 != null ? pfF1(c.top3) : "—", "high", a.top3, c.top3) +
+      row("Best score (All Events)", pfFmt(a.best), pfFmt(c.best), "high", a.best, c.best) +
+      row("Average (All Events)", a.avg != null ? pfF1(a.avg) : "—", c.avg != null ? pfF1(c.avg) : "—", "high", a.avg, c.avg) +
+      row("Scores recorded", a.scores, c.scores, null) +
+      row("Last 5 avg", a.form ? pfF1(a.form.lastAvg) : "—", c.form ? pfF1(c.form.lastAvg) : "—", "high", a.form ? a.form.lastAvg : null, c.form ? c.form.lastAvg : null) +
+      row("Grade", ga.grade ? esc(ga.grade) : "—", gc.grade ? esc(gc.grade) : "—", null) +
+      "</tbody></table>";
+    if (H.shared.length) {
+      h += '<p class="mk-sub"><b>Meets both shot (' + H.shared.length + ")</b> · " + esc(a.name) + " higher in " + H.aWins + ", " + esc(c.name) + " higher in " + H.bWins + (H.ties ? ", " + H.ties + " tied" : "") + "</p>";
+      h += '<div class="tbl-wrap"><table class="h2h-tbl"><thead><tr><th style="text-align:right">' + esc(a.name) + '</th><th style="text-align:center">Meet</th><th>' + esc(c.name) + "</th></tr></thead><tbody>" +
+        H.shared.slice().reverse().map(function (x) {
+          var md = esc(pfDate(x.row)) + " · " + esc(x.comp) + (x.tier === "state" ? ' <span class="src-badge src-state">State</span>' : "");
+          return '<tr><td class="a ' + (x.a > x.b ? "win" : "lose") + '">' + pfFmt(x.a) + '</td><td class="m">' + md + '</td><td class="b ' + (x.b > x.a ? "win" : "lose") + '">' + pfFmt(x.b) + "</td></tr>" +
+            '<tr class="m-meet"><td colspan="3">' + md + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    } else h += '<p class="mk-sub">No meets recorded where both shot this event.</p>';
+    return h + '<span class="mk-data end">APS, APS rank, Top-3 avg: Endorsed (Tier 1/2) only</span> <span class="mk-data">Best, average, form, shared meets: All Events</span></div>';
+  }
+
+  /* Results table with PB / SB tags (tags use all scores for the event, All Events) */
+  function pfResultsTable(ni, code, rows, showSrc) {
+    var ann = pfPbSb(pfRows(ni, code)), map = {};
+    ann.forEach(function (a) { map[a.tier + "|" + a.idx] = a; });
+    var h = '<table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th>' + (showSrc ? '<th class="l">Source</th>' : "") + '<th class="pos">Place</th><th>Field</th><th>Score</th></tr></thead><tbody>' +
+      rows.slice().reverse().map(function (row) {
+        var catTxt = row.cat && row.cat !== "Men" && row.cat !== "Women" ? ' <span class="na">(' + esc(row.cat) + ")</span>" : "";
+        if (row.tier === "endorsed") {
+          var e = row.e;
+          var a = map["endorsed|" + ENTRIES.indexOf(e)];
+          var field = ranked(byComp[e.ci + "|" + e.ei] || []);
+          var me = field.filter(function (x) { return x.e.ni === ni; })[0];
+          var place = me ? me.rank : null;
+          return "<tr><td class=\"l\">" + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" + catTxt + "</td>" +
+            (showSrc ? '<td class="l">' + endorsedBadge() + "</td>" : "") +
+            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + (a ? pfTags(a) : "") + "</td></tr>";
+        }
+        var fld = SL.entries.filter(function (x) { return x.ci === row.sci && x.code === row.code; }).map(function (x) { return x.v; }).sort(function (a, b) { return b - a; });
+        var pl = fld.indexOf(row.v) + 1;
+        var c = SL.comps[row.sci];
+        var sa = map["state|" + row.idx];
+        return '<tr class="row-state"><td class="l">' + esc(fmtStateDate(c)) + '</td><td class="l">' + esc(row.name) + catTxt + "</td>" +
+          (showSrc ? '<td class="l">' + stateBadge(row.state) + "</td>" : "") +
+          '<td class="pos">' + (pl ? rankBadge(pl, true) : "—") + "</td><td>" + fld.length + '</td><td class="strong">' + row.v + (sa ? pfTags(sa) : "") + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      (rows.length ? "" : '<p class="empty">No endorsed scores for this event.</p>') +
+      (rows.length ? '<p class="legend"><span><span class="tag-pb">PB</span> personal best</span><span><span class="tag-pb past">PB then</span> was a personal best at the time</span><span><span class="tag-sb">SB</span> best score of that season (calendar year)</span></p>' +
+        '<p class="mk-sub in-card">Tags use every score recorded for this event (Endorsed + state-sanctioned).</p>' : "") +
+      (showSrc && rows.some(function (r) { return r.tier === "state"; }) ? '<p class="fineprint in-card">Place for state-sanctioned rows = position by score among state-sanctioned results recorded for that competition and event.</p>' : "");
+    return h;
+  }
+
+  function pfRenderFeatures(ni, code) {
+    var host = $("pf-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "pf-host";
+      var grid = document.querySelector("#view-profile .prof-grid");
+      grid.parentNode.insertBefore(host, grid.nextSibling);
+    }
+    if (!code) { host.innerHTML = ""; return; }
+    var rs = pfRows(ni, code);
+    var safe = function (fn, label) { try { return fn(); } catch (e) { if (window.console) console.error(label, e); return ""; } };
+    host.innerHTML = '<div class="mk-grid" id="mk-insights">' + safe(function () { return pfFormCard(rs); }, "form") + safe(function () { return pfGapCard(ni, code); }, "gap") + safe(function () { return ogGradeCard(ni, code); }, "grade") + "</div>" +
+      safe(function () { return pfMilestonesCard(ni, code); }, "milestones") +
+      '<div class="mk-grid two" id="mk-bottom">' + safe(function () { return pfSeriesCard(ni, code); }, "series") + safe(function () { return pfH2HCard(ni, code); }, "h2h") + "</div>";
+    if (!host.dataset.pfBound) {
+      host.dataset.pfBound = "1";
+      host.addEventListener("change", function (ev) {
+        var sel = ev.target.closest && ev.target.closest("#h2h-sel");
+        if (!sel || profNi == null || !profCode) return;
+        pfOpp[state.sport + "|" + profNi + "|" + profCode] = +sel.value;
+        var card = $("mk-h2h");
+        if (card) card.outerHTML = pfH2HCard(profNi, profCode);
+        var s2 = $("h2h-sel");
+        if (s2) s2.focus();
+      });
+    }
+    host.querySelectorAll("[data-pf-ni]").forEach(function (b) {
+      b.addEventListener("click", function () { openShooter(+b.dataset.pfNi, null, "profile"); });
+    });
+    var og = code ? ogOfficial(ni, code).grade : null;
+    var tagsEl = document.querySelector("#hero-athlete .ah-tags");
+    if (tagsEl && og) tagsEl.insertAdjacentHTML("beforeend", ' <span class="grade-badge ' + og + '">' + esc(og) + " Grade</span>");
+  }
+
+  /* Grade tables view */
+  function ogRenderGrades() {
+    var host = $("grades-host");
+    if (!host) return;
+    var f = pfFmt;
+    var h = "";
+    h += '<div class="mk-card" style="margin-top:14px"><div class="section-h sm in-card"><h2>Pistol</h2></div><p class="mk-sub">Grades: Master, A, B, C, D. Each figure is the minimum score for that grade; D is below the C minimum. Current table, as at August 2026.</p>';
+    h += '<div class="tbl-wrap"><table class="gtbl"><thead><tr><th class="l">Match</th><th>Master</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Junior Master</th><th>Junior A</th><th>Junior B</th><th>Junior C</th><th>Junior D</th></tr></thead><tbody>';
+    ["M10AP", "W10AP", "M25RF", "STD25", "CFP25", "M25P", "W25P", "P50"].forEach(function (code) {
+      var t = OG_P[code], m = {}, j = {};
+      t[1].forEach(function (x) { m[x[0]] = x[1]; });
+      (OG_PJ[code] || []).forEach(function (x) { j[x[0]] = x[1]; });
+      h += '<tr><td class="l">' + esc(t[0]) + "</td><td>" + m.Master + "</td><td>" + m.A + "</td><td>" + m.B + "</td><td>" + m.C + "</td><td>&lt; " + m.C + "</td>" +
+        (OG_PJ[code] ? "<td>" + j.Master + "</td><td>" + j.A + "</td><td>" + j.B + "</td><td>" + j.C + "</td><td>&lt; " + j.C + "</td>" : '<td colspan="5" class="na">No junior table published</td>') + "</tr>";
+      var jm = OG_PJ[code] ? "Junior: Master " + j.Master + " · A " + j.A + " · B " + j.B + " · C " + j.C + " · D < " + j.C : "No junior table published";
+      h += '<tr class="g-m"><td colspan="11"><b>' + esc(t[0]) + "</b><br>Master " + m.Master + " · A " + m.A + " · B " + m.B + " · C " + m.C + " · D < " + m.C + "<br>" + jm + "</td></tr>";
+    });
+    [["10m Air Pistol Combined", 10], ["10m Air Pistol WSPS/SH1", 10], ["50m Pistol SH1 (P4)", 10], ["50m Pistol Supported", 10]].forEach(function (x) {
+      h += '<tr><td class="l">' + x[0] + '</td><td class="na" colspan="10">No official grading table found for this event, so no grade is shown.</td></tr><tr class="g-m"><td colspan="11"><b>' + x[0] + "</b><br>No official grading table found for this event, so no grade is shown.</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    h += "<p class=\"mk-sub\"><b>How a grade is determined:</b> a shooter moves up a grade (breaks grade) by shooting that grade's minimum score once. A break to Master is recognised only at approved international competitions, national or state/territory championships, or sanctioned open competitions; breaks to lower grades are also recognised at club matches. Downgrading is voluntary: if a shooter has not shot their grade score in the preceding twelve months, they may apply through their club to be downgraded to the next lower grade.</p></div>";
+    h += '<div class="mk-card" style="margin-top:14px"><div class="section-h sm in-card"><h2>Rifle</h2></div><p class="mk-sub">National grading scales, effective from 1 January 2023, used for national championship graded matches. Whole-number scoring is used for grading.</p>';
+    h += '<div class="tbl-wrap"><table class="gtbl"><thead><tr><th class="l">Event</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>';
+    [OG_R_PRONE, OG_R_AIR, OG_R_3P].forEach(function (t) {
+      var m = {}; t[1].forEach(function (x) { m[x[0]] = x[1]; });
+      var A = m.A + " +", Bc = m.B + " – " + (m.A - 1), Cc = m.C != null ? m.C + " – " + (m.B - 1) : "< " + m.B, Dd = m.C != null ? "< " + m.C : "—";
+      h += '<tr><td class="l">' + esc(t[0]) + "</td><td>" + A + "</td><td>" + Bc + "</td><td>" + Cc + "</td><td>" + Dd + "</td></tr>";
+      h += '<tr class="g-m"><td colspan="5"><b>' + esc(t[0]) + "</b><br>A " + A + " · B " + Bc + " · C " + Cc + (m.C != null ? " · D " + Dd : "") + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    h += "<p class=\"mk-sub\"><b>How a grade is determined:</b> no national rule was found that sets how a shooter's grade is assigned, promoted or relegated. State scales can differ from the national scale. Grades shown on profiles are the grade band of the score, not a personal grade.</p>";
+    h += '<p class="mk-sub">No official national grading table found for Para rifle events, so no grade is shown for them.</p></div>';
+    h += '<div class="mk-card" style="margin-top:14px"><div class="section-h sm in-card"><h2>Shotgun</h2></div><p class="mk-sub">ISSF Trap and ISSF Skeet grade cut-offs, as percentages of targets hit. Current parameters, updated 1 June 2026.</p>';
+    h += '<div class="tbl-wrap"><table class="gtbl"><thead><tr><th class="l">Event</th><th>AA</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>';
+    [OG_TR, OG_SK].forEach(function (t) {
+      var m = {}; t[1].forEach(function (x) { m[x[0]] = x[1]; });
+      var txt = "AA " + f(m.AA) + "% + · A " + f(m.A) + "% – < " + f(m.AA) + "% · B " + f(m.B) + "% – < " + f(m.A) + "% · C below " + f(m.B) + "%";
+      h += '<tr><td class="l">' + esc(t[0]) + "</td><td>" + f(m.AA) + "% +</td><td>" + f(m.A) + "% – < " + f(m.AA) + "%</td><td>" + f(m.B) + "% – < " + f(m.A) + "%</td><td>below " + f(m.B) + "% (minimum grade C)</td></tr>";
+      h += '<tr class="g-m"><td colspan="5"><b>' + esc(t[0]) + "</b><br>" + txt + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    h += "<p class=\"mk-sub\"><b>How a grade is determined:</b> scores recorded since 1 January 2021 are converted to percentages. The long-term (anchor) grade averages the best 25 percentages of the shooter's most recent 50 scores; the recent grade averages the best 10 of the most recent 20. The grade is the higher of the two, and never below C. Scores under 20 targets are not counted, and very low scores can be excluded as non-indicative. At least 4 scores are needed before a grade is calculated. Grades are recalculated as scores are entered, but not during a competition programme.</p>";
+    h += '<p class="mk-sub">Handicaps and grades from other clay target disciplines are not used for ISSF events here.</p></div>';
+    h += '<p class="mk-sub">Grades are separate from APS rankings, which stay Endorsed (Tier 1/2) only.</p>';
+    host.innerHTML = h;
+  }
   applySportData("pistol");
   renderHsCallout();
   renderUpCallout();
@@ -2710,6 +3448,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   fillCompSelects();
   setView("rankings", true);
   fromHash();
+
 })();
 </script>
 </body>
