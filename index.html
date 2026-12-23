@@ -1421,7 +1421,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   </main>
 </div>
 
-<script src="data.js?v=1b951c3"></script>
+<script src="data.js?v=731534a18c"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -3620,17 +3620,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     });
     return Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).slice(0, 2);
   }
+  // Identity-strip / athlete-card grade: ALWAYS the official grade the Grade Card shows for the
+  // currently selected event (ogOfficial). Never a non-grade tag (WSPS, Junior, Ungraded, ...),
+  // never a grade from another event. Rifle shows no personal grade on its Grade Card, so none here.
+  var V2_GRADE_OK = { pistol: { Master: 1, A: 1, B: 1, C: 1, D: 1 }, shotgun: { AA: 1, A: 1, B: 1, C: 1 } };
   function v2LatestGrade(ni, code) {
-    if (state.sport !== "pistol" && state.sport !== "shotgun") return "";
-    var rs = pfRows(ni, code);
-    for (var i = rs.length - 1; i >= 0; i--) {
-      if (rs[i].grade) return rs[i].grade;
-    }
-    var all = pfRows(ni, null);
-    for (var j = all.length - 1; j >= 0; j--) {
-      if (all[j].grade) return all[j].grade;
-    }
-    return "";
+    var ok = V2_GRADE_OK[state.sport];
+    if (!ok || !code) return "";
+    var o = ogOfficial(ni, code);
+    if (!o || !o.available || o.system !== state.sport || !o.grade) return "";
+    return ok[o.grade] ? o.grade : "";
+  }
+  function v2Starts(n, prefix) {
+    n = +n || 0;
+    return n + " " + (prefix ? prefix + " " : "") + (n === 1 ? "start" : "starts");
   }
 
   function v2CompMeta(r) {
@@ -3646,7 +3649,12 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (state.sport !== "pistol") return null;
     var det = r.tier === "endorsed" ? (CUR.raw.detail || []) : ((CUR.raw.stateLayer && CUR.raw.stateLayer.detail) || []);
     var d = det[r.idx];
-    if (d && d.length >= 3 && d[2] != null && d[2] !== "") return +d[2];
+    if (d && d.length >= 3 && d[2] != null && d[2] !== "") {
+      var it = +d[2];
+      // every inner ten scores 10 points, so more inner tens than floor(score / 10) is impossible
+      if (!isFinite(it) || it < 0 || it > Math.floor(+r.v / 10)) return null;
+      return it;
+    }
     return null;
   }
 
@@ -3712,7 +3720,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var honHtml = "";
     if (allRows.length) {
       honHtml = '<div class="v2-honours" id="v2-honours">' +
-        '<div class="v2-hon-head"><h3>Qualification finishes</h3><p>' + (scope === "all" ? "Endorsed + state-sanctioned" : "Endorsed (Tier 1/2)") + " · by qualification score (" + allRows.length + " starts)</p></div>" +
+        '<div class="v2-hon-head"><h3>Qualification finishes</h3><p>' + (scope === "all" ? "Endorsed + state-sanctioned" : "Endorsed (Tier 1/2)") + " · by qualification score (" + v2Starts(allRows.length) + ")</p></div>" +
         '<div class="v2-hon-pills">' +
         '<div class="v2-hon-stat g1"><span class="hn">' + w + '</span><span class="hl">1st<br>qual</span></div>' +
         '<div class="v2-hon-stat g2"><span class="hn">' + p2 + '</span><span class="hl">2nd<br>qual</span></div>' +
@@ -4059,7 +4067,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       { k: "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ("Published APS " + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
       { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : "Home state unrecorded", hi: false },
       { k: "PERSONAL BEST", v: pfFmt(bestV), s: "Recorded qualification PB", hi: false },
-      { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : ((p ? p.n : rs.length) + " endorsed starts"), hi: false }
+      { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : v2Starts(p ? p.n : rs.length, "endorsed"), hi: false }
     ];
 
     // Draw 2x2 stat cards
@@ -4102,7 +4110,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     ctx.fillText("DOMESTIC RECORD (ENDORSED TIER 1/2)", 108, 1064);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "700 28px Manrope, sans-serif";
-    var recLine = allEnd.length + " starts · " + w + " × 1st qual · " + pod + " top-3 qual finishes";
+    var recLine = v2Starts(allEnd.length) + " · " + w + " × 1st qual · " + pod + " top-3 qual finishes";
     ctx.fillText(recLine, 108, 1108);
 
     // Footer bar
