@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)</title>
-<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,405 shooters, 9,757 scores from 92 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="theme-color" content="#004D2C">
 <link rel="canonical" href="https://aussietargetshooters.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aussie Target Shooters">
 <meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,405 shooters, 9,757 scores from 92 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
 <meta property="og:image" content="https://aussietargetshooters.com.au/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,405 shooters, 9,757 scores from 92 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="twitter:image" content="https://aussietargetshooters.com.au/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -826,7 +826,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   .tag-pb,.tag-sb{margin-left:3px}
 }
 @media (max-width:640px){
-  #prof-results .rank-tbl th:nth-child(3),#prof-results .rank-tbl td:nth-child(3){display:none}
+  #prof-results .rank-tbl th:nth-child(3),#prof-results .rank-tbl td:nth-child(3){display:table-cell;white-space:nowrap}
   #prof-results .rank-tbl{table-layout:auto;width:100%}
   #prof-results .rank-tbl td:first-child{white-space:nowrap}
 }
@@ -866,6 +866,153 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 
 /* Rank within state (profile hero) */
 .ah-tag.state-rank{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;vertical-align:middle;margin-left:6px;background:#fff;color:var(--green-deep);border:1.5px solid var(--green-deep)}
+
+
+/* ===================== Wave 1 Mobile, Usability & Polish ===================== */
+.wip-bar-inner { display: flex; align-items: center; gap: 10px; }
+.wip-bar .wip-text { flex: 1; }
+.wip-dismiss {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 77, 44, .22);
+  background: rgba(255, 255, 255, .7);
+  color: #004D2C;
+  font-size: 1.1rem; line-height: 1;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.wip-dismiss:hover { background: #fff; }
+
+.btn-clear {
+  background: #fff;
+  border: 1px solid #c9d5ce;
+  color: #004D2C;
+  font-weight: 700;
+  padding: 0 14px;
+  min-height: 38px;
+  border-radius: 8px;
+  cursor: pointer;
+  align-self: flex-end;
+}
+.btn-clear:hover { background: #f2f7f4; border-color: #006B3F; }
+.btn-sm { padding: 6px 12px; font-size: .82rem; min-height: 34px; margin-left: 8px; }
+
+.cat-tag.intl { background: #e8f1fb; color: #0b4a8b; border: 1px solid #bdd6f4; }
+.tag-pb + .tag-sb, .tag-sb + .tag-pb { margin-left: 5px; }
+
+.cross-hits-h { margin-top: 10px; color: #004D2C; font-weight: 700; }
+.cross-hit { border-color: #b9d5c6 !important; }
+
+/* Shooter not-found card */
+.prof-notfound { padding: 26px 24px; margin-bottom: 18px; }
+.prof-notfound h2 { margin: 0 0 6px; color: #004D2C; font-size: 1.3rem; }
+.prof-notfound .nf-sub { margin: 0 0 14px; color: #4c5a52; }
+.prof-notfound .nf-search input {
+  width: 100%; max-width: 460px; min-height: 42px;
+  padding: 8px 12px; border: 1px solid #c5d1ca; border-radius: 8px; font-size: .95rem;
+}
+.prof-notfound .nf-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Chart interactive hover/tap tooltip */
+.chart-box { position: relative; }
+.chart-hit { cursor: pointer; outline: none; }
+.chart-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: #0d261b;
+  color: #fff;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: .78rem;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  max-width: 260px;
+  white-space: normal;
+}
+.chart-tip strong { color: #FFCD00; font-size: .88rem; }
+.chart-tip span { color: #cfe2d7; font-size: .73rem; }
+
+/* Mobile nav fade / scroll cue + slimmer hero + larger tap targets + mobile cards */
+@media (max-width: 760px) {
+  .topbar-inner { position: relative; }
+  .mainnav {
+    position: relative;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Slimmer mobile hero & WIP banner so Rankings rows appear higher */
+  .hero { padding: 14px 0 16px; min-height: 0; }
+  .hero h1 { font-size: 1.5rem; margin: 2px 0 4px; }
+  .hero-kicker { font-size: .7rem; margin-bottom: 2px; }
+  .hero-sub { font-size: .84rem; }
+  .wip-bar { padding: 6px 0; font-size: .78rem; }
+  .wip-bar .wip-text { font-size: .76rem; line-height: 1.35; }
+  .discbar { padding: 8px 0; }
+
+  /* Comfortable tap targets (>= 38-40px) */
+  .link-arrow.back { min-height: 42px; padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .cat-pills button { min-height: 38px; padding: 6px 12px; }
+  .check { min-height: 38px; display: inline-flex; align-items: center; }
+  .name-btn { min-height: 36px; display: inline-flex; align-items: center; padding: 4px 0; }
+
+  /* Mobile stacked cards for Entry Forms / Host Portals (zero clipped links at 390px) */
+  .eh-tbl, .eh-tbl tbody, .eh-tbl tr, .eh-tbl td { display: block; width: 100%; box-sizing: border-box; }
+  .eh-tbl thead { display: none; }
+  .eh-tbl tr {
+    border: 1px solid #d8e3dc;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 45, 25, .05);
+  }
+  .eh-tbl tr.is-open { border-left: 4px solid #006B3F; }
+  .eh-tbl td {
+    padding: 4px 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+  .eh-tbl td.eh-host { display: block !important; color: #4c5a52; font-size: .82rem; }
+  .eh-tbl td::before {
+    content: attr(data-label);
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #5b6b62;
+    min-width: 56px;
+    margin-right: 8px;
+  }
+  .eh-tbl td[data-label="Entry"]::before { display: block; margin-bottom: 6px; }
+  .eh-tbl .eh-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .eh-tbl .eh-link { min-height: 38px; padding: 8px 12px; display: inline-flex; align-items: center; }
+
+  /* Mobile profile tables: no mid-word clipped headers + keep STATE/ENDORSED badges visible */
+  .v2-tbl-wrap, #prof-results {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255,255,255,0)),
+      linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.10), rgba(0,0,0,0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.10), rgba(0,0,0,0)) 100% 0;
+    background-repeat: no-repeat;
+    background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+  .v2-tbl th, #prof-results th { white-space: nowrap; }
+  .v2-tbl td, #prof-results td { white-space: nowrap; }
+  .v2-tbl td.l, #prof-results td.l { white-space: normal; min-width: 120px; }
+  #prof-results .col-src { display: table-cell !important; white-space: nowrap; }
+}
 
 
 /* ===================== Profile Personalisation V2 ===================== */
@@ -1090,10 +1237,11 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     </div>
   </div>
 
-  <div class="wip-bar" role="note" aria-label="Site status">
+  <div class="wip-bar" id="wip-bar" role="note" aria-label="Site status">
     <div class="wrap wip-bar-inner">
       <span class="wip-badge">Work in progress</span>
-      <span class="wip-text">Aussie Target Shooters is a work in progress, actively being built for the Australian Pistol, Rifle &amp; Shotgun community. All results and rankings are compiled from publicly accessible information online. Corrections, 2027 entry forms, and feature suggestions are welcome via the Aussie Target Shooters Facebook page.</span>
+      <span class="wip-text">Independent community resource compiled from publicly accessible information online. Corrections, 2027 entry forms, and suggestions welcome via our Facebook page.</span>
+      <button type="button" class="wip-dismiss" id="wip-dismiss" aria-label="Dismiss notice" title="Dismiss notice">×</button>
     </div>
   </div>
 
@@ -1146,7 +1294,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           <div class="controls">
             <div class="field search-field"><label for="q">Search shooter</label><input type="search" id="q" placeholder="Surname or first name" autocomplete="off"></div>
             <div class="field"><span class="lbl" id="year-lbl">Year</span><div class="seg" id="year-seg" role="group" aria-labelledby="year-lbl"></div></div>
+            <div class="field"><label for="st-sel">State</label><select id="st-sel"><option value="all">All states</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option></select></div>
             <label class="check"><input type="checkbox" id="ranked"> APS-ranked only</label>
+            <button type="button" class="btn btn-clear" id="lb-clear" hidden>Clear filters</button>
             <div class="field sort-sm"><label for="sort-sm">Sort by</label><select id="sort-sm"></select></div>
           </div>
           <div class="result-line"><span id="lb-count"></span><span id="lb-yearnote"></span></div>
@@ -1353,7 +1503,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <div class="panel-card table-card">
           <div class="controls ath-controls">
             <div class="field search-field"><label for="aq">Search athlete</label><input type="search" id="aq" placeholder="Surname or first name" autocomplete="off"></div>
+            <div class="field"><label for="ast-sel">State</label><select id="ast-sel"><option value="all">All states</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option></select></div>
             <div class="field"><label for="asort">Sort by</label><select id="asort"><option value="name">Name (A–Z)</option><option value="best">Best score</option><option value="n">Entries</option><option value="aps">Published APS</option></select></div>
+            <button type="button" class="btn btn-clear" id="ath-clear" hidden>Clear filters</button>
           </div>
           <div class="result-line"><span id="ath-count"></span></div>
           <div class="ath-grid" id="ath-grid"></div>
@@ -1372,6 +1524,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           <button type="button" class="link-arrow back" id="prof-back"><span aria-hidden="true">←</span> <span id="prof-back-label">Back to rankings</span></button>
           <div class="ev-tabs" id="prof-evtabs" role="tablist" aria-label="Events"></div>
         </div>
+        <div class="panel-card prof-notfound" id="prof-notfound" hidden></div>
         <div class="prof-card" id="prof-head"></div>
         <div class="prof-grid">
           <div class="panel-card chart-card">
@@ -1421,17 +1574,21 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   </main>
 </div>
 
-<script src="data.js?v=731534a18c"></script>
+<script src="data-index.js?v=bfb21b18d3"></script>
+<script src="data-pistol.js?v=1d75110747"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
   "use strict";
-  var D = window.ATS_DATA;
+  var IDX = window.ATS_INDEX || null;
+  var DISCS = window.ATS_DISCS = window.ATS_DISCS || {};
+  var STATES = window.ATS_STATE = window.ATS_STATE || {};
+  var D = window.ATS_DATA || (IDX ? { disciplineOrder: IDX.disciplineOrder, overall: IDX.overall, disciplines: DISCS } : null);
   var P = window.ATS_PATHWAYS || { meta: {}, upcomingEvents: [], criteriaPathways: [] };
   var $ = function (id) { return document.getElementById(id); };
   if (!D) { $("app-main").innerHTML = '<p class="empty">Results data could not be loaded.</p>'; return; }
 
-  var SPORTS = D.disciplineOrder || ["pistol", "rifle", "shotgun"];
+  var SPORTS = (IDX && IDX.disciplineOrder) || D.disciplineOrder || ["pistol", "rifle", "shotgun"];
   var SPORT_LABELS = { pistol: "Pistol", rifle: "Rifle", shotgun: "Shotgun" };
   var PILL = {
     M10AP: "10m Air Pistol Men", W10AP: "10m Air Pistol Women", M25RF: "25m Rapid Fire Pistol Men", W25P: "25m Pistol Women",
@@ -1440,9 +1597,110 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   };
   var PAGE = 50, ATH_PAGE = 60;
   var SPORT_CACHE = {};
+  var _LOAD_PROMISES = {};
+
+  function loadScriptOnce(src) {
+    if (_LOAD_PROMISES[src]) return _LOAD_PROMISES[src];
+    _LOAD_PROMISES[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { delete _LOAD_PROMISES[src]; reject(new Error("Failed to load " + src)); };
+      document.head.appendChild(s);
+    });
+    return _LOAD_PROMISES[src];
+  }
+
+  function ensureSportLoaded(sp) {
+    if (DISCS[sp] || (D.disciplines && D.disciplines[sp])) return Promise.resolve();
+    var b = IDX && IDX.bundles && IDX.bundles[sp];
+    if (!b || !b.core) return Promise.resolve();
+    return loadScriptOnce(b.core).then(function () {
+      if (D.disciplines && DISCS[sp]) D.disciplines[sp] = DISCS[sp];
+    });
+  }
+
+  function ensureStateLoaded(sp) {
+    return ensureSportLoaded(sp).then(function () {
+      var raw = getSportRaw(sp);
+      if (raw && raw.stateLayer && raw.stateLayer.present) return;
+      if (STATES[sp]) {
+        if (raw) raw.stateLayer = STATES[sp];
+        delete SPORT_CACHE[sp];
+        if (state.sport === sp) applySportData(sp);
+        return;
+      }
+      var b = IDX && IDX.bundles && IDX.bundles[sp];
+      if (!b || !b.state) return;
+      return loadScriptOnce(b.state).then(function () {
+        if (raw && STATES[sp]) raw.stateLayer = STATES[sp];
+        delete SPORT_CACHE[sp];
+        if (state.sport === sp) applySportData(sp);
+      });
+    });
+  }
+
+  function cleanName(s) {
+    return String(s || "")
+      .replace(/(?:\*(?:para|intl)\b|\(\s*(?:p[1-6]|sh[12]|wsps|cassie|snr|jnr|para|intl)\s*\))/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function nameBadgesHtml(ni) {
+    var nb = CUR && CUR.raw && CUR.raw.nameBadges && CUR.raw.nameBadges[String(ni)];
+    if (!nb || !nb.length) return "";
+    return nb.map(function (b) {
+      var cls = b === "Para" ? "para" : "intl";
+      return ' <span class="cat-tag ' + cls + '">' + esc(b) + "</span>";
+    }).join("");
+  }
+
+  function normSearch(s) {
+    return String(s || "").toLowerCase().replace(/['’`.,\-]/g, "").replace(/\s+/g, " ").trim();
+  }
+  function editDist1(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i = 0, j = 0, diff = 0;
+    while (i < la && j < lb) {
+      if (a.charCodeAt(i) === b.charCodeAt(j)) { i++; j++; }
+      else {
+        if (++diff > 1) return false;
+        if (la > lb) i++;
+        else if (lb > la) j++;
+        else { i++; j++; }
+      }
+    }
+    return true;
+  }
+  function fuzzyMatch(name, rawQ) {
+    var q = normSearch(rawQ);
+    if (!q) return true;
+    var n = normSearch(name);
+    if (n.indexOf(q) >= 0) return true;
+    var qToks = q.split(" ").filter(Boolean);
+    var nToks = n.split(" ").filter(Boolean);
+    return qToks.every(function (qt) {
+      if (n.indexOf(qt) >= 0) return true;
+      if (qt.length < 4) return false;
+      return nToks.some(function (nt) {
+        if (nt.indexOf(qt) >= 0) return true;
+        if (Math.abs(nt.length - qt.length) <= 1 && editDist1(nt, qt)) return true;
+        if (nt.length > qt.length && editDist1(nt.slice(0, qt.length), qt)) return true;
+        return false;
+      });
+    });
+  }
 
   function getSportRaw(sp) {
+    if (DISCS[sp]) return DISCS[sp];
     if (D.disciplines && D.disciplines[sp]) return D.disciplines[sp];
+    if (IDX && IDX.disciplinesMeta && IDX.disciplinesMeta[sp]) {
+      var dm = IDX.disciplinesMeta[sp];
+      return { id: dm.id, label: dm.label, status: dm.status, statusNote: dm.statusNote || "", meta: dm.meta || {}, events: [], names: [], competitions: [], profiles: [], entries: [] };
+    }
     return D;
   }
   function getSportBundle(sp) {
@@ -1479,8 +1737,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   var CUR, EV, EVCODE, NAMES, COMPS, PROFILES, ENTRIES, byProfile, byShooter, byComp, shooterProfiles, PRIMARY, REST, HS_YEARS;
   function buildStateLayerSafe(raw, names) { try { return buildStateLayer(raw, names); } catch (e) { return null; } }
-  var state = { sport: "pistol", view: "rankings", q: "", ev: "all", cat: "all", year: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
-                comp: null, compEv: null, compCat: "all", aq: "", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
+  var state = { sport: "pistol", view: "rankings", q: "", ev: "all", cat: "all", year: "all", st: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
+                comp: null, compEv: null, compCat: "all", aq: "", ast: "all", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
   var profNi = null, profEi = null, profFrom = "rankings";
   var discOpen = false;
   var hsYear = "all";
@@ -1507,15 +1765,21 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         HS_YEARS.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="' + (hsYear === y) + '">' + y + "</button>"; }).join("");
     }
     renderSportBar();
+    var fm = CUR.meta || {};
+    var fUpd2 = fm.updatedLabel || fm.sourceUpdatedLabel || fmtDate(fm.dateMax);
+    if ($("foot-src") && fm.dateMin) {
+      $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference. Updated " + fUpd2 +
+        " · Scores cover " + fmtDate(fm.dateMin) + " – " + fUpd2 + " across " + fm.totalColumns + " event result columns.";
+    }
   }
 
   function renderSportBar() {
     SPORTS.forEach(function (sp) {
-      var b = getSportBundle(sp);
+      var dm = (IDX && IDX.disciplinesMeta && IDX.disciplinesMeta[sp]) || getSportRaw(sp);
       var badge = $("sp-badge-" + sp);
-      if (badge) {
-        if (b.status === "live") {
-          badge.textContent = b.meta.totalShooters.toLocaleString("en-AU");
+      if (badge && dm) {
+        if (dm.status === "live") {
+          badge.textContent = (dm.meta.totalShooters || 0).toLocaleString("en-AU");
           badge.classList.remove("syncing");
         } else {
           badge.textContent = "Syncing";
@@ -1580,7 +1844,48 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var parts = String(name).trim().split(/\s+/);
     return ((parts[0] || "")[0] || "") + (parts.length > 1 ? (parts[parts.length - 1][0] || "") : "");
   }
-  function setHash(h) { if (history.replaceState) history.replaceState(null, "", h || location.pathname + location.search); }
+  var _navFromPop = false;
+  function setHash(h, push) {
+    var target = h || location.pathname + location.search;
+    if (location.hash === target || (!h && !location.hash)) return;
+    if (push && !_navFromPop && history.pushState) {
+      history.pushState({ hash: target }, "", target);
+    } else if (history.replaceState) {
+      history.replaceState({ hash: target }, "", target);
+    } else {
+      location.hash = target;
+    }
+  }
+  function buildViewHash(v) {
+    var base = "#" + state.sport + "/" + v;
+    var qs = [];
+    if (v === "rankings" || v === "highscores") {
+      if (state.ev && state.ev !== "all") qs.push("ev=" + encodeURIComponent(state.ev));
+      if (state.cat && state.cat !== "all") qs.push("cat=" + encodeURIComponent(state.cat));
+      if (v === "rankings") {
+        if (state.year && state.year !== "all") qs.push("year=" + encodeURIComponent(state.year));
+        if (state.st && state.st !== "all") qs.push("st=" + encodeURIComponent(state.st));
+        if (state.q && state.q.trim()) qs.push("q=" + encodeURIComponent(state.q.trim()));
+        if (state.ranked) qs.push("ranked=1");
+      }
+    } else if (v === "athletes") {
+      if (state.ev && state.ev !== "all") qs.push("ev=" + encodeURIComponent(state.ev));
+      if (state.cat && state.cat !== "all") qs.push("cat=" + encodeURIComponent(state.cat));
+      if (state.ast && state.ast !== "all") qs.push("st=" + encodeURIComponent(state.ast));
+      if (state.aq && state.aq.trim()) qs.push("q=" + encodeURIComponent(state.aq.trim()));
+    }
+    return qs.length ? base + "?" + qs.join("&") : base;
+  }
+  function syncFilterHash() {
+    if (state.view === "rankings" || state.view === "athletes" || state.view === "highscores") {
+      setHash(buildViewHash(state.view), false);
+    }
+  }
+  function shooterHomeState(ni) {
+    if (SL && SL.homeState && SL.homeState[String(ni)]) return SL.homeState[String(ni)];
+    if (CUR && CUR.raw && CUR.raw.homeState && CUR.raw.homeState[String(ni)]) return CUR.raw.homeState[String(ni)];
+    return "";
+  }
 
   /* ---------- hero ---------- */
   function renderHero() {
@@ -1597,7 +1902,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       upcoming: ["2027 Shooting Australia Endorsed Series", "2027 " + sl + " Events", "Confirmed 2027 domestic endorsed " + sLo + " events, host entry forms & qualifying pathways."],
       criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic/Paralympic pathways — Shooting Australia policies only."],
       competitions: [sl + " events &amp; results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
-      athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."]
+      athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
+      grades: ["Official grading systems", "Official Grade Tables", "Published national ISSF grading tables for Pistol, Rifle and Shotgun in Australia."]
     };
     var h = HERO[state.view] || HERO.rankings;
     $("hero-kicker").innerHTML = h[0];
@@ -1607,8 +1913,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       sub = sl + " 2024–2026 domestic ISSF & WSPS Para results are currently being compiled and synced.";
     } else {
       var catLbl = { all: "", men: " · Men's", women: " · Women's", para: " · Para", junior: " · Junior" }[state.cat] || "";
+      var updLbl = m.updatedLabel || m.sourceUpdatedLabel || "";
       if (state.view === "rankings") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
-        (m.sourceUpdatedLabel ? " · Updated " + m.sourceUpdatedLabel : "");
+        (state.st && state.st !== "all" ? " · " + state.st : "") +
+        (updLbl ? " · Updated " + updLbl : "");
       if (state.view === "highscores") sub = (state.ev === "all" ? "All " + sLo + " events" : evName(EVCODE.indexOf(state.ev))) + catLbl +
         " · Highest domestic qualification scores in this dataset, " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax);
       if (state.view === "overview") sub = m.totalShooters.toLocaleString("en-AU") + " shooters · " + m.totalEntries.toLocaleString("en-AU") +
@@ -1661,10 +1969,15 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       '<optgroup label="Olympic ' + sLo + ' events">' + PRIMARY.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" +
       (REST.length ? '<optgroup label="More ' + sLo + ' &amp; Para events">' + REST.map(function (c) { return '<option value="' + c + '">' + esc(evLabel(c)) + "</option>"; }).join("") + "</optgroup>" : "");
     $("disc-select").value = state.ev;
+    var catCounts = (CUR.meta && CUR.meta.categoryCounts) || {};
     document.querySelectorAll("#cat-pills button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat));
+      var c = b.dataset.cat;
+      var empty = c !== "all" && typeof catCounts[c] === "number" && catCounts[c] === 0;
+      b.hidden = empty;
+      if (empty && state.cat === c) state.cat = "all";
+      b.setAttribute("aria-pressed", String(c === state.cat));
     });
-    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria";
+    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades";
   }
 
   /* ---------- overview ---------- */
@@ -1702,19 +2015,22 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         evs.map(function (ei) { return esc(evName(ei)); }).join(" · ") + " · " + n + " score" + (n === 1 ? "" : "s") + "</small></div></li>";
     }).join("");
 
-    $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference. Scores cover " + fmtDate(m.dateMin) + " – " + fmtDate(m.dateMax) +
-      " across " + m.totalColumns + " event result columns. Site built " + fmtDate(m.built) + ".";
+    var fUpd = m.updatedLabel || m.sourceUpdatedLabel || fmtDate(m.dateMax);
+    $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference. Updated " + fUpd +
+      " · Scores cover " + fmtDate(m.dateMin) + " – " + fUpd + " across " + m.totalColumns + " event result columns.";
   }
   function stat(v, l) { return '<div class="stat"><div class="v">' + esc(v) + '</div><div class="l">' + esc(l) + "</div></div>"; }
 
   /* ---------- rankings ---------- */
   function lbRows() {
-    var q = state.q.trim().toLowerCase();
+    var q = state.q.trim();
+    var stFilter = state.st || "all";
     var rows = [];
     PROFILES.forEach(function (p) {
       if (state.ev !== "all" && EVCODE[p.ei] !== state.ev) return;
       if (state.ranked && p.saAps == null) return;
-      if (q && p.name.toLowerCase().indexOf(q) === -1) return;
+      if (stFilter !== "all" && shooterHomeState(p.ni) !== stFilter) return;
+      if (q && !fuzzyMatch(p.name, q)) return;
       var r = { ni: p.ni, ei: p.ei, name: p.name, saAps: p.saAps, saRank: p.saRank, domAps: p.domAps };
       if (state.year === "all" && state.cat === "all") { r.best = p.best; r.avg = p.avg; r.n = p.n; }
       else {
@@ -1770,9 +2086,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     { k: "n", label: "Entries", sort: true, hideSm: true }
   ];
 
-  function renderPodium() {
+  function renderPodium(filteredCount) {
     var ei = EVCODE.indexOf(state.ev);
-    var show = ei >= 0 && !state.q.trim();
+    var show = ei >= 0 && !state.q.trim() && (filteredCount == null || filteredCount > 0);
     $("podium-block").hidden = !show;
     if (!show) return;
     var top = PROFILES.filter(function (p) { return p.ei === ei && p.saAps != null; })
@@ -1796,9 +2112,32 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("lb-h").textContent = "Ranking list";
   }
 
+  function hasActiveLbFilters() {
+    return state.ev !== "all" || state.cat !== "all" || state.year !== "all" || state.st !== "all" || !!state.q.trim() || !!state.ranked;
+  }
+  function activeLbFilterSummary() {
+    var parts = [];
+    if (state.ev !== "all") parts.push("Event: " + evLabel(state.ev));
+    if (state.cat !== "all") parts.push("Category: " + state.cat.charAt(0).toUpperCase() + state.cat.slice(1));
+    if (state.year !== "all") parts.push("Year: " + state.year);
+    if (state.st !== "all") parts.push("State: " + state.st);
+    if (state.ranked) parts.push("APS-ranked only");
+    if (state.q.trim()) parts.push('Search: "' + state.q.trim() + '"');
+    return parts;
+  }
+  function resetLbFilters() {
+    state.ev = "all"; state.cat = "all"; state.year = "all"; state.st = "all"; state.q = ""; state.ranked = false; state.page = 1;
+    if ($("q")) $("q").value = "";
+    if ($("st-sel")) $("st-sel").value = "all";
+    if ($("ranked")) $("ranked").checked = false;
+    document.querySelectorAll("#year-seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.year === "all")); });
+    renderPills(); renderHero(); renderLB(); syncFilterHash();
+  }
   function renderLB() {
-    renderPodium();
     var rows = lbRows();
+    renderPodium(rows.length);
+    if ($("lb-clear")) $("lb-clear").hidden = !hasActiveLbFilters();
+    if ($("st-sel")) $("st-sel").value = state.st;
     var pages = Math.max(1, Math.ceil(rows.length / PAGE));
     if (state.page > pages) state.page = pages;
     var start = (state.page - 1) * PAGE, slice = rows.slice(start, start + PAGE);
@@ -1843,6 +2182,13 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("lb-head").innerHTML = head;
     $("lb-body").innerHTML = body;
     $("lb-empty").hidden = rows.length > 0;
+    if (rows.length === 0) {
+      var af = activeLbFilterSummary();
+      $("lb-empty").innerHTML = '<span>No shooters match' + (af.length ? " (" + esc(af.join(" · ")) + ")" : " these filters") + '.</span>' +
+        (af.length ? ' <button type="button" class="btn btn-sm" id="lb-empty-reset">Reset filters</button>' : "");
+      var rb = $("lb-empty-reset");
+      if (rb) rb.addEventListener("click", resetLbFilters);
+    }
     $("lb-count").textContent = rows.length ? ("Showing " + (start + 1) + "–" + (start + slice.length) + " of " + rows.length + " shooter-event rows (" + Object.keys(shooters).length + " shooters)") : "No matches";
     $("lb-yearnote").textContent = state.year === "all" ? "" : "Best, average and entries are for " + state.year + " only; Published APS and APS rank are from the full published APS list.";
     $("lb-page").textContent = "Page " + state.page + " of " + pages;
@@ -1852,27 +2198,59 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("sort-sm").value = state.sort + ":" + state.dir;
     renderStateSearchHint();
   }
-  function renderStateSearchHint() {
-    var host = $("lb-state-hits");
+  function renderCrossDisciplineHits(hostId, anchorId, rawQ) {
+    var host = $(hostId);
     if (!host) {
-      var anchor = $("lb-empty");
+      var anchor = $(anchorId);
       if (!anchor) return;
       host = document.createElement("div");
-      host.id = "lb-state-hits";
+      host.id = hostId;
       host.className = "state-hits";
       anchor.parentNode.insertBefore(host, anchor.nextSibling);
     }
-    var q = state.q.trim().toLowerCase();
-    if (!SL || q.length < 2) { host.innerHTML = ""; host.hidden = true; return; }
-    var hits = [];
-    Object.keys(SL.stateOnly).forEach(function (k) {
-      var ni = +k;
-      if ((SL.byShooter[ni] || []).length && NAMES[ni].toLowerCase().indexOf(q) >= 0) hits.push(ni);
-    });
-    if (!hits.length) { host.innerHTML = ""; host.hidden = true; return; }
+    var q = String(rawQ || "").trim();
+    if (q.length < 2) { host.innerHTML = ""; host.hidden = true; return; }
+    var html = "";
+    var stHits = [];
+    if (SL) {
+      Object.keys(SL.stateOnly).forEach(function (k) {
+        var ni = +k;
+        if ((SL.byShooter[ni] || []).length && fuzzyMatch(NAMES[ni], q)) stHits.push({ ni: ni, name: NAMES[ni] });
+      });
+    } else if (IDX && IDX.searchIndex && IDX.searchIndex[state.sport]) {
+      IDX.searchIndex[state.sport].forEach(function (r) {
+        if (r[2] === 1 && fuzzyMatch(r[1], q)) stHits.push({ ni: r[0], name: r[1] });
+      });
+    }
+    if (stHits.length) {
+      html += '<p class="state-hits-h">Shooters with state-sanctioned scores only (not part of the Endorsed rankings):</p>' +
+        stHits.slice(0, 12).map(function (h) {
+          return '<button type="button" class="state-hit" data-ni="' + h.ni + '">' + esc(cleanName(h.name)) + ' <span class="src-badge src-state">State only</span></button>';
+        }).join("");
+    }
+    if (IDX && IDX.searchIndex) {
+      SPORTS.forEach(function (sp) {
+        if (sp === state.sport) return;
+        var rows = IDX.searchIndex[sp] || [];
+        var matches = [];
+        for (var i = 0; i < rows.length && matches.length < 8; i++) {
+          if (fuzzyMatch(rows[i][1], q)) matches.push(rows[i]);
+        }
+        if (matches.length) {
+          html += '<p class="state-hits-h cross-hits-h">Also in ' + esc(SPORT_LABELS[sp] || sp) + ':</p>' +
+            matches.map(function (m) {
+              return '<button type="button" class="state-hit cross-hit" data-cross-sport="' + esc(sp) + '" data-cross-name="' + esc(m[1]) + '">' +
+                esc(cleanName(m[1])) + ' <span class="cat-tag">' + esc(SPORT_LABELS[sp] || sp) + '</span></button>';
+            }).join("");
+        }
+      });
+    }
+    if (!html) { host.innerHTML = ""; host.hidden = true; return; }
     host.hidden = false;
-    host.innerHTML = '<p class="state-hits-h">Shooters with state-sanctioned scores only (not part of the Endorsed rankings):</p>' +
-      hits.slice(0, 12).map(function (ni) { return '<button type="button" class="state-hit" data-ni="' + ni + '">' + esc(NAMES[ni]) + " " + stateOnlyBadge(ni) + "</button>"; }).join("");
+    host.innerHTML = html;
+  }
+  function renderStateSearchHint() {
+    renderCrossDisciplineHits("lb-state-hits", "lb-empty", state.q);
   }
 
   /* ---------- competitions ---------- */
@@ -1974,13 +2352,15 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   /* ---------- athletes directory ---------- */
   function athleteList() {
-    var q = state.aq.trim().toLowerCase();
+    var q = state.aq.trim();
+    var stFilter = state.ast || "all";
     var evf = state.ev === "all" ? null : EVCODE.indexOf(state.ev);
     var out = [];
     Object.keys(shooterProfiles).forEach(function (k) {
       var ni = +k, profs = shooterProfiles[ni];
       if (evf != null && !profs.some(function (p) { return p.ei === evf; })) return;
-      if (q && NAMES[ni].toLowerCase().indexOf(q) === -1) return;
+      if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
+      if (q && !fuzzyMatch(NAMES[ni], q)) return;
       var use = evf != null ? profs.filter(function (p) { return p.ei === evf; }) : profs;
       if (state.cat !== "all") {
         use = use.filter(function (p) {
@@ -2000,7 +2380,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         if (!srows.length) return;
         var codes = []; srows.forEach(function (e) { if (codes.indexOf(e.code) < 0) codes.push(e.code); });
         if (state.ev !== "all" && codes.indexOf(state.ev) < 0) return;
-        if (q && NAMES[ni].toLowerCase().indexOf(q) === -1) return;
+        if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
+        if (q && !fuzzyMatch(NAMES[ni], q)) return;
         var use = state.ev !== "all" ? srows.filter(function (e) { return e.code === state.ev; }) : srows;
         if (state.cat !== "all") {
           use = use.filter(function (e) {
@@ -2039,26 +2420,89 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         '<span class="ath-body"><span class="ath-name">' + esc(a.name) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
         '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + (stN ? " · +" + stN + " state" : "") + "</span></span></button>";
     }).join("");
+    if ($("ath-clear")) $("ath-clear").hidden = !(state.aq.trim() || state.ast !== "all" || state.ev !== "all" || state.cat !== "all");
+    if ($("ast-sel")) $("ast-sel").value = state.ast;
     $("ath-empty").hidden = list.length > 0;
-    $("ath-count").textContent = list.length ? "Showing " + slice.length + " of " + list.length + " athletes" + (state.ev !== "all" ? " in " + evName(EVCODE.indexOf(state.ev)) : "") : "No matches";
+    $("ath-count").textContent = list.length ? "Showing " + slice.length + " of " + list.length + " athletes" + (state.ev !== "all" ? " in " + evName(EVCODE.indexOf(state.ev)) : "") + (state.ast !== "all" ? " · " + state.ast : "") : "No matches";
     $("ath-pager").hidden = slice.length >= list.length;
+    renderCrossDisciplineHits("ath-other-hits", "ath-empty", state.aq);
   }
 
   /* ---------- athlete profile (full page) ---------- */
+  var profNotFoundName = null;
+  function showProfileNotFound(queryName) {
+    profNotFoundName = queryName || "";
+    profNi = null; profEi = null; profCode = null;
+    setView("profile", true);
+    var nf = $("prof-notfound");
+    if (nf) {
+      nf.hidden = false;
+      nf.innerHTML =
+        '<h2>Shooter not found</h2>' +
+        '<p class="nf-sub">We couldn’t find an athlete matching <strong>“' + esc(profNotFoundName) + '”</strong> in ' + esc(sportLabel()) + ' or other disciplines.</p>' +
+        '<div class="nf-search"><label for="nf-q" class="sr-only">Search another shooter</label>' +
+        '<input type="search" id="nf-q" placeholder="Search for a shooter across Pistol, Rifle &amp; Shotgun…" autocomplete="off" value="' + esc(profNotFoundName) + '">' +
+        '<div id="nf-hits" class="state-hits"></div></div>' +
+        '<div class="nf-actions"><button type="button" class="btn" id="nf-go-rank">Browse Rankings</button> <button type="button" class="btn" id="nf-go-ath">Athlete Directory</button></div>';
+      var nq = $("nf-q"), nh = $("nf-hits");
+      function updNf() {
+        var qv = nq.value.trim();
+        if (qv.length < 2 || !IDX || !IDX.searchIndex) { nh.innerHTML = ""; return; }
+        var out = [];
+        SPORTS.forEach(function (sp) {
+          (IDX.searchIndex[sp] || []).forEach(function (r) {
+            if (out.length < 16 && fuzzyMatch(r[1], qv)) out.push({ sp: sp, name: r[1] });
+          });
+        });
+        nh.innerHTML = out.length ? out.map(function (m) {
+          return '<button type="button" class="state-hit cross-hit" data-cross-sport="' + esc(m.sp) + '" data-cross-name="' + esc(m.name) + '">' +
+            esc(cleanName(m.name)) + ' <span class="cat-tag">' + esc(SPORT_LABELS[m.sp] || m.sp) + '</span></button>';
+        }).join("") : '<p class="empty">No matching shooters yet — try a surname.</p>';
+      }
+      nq.addEventListener("input", updNf);
+      updNf();
+      $("nf-go-rank").addEventListener("click", function () { setView("rankings"); });
+      $("nf-go-ath").addEventListener("click", function () { setView("athletes"); });
+    }
+    $("prof-head").hidden = true;
+    var pg = document.querySelector("#view-profile .prof-grid");
+    if (pg) pg.hidden = true;
+    ["v2-blurb-host", "v2-top-host", "pf-host", "v2-bot-host"].forEach(function (id) { if ($(id)) $(id).hidden = true; });
+    $("prof-evtabs").innerHTML = "";
+    window.scrollTo(0, 0);
+  }
   function openShooter(ni, ei, from) {
+    profNotFoundName = null;
+    if ($("prof-notfound")) $("prof-notfound").hidden = true;
+    $("prof-head").hidden = false;
+    var pg = document.querySelector("#view-profile .prof-grid");
+    if (pg) pg.hidden = false;
+    ["v2-blurb-host", "v2-top-host", "pf-host", "v2-bot-host"].forEach(function (id) { if ($(id)) $(id).hidden = false; });
+
     if (state.view !== "profile") profFrom = from || state.view;
     if (profNi !== ni) profScope = null;
     profNi = ni;
+    var sp = state.sport;
+    var needState = !SL && CUR && CUR.raw && CUR.raw.hasStateLayer;
     var profs = (shooterProfiles[ni] || []).slice().sort(function (a, b) { return a.ei - b.ei; });
     profEi = ei != null && profs.some(function (p) { return p.ei === ei; }) ? ei : (profs[0] ? profs[0].ei : null);
     profCode = profEi != null ? EVCODE[profEi] : null;
+    var dispName = NAMES[ni] || (IDX && IDX.searchIndex && IDX.searchIndex[sp] && IDX.searchIndex[sp][ni] && IDX.searchIndex[sp][ni][1]) || "";
     setView("profile", true);
-    setHash("#shooter=" + encodeURIComponent(NAMES[ni]));
+    if (dispName) setHash("#" + sp + "/shooter=" + encodeURIComponent(dispName), true);
     window.scrollTo(0, 0);
+    if (needState) {
+      ensureStateLoaded(sp).then(function () {
+        if (state.view === "profile" && state.sport === sp && profNi === ni) {
+          renderProfile();
+        }
+      });
+    }
   }
   var profCode = null;
   function renderProfile() {
     var ni = profNi;
+    if (ni == null || !NAMES[ni]) return;
     var profs = (shooterProfiles[ni] || []).slice().sort(function (a, b) { return a.ei - b.ei; });
     var all = byShooter[ni] || [];
     var sAll = (SL && SL.byShooter[ni]) || [];
@@ -2334,11 +2778,26 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       } else {
         s += '<circle cx="' + x + '" cy="' + y + '" r="' + (isBest ? 6.5 : 4.5) + '" fill="' + (isBest ? "#F5B800" : "#006B3F") + '" stroke="#fff" stroke-width="1.8"><title>' + label + "</title></circle>";
       }
+      var dStr = e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date);
+      var tStr = e.tier === "state" ? ("State" + (e.state ? " · " + e.state : "")) : "Endorsed (Tier 1/2)";
+      s += '<circle class="chart-hit" cx="' + x + '" cy="' + y + '" r="13" fill="transparent" tabindex="0" data-tip-score="' + esc(fmtScore(e.v)) + '" data-tip-comp="' + esc(e.comp) + '" data-tip-date="' + esc(dStr) + '" data-tip-tier="' + esc(tStr) + '" data-tip-x="' + x + '" data-tip-y="' + y + '"><title>' + label + '</title></circle>';
     });
-    var labels = {}, lastYear = null;
-    rows.forEach(function (e, k) { if (k === 0 || k === rows.length - 1 || e.year !== lastYear) labels[k] = 1; lastYear = e.year; });
-    Object.keys(labels).forEach(function (k) {
-      k = +k; var anchor = rows.length === 1 ? "middle" : k === 0 ? "start" : k === rows.length - 1 ? "end" : "middle";
+    var cand = [], lastYear = null;
+    rows.forEach(function (e, k) { if (k === 0 || k === rows.length - 1 || e.year !== lastYear) cand.push(k); lastYear = e.year; });
+    var kept = [];
+    cand.forEach(function (k) {
+      if (!kept.length) { kept.push(k); return; }
+      var prev = kept[kept.length - 1];
+      var dx = pts[k][0] - pts[prev][0];
+      if (k === rows.length - 1) {
+        if (dx < 66 && kept.length > 1) kept.pop();
+        if (pts[k][0] - pts[kept[kept.length - 1]][0] >= 54 || (kept.length === 1 && dx >= 44)) kept.push(k);
+      } else if (dx >= 68) {
+        kept.push(k);
+      }
+    });
+    kept.forEach(function (k) {
+      var anchor = rows.length === 1 ? "middle" : k === 0 ? "start" : k === rows.length - 1 ? "end" : "middle";
       var e = rows[k];
       var txt = e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date);
       s += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="' + anchor + '" font-size="11" fill="#5a6678">' + esc(txt.replace(/ \d{2}(\d{2})$/, " '$1")) + "</text>";
@@ -2407,11 +2866,11 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         return '<a class="' + cls + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener"' + dlAttr + '>' + esc(lk.label) + (lk.download ? ' ↓' : ' ↗') + '</a>';
       }).join("");
       return '<tr class="' + (isOpen ? "is-open" : "") + '">' +
-        '<td><strong>' + esc(ev.dates) + '</strong></td>' +
-        '<td><strong>' + esc(ev.name) + '</strong> <span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + '</span></td>' +
-        '<td class="hide-sm">' + esc(ev.host) + '</td>' +
-        '<td><span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' + (ev.closingDate ? '<div style="font-size:.72rem;color:#526158;margin-top:2px">Closes ' + esc(ev.closingDate) + '</div>' : '') + '</td>' +
-        '<td><div class="eh-links">' + linksHtml + '</div></td>' +
+        '<td data-label="Dates"><strong>' + esc(ev.dates) + '</strong></td>' +
+        '<td data-label="Event"><strong>' + esc(ev.name) + '</strong> <span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + '</span></td>' +
+        '<td data-label="Host" class="eh-host">' + esc(ev.host) + '</td>' +
+        '<td data-label="Status"><span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' + (ev.closingDate ? '<div style="font-size:.72rem;color:#526158;margin-top:2px">Closes ' + esc(ev.closingDate) + '</div>' : '') + '</td>' +
+        '<td data-label="Entry"><div class="eh-links">' + linksHtml + '</div></td>' +
       '</tr>';
     }).join("");
   }
@@ -2514,7 +2973,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
     var shown = state.crFilter === "all" ? list : list.filter(function (pw) { return pw.id === state.crFilter; });
 
-    $("cr-grid").innerHTML = shown.map(function (pw) {
+    $("cr-grid").innerHTML = shown.map(function (basePw) {
+      var ov = basePw.byDiscipline && basePw.byDiscipline[state.sport];
+      var pw = ov ? Object.assign({}, basePw, ov) : basePw;
       var mpsHtml = "";
       if (pw.mpsTable && pw.mpsTable.length) {
         mpsHtml = '<div class="mps-box"><div class="mps-cap">' + esc(pw.mpsCaption || "Reference Pistol MPS") + '</div>' +
@@ -2558,17 +3019,25 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile", "grades", "syncing"];
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
-    applySportData(sp);
-    state.ev = "all"; state.cat = "all"; state.year = "all"; state.page = 1;
-    state.comp = null; state.compEv = null; state.compCat = "all";
-    state.upTier = "all"; state.upState = "all"; state.upOpenOnly = false;
-    hsYear = "all";
-    if ($("comp-cat")) $("comp-cat").value = "all";
-    fillCompSelects();
-    renderHsCallout();
-    renderUpCallout();
-    var targetView = (keepView && state.view !== "profile") ? state.view : "rankings";
-    setView(targetView);
+    ensureSportLoaded(sp).then(function () {
+      state.ev = "all"; state.cat = "all"; state.year = "all"; state.st = "all"; state.q = ""; state.ranked = false; state.page = 1;
+      state.aq = ""; state.ast = "all"; state.athShown = ATH_PAGE; discOpen = false;
+      state.comp = null; state.compEv = null; state.compCat = "all";
+      state.upTier = "all"; state.upState = "all"; state.upOpenOnly = false;
+      hsYear = "all";
+      if ($("q")) $("q").value = "";
+      if ($("aq")) $("aq").value = "";
+      if ($("st-sel")) $("st-sel").value = "all";
+      if ($("ast-sel")) $("ast-sel").value = "all";
+      if ($("ranked")) $("ranked").checked = false;
+      if ($("comp-cat")) $("comp-cat").value = "all";
+      applySportData(sp);
+      fillCompSelects();
+      renderHsCallout();
+      renderUpCallout();
+      var targetView = (keepView && state.view !== "profile") ? state.view : "rankings";
+      setView(targetView);
+    });
   }
 
   function setView(v, keepHash) {
@@ -2582,6 +3051,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     document.querySelectorAll(".mainnav button").forEach(function (b) {
       var on = b.dataset.view === v || (v === "profile" && b.dataset.view === profFrom && profFrom !== "rankings") || (v === "profile" && b.dataset.view === "rankings" && (profFrom === "rankings" || profFrom === "profile"));
       b.setAttribute("aria-selected", String(on));
+      if (on && b.scrollIntoView) {
+        try { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
+      }
     });
     if (isSyncingView) {
       renderSyncCard();
@@ -2598,8 +3070,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     }
     renderHero(); renderPills();
     if (!keepHash && v !== "profile") {
-      if (state.sport === "pistol") setHash(v === "rankings" ? "" : "#" + v);
-      else setHash("#" + state.sport + "/" + v);
+      setHash(buildViewHash(v), true);
     }
   }
 
@@ -2611,9 +3082,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     function chooseEv(code) {
       state.ev = code; state.page = 1; state.athShown = ATH_PAGE;
       if (state.view === "overview" || state.view === "competitions") setView("rankings");
-      else if (state.view === "highscores") { renderHighScores(); renderHero(); renderPills(); }
-      else if (state.view === "rankings") { renderLB(); renderHero(); renderPills(); }
-      else if (state.view === "athletes") { renderAthletes(); renderPills(); }
+      else if (state.view === "highscores") { renderHighScores(); renderHero(); renderPills(); syncFilterHash(); }
+      else if (state.view === "rankings") { renderLB(); renderHero(); renderPills(); syncFilterHash(); }
+      else if (state.view === "athletes") { renderAthletes(); renderPills(); syncFilterHash(); }
       else renderPills();
     }
     $("disc-select").addEventListener("change", function () { chooseEv(this.value); });
@@ -2623,8 +3094,57 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       var b = ev.target.closest("button[data-ev]"); if (!b) return;
       chooseEv(b.dataset.ev);
     });
-    $("q").addEventListener("input", function () { state.q = this.value; state.page = 1; renderLB(); });
-    $("aq").addEventListener("input", function () { state.aq = this.value; state.athShown = ATH_PAGE; renderAthletes(); });
+    $("q").addEventListener("input", function () { state.q = this.value; state.page = 1; renderLB(); syncFilterHash(); });
+    $("aq").addEventListener("input", function () { state.aq = this.value; state.athShown = ATH_PAGE; renderAthletes(); syncFilterHash(); });
+    if ($("st-sel")) $("st-sel").addEventListener("change", function () { state.st = this.value; state.page = 1; renderHero(); renderLB(); syncFilterHash(); });
+    if ($("lb-clear")) $("lb-clear").addEventListener("click", resetLbFilters);
+    if ($("ast-sel")) $("ast-sel").addEventListener("change", function () { state.ast = this.value; state.athShown = ATH_PAGE; renderAthletes(); syncFilterHash(); });
+    if ($("ath-clear")) $("ath-clear").addEventListener("click", function () {
+      state.aq = ""; state.ast = "all"; state.ev = "all"; state.cat = "all"; state.athShown = ATH_PAGE;
+      if ($("aq")) $("aq").value = "";
+      if ($("ast-sel")) $("ast-sel").value = "all";
+      renderPills(); renderAthletes(); syncFilterHash();
+    });
+    var wipBar = $("wip-bar"), wipBtn = $("wip-dismiss");
+    if (wipBar && wipBtn) {
+      try { if (localStorage.getItem("ats_wip_dismissed") === "1") wipBar.hidden = true; } catch (_) {}
+      wipBtn.addEventListener("click", function () {
+        wipBar.hidden = true;
+        try { localStorage.setItem("ats_wip_dismissed", "1"); } catch (_) {}
+      });
+    }
+    var pChart = $("prof-chart");
+    if (pChart) {
+      function showTip(hit) {
+        var tip = $("prof-chart-tip");
+        if (!tip) {
+          tip = document.createElement("div");
+          tip.id = "prof-chart-tip";
+          tip.className = "chart-tip";
+          pChart.appendChild(tip);
+        }
+        tip.innerHTML = '<strong>' + esc(hit.dataset.tipScore) + '</strong> · ' + esc(hit.dataset.tipComp) +
+          '<br><span>' + esc(hit.dataset.tipDate) + ' · ' + esc(hit.dataset.tipTier) + '</span>';
+        tip.hidden = false;
+        var svg = hit.closest("svg");
+        if (svg) {
+          var hr = hit.getBoundingClientRect(), pr = pChart.getBoundingClientRect();
+          var left = (hr.left - pr.left) + hr.width / 2;
+          var top = (hr.top - pr.top) - 8;
+          tip.style.left = Math.max(8, Math.min(pr.width - tip.offsetWidth - 8, left - tip.offsetWidth / 2)) + "px";
+          tip.style.top = Math.max(4, top - tip.offsetHeight) + "px";
+        }
+      }
+      function hideTip() { var tip = $("prof-chart-tip"); if (tip) tip.hidden = true; }
+      pChart.addEventListener("mouseover", function (e) { var h = e.target.closest && e.target.closest(".chart-hit"); if (h) showTip(h); });
+      pChart.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest(".chart-hit")) hideTip(); });
+      pChart.addEventListener("click", function (e) {
+        var h = e.target.closest && e.target.closest(".chart-hit");
+        if (h) showTip(h); else hideTip();
+      });
+      pChart.addEventListener("focusin", function (e) { var h = e.target.closest && e.target.closest(".chart-hit"); if (h) showTip(h); });
+      pChart.addEventListener("focusout", hideTip);
+    }
     $("asort").addEventListener("change", function () { state.asort = this.value; renderAthletes(); });
     $("ath-more").addEventListener("click", function () { state.athShown += ATH_PAGE; renderAthletes(); });
     $("sport-tabs").addEventListener("click", function (ev) {
@@ -2637,9 +3157,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       var b = ev.target.closest("button[data-cat]"); if (!b) return;
       state.cat = b.dataset.cat; state.page = 1; state.athShown = ATH_PAGE;
       renderPills();
-      if (state.view === "rankings") { renderLB(); renderHero(); }
-      else if (state.view === "highscores") { renderHighScores(); renderHero(); }
-      else if (state.view === "athletes") { renderAthletes(); }
+      if (state.view === "rankings") { renderLB(); renderHero(); syncFilterHash(); }
+      else if (state.view === "highscores") { renderHighScores(); renderHero(); syncFilterHash(); }
+      else if (state.view === "athletes") { renderAthletes(); syncFilterHash(); }
       else if (state.view === "overview") { setView("rankings"); }
     });
     if ($("comp-cat")) {
@@ -2649,9 +3169,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       var b = ev.target.closest("button[data-year]"); if (!b) return;
       state.year = b.dataset.year; state.page = 1;
       document.querySelectorAll("#year-seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      renderLB();
+      renderLB(); syncFilterHash();
     });
-    $("ranked").addEventListener("change", function () { state.ranked = this.checked; state.page = 1; renderLB(); });
+    $("ranked").addEventListener("change", function () { state.ranked = this.checked; state.page = 1; renderLB(); syncFilterHash(); });
     $("lb-head").addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-sort]"); if (!b) return;
       var k = b.dataset.sort;
@@ -2693,6 +3213,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     document.addEventListener("click", function (ev) {
       var d = ev.target.closest("button[data-disc]");
       if (d) { state.ev = d.dataset.disc; state.page = 1; setView("rankings"); window.scrollTo(0, 0); return; }
+      var cx = ev.target.closest("[data-cross-sport]");
+      if (cx) { openShooterByName(cx.dataset.crossSport, cx.dataset.crossName); return; }
       var b = ev.target.closest("[data-ni]");
       if (b && !b.dataset.comp) {
         var ei = b.dataset.ei != null ? +b.dataset.ei : (state.view === "competitions" ? state.compEv : (state.ev !== "all" ? EVCODE.indexOf(state.ev) : null));
@@ -2711,29 +3233,127 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       var t = ev.target.closest("#prof-evtabs button[data-code]");
       if (t) { profCode = t.dataset.code; profEi = t.dataset.ei !== "" ? +t.dataset.ei : null; renderProfile(); return; }
       var sc = ev.target.closest("#prof-scope button[data-scope]");
-      if (sc && !sc.disabled) { profScope = sc.dataset.scope; renderProfile(); }
+      if (sc && !sc.disabled) {
+        profScope = sc.dataset.scope;
+        if (profScope === "all" && !SL) {
+          ensureStateLoaded(state.sport).then(function () { renderProfile(); });
+        } else {
+          renderProfile();
+        }
+      }
     });
-    window.addEventListener("hashchange", fromHash);
+    window.addEventListener("hashchange", function () { _navFromPop = true; fromHash(); _navFromPop = false; });
+    window.addEventListener("popstate", function () { _navFromPop = true; fromHash(); _navFromPop = false; });
   }
 
-  function fromHash() {
-    var h = (location.hash || "").replace(/^#/, "");
-    if (!h) {
-      if (state.view === "profile") setView(profFrom === "profile" ? "rankings" : profFrom, true);
+  function normExactName(s) {
+    return cleanName(s).toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function findShooterInIndex(sp, rawName) {
+    var target = normExactName(rawName);
+    if (!target) return null;
+    if (IDX && IDX.searchIndex && IDX.searchIndex[sp]) {
+      var rows = IDX.searchIndex[sp];
+      for (var i = 0; i < rows.length; i++) {
+        if (normExactName(rows[i][1]) === target) return { sp: sp, ni: rows[i][0], name: rows[i][1], stateOnly: !!rows[i][2] };
+      }
+    }
+    if (sp === state.sport && NAMES) {
+      for (var j = 0; j < NAMES.length; j++) {
+        if (normExactName(NAMES[j]) === target) return { sp: sp, ni: j, name: NAMES[j], stateOnly: false };
+      }
+    }
+    return null;
+  }
+  function openShooterByName(prefSport, rawName) {
+    var hit = null;
+    if (prefSport) hit = findShooterInIndex(prefSport, rawName);
+    if (!hit) {
+      var order = prefSport ? [prefSport].concat(SPORTS.filter(function (s) { return s !== prefSport; })) : [state.sport].concat(SPORTS.filter(function (s) { return s !== state.sport; }));
+      for (var k = 0; k < order.length; k++) {
+        hit = findShooterInIndex(order[k], rawName);
+        if (hit) break;
+      }
+    }
+    if (!hit) {
+      showProfileNotFound(rawName);
       return;
     }
+    var sp = hit.sp;
+    var loader = hit.stateOnly ? ensureStateLoaded(sp) : ensureSportLoaded(sp);
+    loader.then(function () {
+      if (sp !== state.sport) {
+        applySportData(sp);
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+      }
+      var ni = hit.ni;
+      if (ni >= NAMES.length) {
+        return ensureStateLoaded(sp).then(function () {
+          var ni2 = -1, tgt = normExactName(hit.name);
+          for (var m = 0; m < NAMES.length; m++) { if (normExactName(NAMES[m]) === tgt) { ni2 = m; break; } }
+          if (ni2 >= 0) openShooter(ni2, null);
+          else showProfileNotFound(rawName);
+        });
+      }
+      openShooter(ni, null);
+    });
+  }
+  function fromHash() {
+    var rawH = (location.hash || "").replace(/^#/, "");
+    if (!rawH) {
+      if (state.view !== "rankings") setView("rankings", true);
+      return;
+    }
+    var qIdx = rawH.indexOf("?");
+    var h = qIdx >= 0 ? rawH.slice(0, qIdx) : rawH;
+    var qStr = qIdx >= 0 ? rawH.slice(qIdx + 1) : "";
+    var params = {};
+    if (qStr) {
+      qStr.split("&").forEach(function (kv) {
+        var eq = kv.indexOf("=");
+        if (eq > 0) params[decodeURIComponent(kv.slice(0, eq))] = decodeURIComponent(kv.slice(eq + 1));
+      });
+    }
     var parts = h.split("/");
+    var explicitSport = null;
     if (SPORTS.indexOf(parts[0]) >= 0) {
-      if (parts[0] !== state.sport) { applySportData(parts[0]); fillCompSelects(); renderHsCallout(); renderUpCallout(); }
+      explicitSport = parts[0];
       h = parts.slice(1).join("/") || "rankings";
     }
-    if (h.indexOf("shooter=") === 0) {
-      var name = decodeURIComponent(h.slice(8)), ni = NAMES.indexOf(name);
-      if (ni >= 0) { if (!(state.view === "profile" && profNi === ni)) openShooter(ni, null); }
-    } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
-      setView(h, true);
-    } else if (state.view === "profile") {
-      setView(profFrom === "profile" ? "rankings" : profFrom, true);
+    function applyRoute() {
+      if (params.ev) state.ev = params.ev;
+      if (params.cat) state.cat = params.cat;
+      if (params.year) state.year = params.year;
+      if (params.st) { state.st = params.st; state.ast = params.st; }
+      if (params.q != null) {
+        if (h === "athletes") { state.aq = params.q; if ($("aq")) $("aq").value = params.q; }
+        else { state.q = params.q; if ($("q")) $("q").value = params.q; }
+      }
+      if (params.ranked === "1") { state.ranked = true; if ($("ranked")) $("ranked").checked = true; }
+      if ($("st-sel")) $("st-sel").value = state.st;
+      if ($("ast-sel")) $("ast-sel").value = state.ast;
+
+      if (h.indexOf("shooter=") === 0) {
+        var rawName = decodeURIComponent(h.slice(8));
+        openShooterByName(explicitSport, rawName);
+      } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
+        setView(h, true);
+      } else if (state.view === "profile") {
+        setView(profFrom === "profile" ? "rankings" : profFrom, true);
+      }
+    }
+    if (explicitSport && explicitSport !== state.sport) {
+      ensureSportLoaded(explicitSport).then(function () {
+        applySportData(explicitSport);
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        applyRoute();
+      });
+    } else {
+      applyRoute();
     }
   }
 
@@ -2995,7 +3615,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   function pfTags(a) {
     var t = "";
     if (a.isPB) t += '<span class="tag-pb" title="Personal best">PB</span>';
-    else if (a.pbThen) t += '<span class="tag-pb past" title="Personal best at the time">PB then</span>';
+    else if (a.pbThen) t += '<span class="tag-pb past" title="Personal best at the time">PB (former)</span>';
     if (a.isSB) t += '<span class="tag-sb" title="Season best ' + a.year + '">SB ' + String(a.year).slice(2) + "</span>";
     return t;
   }
@@ -3484,7 +4104,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           '<td class="pos">' + (pl ? rankBadge(pl, true) : "—") + "</td><td>" + fld.length + '</td><td class="strong">' + row.v + (sa ? pfTags(sa) : "") + "</td></tr>";
       }).join("") + "</tbody></table>" +
       (rows.length ? "" : '<p class="empty">No endorsed scores for this event.</p>') +
-      (rows.length ? '<p class="legend"><span><span class="tag-pb">PB</span> personal best</span><span><span class="tag-pb past">PB then</span> was a personal best at the time</span><span><span class="tag-sb">SB</span> best score of that season (calendar year)</span></p>' +
+      (rows.length ? '<p class="legend"><span><span class="tag-pb">PB</span> personal best</span><span><span class="tag-pb past">PB (former)</span> was a personal best at the time</span><span><span class="tag-sb">SB</span> best score of that season (calendar year)</span></p>' +
         '<p class="mk-sub in-card">Tags use every score recorded for this event (Endorsed + state-sanctioned).</p>' : "") +
       (showSrc && rows.some(function (r) { return r.tier === "state"; }) ? '<p class="fineprint in-card">Place for state-sanctioned rows = position by score among state-sanctioned results recorded for that competition and event.</p>' : "");
     return h;
@@ -3571,14 +4191,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     h += '<p class="mk-sub">Grades are separate from APS rankings, which stay Endorsed (Tier 1/2) only.</p>';
     host.innerHTML = h;
   }
-  applySportData("pistol");
-  renderHsCallout();
-  renderUpCallout();
-  renderOverview();
-  bind();
-  fillCompSelects();
-  setView("rankings", true);
-  fromHash();
+  /* Bootstrap moved to end of IIFE so all V2 helpers & constants are initialized before cold-load routing */
 
 
 
@@ -3598,7 +4211,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
 
   function v2HomeState(ni) {
-    return (SL && SL.homeState && SL.homeState[String(ni)]) || "";
+    return shooterHomeState(ni);
   }
   function v2PrimaryClub(ni) {
     var pc = CUR.raw && CUR.raw.primaryClub;
@@ -3625,7 +4238,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   // never a grade from another event. Rifle shows no personal grade on its Grade Card, so none here.
   var V2_GRADE_OK = { pistol: { Master: 1, A: 1, B: 1, C: 1, D: 1 }, shotgun: { AA: 1, A: 1, B: 1, C: 1 } };
   function v2LatestGrade(ni, code) {
-    var ok = V2_GRADE_OK[state.sport];
+    var ok = (V2_GRADE_OK || { pistol: { Master: 1, A: 1, B: 1, C: 1, D: 1 }, shotgun: { AA: 1, A: 1, B: 1, C: 1 } })[state.sport];
     if (!ok || !code) return "";
     var o = ogOfficial(ni, code);
     if (!o || !o.available || o.system !== state.sport || !o.grade) return "";
@@ -4163,6 +4776,19 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     return c.toDataURL("image/png");
   };
 
+
+  /* ---------- Bootstrap (after all V2 constants & functions are initialized) ---------- */
+  applySportData("pistol");
+  renderHsCallout();
+  renderUpCallout();
+  renderOverview();
+  bind();
+  fillCompSelects();
+  if (location.hash && location.hash.length > 1) {
+    fromHash();
+  } else {
+    setView("rankings", true);
+  }
 })();
 </script>
 </body>
