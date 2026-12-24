@@ -12,7 +12,7 @@
 <meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
 <meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
-<meta property="og:image" content="https://aussietargetshooters.com.au/og-image.png">
+<meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
@@ -20,11 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
 <meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
-<meta name="twitter:image" content="https://aussietargetshooters.com.au/og-image.png">
+<meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Aussie Target Shooters — Aussie green & gold results site, own kangaroo/target branding */
@@ -1015,6 +1016,124 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 }
 
 
+/* ========== WAVE 2: APS transparency, Next-Match Calculator, Stage Splits, Compare, Most Improved, Watchlist ========== */
+.sportbar-utils{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pin-home-btn,.watch-open-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(0,77,44,.22);background:#fff;color:#004D2C;font:600 12px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.pin-home-btn:hover,.watch-open-btn:hover{background:#edf5f0;border-color:#006B3F}
+.pin-home-btn.pinned{background:#004D2C;color:#FFCD00;border-color:#004D2C}
+.watch-open-btn{background:#fffdf4;border-color:#e0b83a;color:#6e5000}
+.watch-open-btn:hover{background:#fff6d6}
+.watch-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#004D2C;color:#FFCD00;font-size:11px;font-weight:800}
+
+.star-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid transparent;background:transparent;color:#9aa7a0;font-size:15px;line-height:1;cursor:pointer;padding:0;vertical-align:middle;transition:color .15s,background .15s,transform .12s;flex-shrink:0}
+.star-btn:hover{color:#c9960a;background:rgba(245,184,0,.14)}
+.star-btn.on{color:#d99a00}
+.star-btn.star-pill{width:auto;height:auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(0,77,44,.2);background:#fff;color:#004D2C;font:600 12.5px/1.2 inherit;gap:6px}
+.star-btn.star-pill.on{background:#fff8dc;border-color:#e0b83a;color:#6e5000}
+
+.aps-info-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin:0 0 14px;border-radius:12px;background:linear-gradient(90deg,#f0f7f3 0%,#fffdf5 100%);border:1px solid #d5e5dc;font-size:12.5px;color:#234033}
+.aps-info-bar strong{color:#004D2C}
+.aps-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#004D2C;color:#FFCD00;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.aps-counting-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;width:100%}
+.aps-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#fff8db;border:1px solid #e6c65c;color:#5c4300;font-size:12px;font-weight:600}
+.aps-chip b{color:#004D2C;font-weight:800}
+.aps-chip.intl{background:#f3f5f8;border-color:#cfd8e3;color:#425166}
+
+.tag-aps{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fff4c2;border:1px solid #e0b422;color:#6b4d00;font-size:10px;font-weight:800;letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
+
+.lb-mode-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.lb-mode-note{font-size:12.5px;color:#52615a}
+.gain-pos{color:#006B3F;font-weight:800}
+.gain-neg{color:#b03a2e;font-weight:700}
+
+.chart-head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.chart-toggles{display:flex;flex-wrap:wrap;gap:6px}
+.ctog{padding:4px 10px;border-radius:999px;border:1px solid #cbd7cf;background:#fff;color:#354a3f;font:600 11.5px/1.2 inherit;cursor:pointer;transition:all .15s}
+.ctog:hover{border-color:#006B3F;color:#004D2C}
+.ctog[aria-pressed="true"]{background:#004D2C;color:#FFCD00;border-color:#004D2C}
+.ctog[aria-pressed="true"].ctog-mps{background:#7b2cbf;color:#fff;border-color:#7b2cbf}
+.ctog[aria-pressed="true"].ctog-st{background:#0b5ed7;color:#fff;border-color:#0b5ed7}
+
+/* Next-Match Calculator */
+.calc-card{margin-top:16px}
+.calc-presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.calc-preset{padding:5px 10px;border-radius:999px;border:1px solid #cdd8d1;background:#f7faf8;color:#1d3b2c;font:600 12px/1.2 inherit;cursor:pointer}
+.calc-preset:hover{border-color:#006B3F;background:#ebf5ef}
+.calc-preset.on{background:#004D2C;color:#FFCD00;border-color:#004D2C}
+.calc-inputs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
+.calc-inputs label{font-size:12.5px;font-weight:700;color:#2c4237}
+.calc-num{width:92px;padding:6px 10px;border-radius:8px;border:1px solid #c5d3ca;font:700 14px/1.2 inherit;color:#004D2C}
+.calc-range{flex:1;min-width:140px;accent-color:#006B3F}
+.calc-result{padding:12px 14px;border-radius:10px;background:#f0f7f3;border:1px solid #cde2d6;font-size:13.5px;color:#153325}
+.calc-result.warn{background:#fff8e6;border-color:#ebd07c;color:#5c4300}
+.calc-result.done{background:#e7f7ee;border-color:#88cca6;color:#004D2C}
+.calc-big{font-size:20px;font-weight:800;color:#004D2C;margin-right:6px}
+.calc-result.warn .calc-big{color:#8c5d00}
+.calc-slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px;color:#4a5d53}
+.calc-slot{padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #d7e2db}
+.calc-slot.drop{border-color:#e0b422;background:#fff9e0;color:#6e5000;font-weight:700}
+
+/* Stage & Series Splits */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:10px 0 12px}
+.stage-box{padding:10px 12px;border-radius:10px;background:#f6faf7;border:1px solid #dbe6df;text-align:center}
+.stage-box.best{background:#fffbeb;border-color:#ebd07c}
+.stage-box .st-l{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#55685f}
+.stage-box .st-v{display:block;font-size:20px;font-weight:800;color:#004D2C;margin:3px 0 2px}
+.stage-box .st-s{display:block;font-size:11px;color:#62756b}
+
+/* Compare Shooters View */
+.cmp-picker-card{margin-bottom:16px}
+.cmp-controls{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(170px,1.4fr) auto minmax(170px,1.4fr) auto;gap:10px;align-items:end}
+.cmp-filter{width:100%;margin-bottom:5px;padding:6px 9px;border:1px solid #ced9d2;border-radius:8px;font-size:12.5px}
+.cmp-swap-wrap,.cmp-share-wrap{display:flex;align-items:flex-end}
+.cmp-copy-btn{white-space:nowrap;background:#004D2C;color:#FFCD00;border-color:#004D2C;font-weight:700}
+.cmp-copy-btn:hover{background:#006338;color:#fff}
+.cmp-banner{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:16px}
+.cmp-side{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #d7e2db;border-top:4px solid #006B3F}
+.cmp-side.b{border-top-color:#C9960A}
+.cmp-side h3{margin:0 0 4px;font-size:18px;color:#10261c}
+.cmp-side .cmp-meta{font-size:12.5px;color:#566960}
+.cmp-vs{font-weight:900;font-size:15px;color:#004D2C;background:#fff8db;border:1px solid #e6c65c;border-radius:999px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.cmp-kpi-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp-kpi-tbl th,.cmp-kpi-tbl td{padding:9px 10px;border-bottom:1px solid #e5ece7;text-align:center}
+.cmp-kpi-tbl th.metric,.cmp-kpi-tbl td.metric{text-align:left;font-weight:700;color:#4a5d53;width:34%}
+.cmp-kpi-tbl td.win{color:#006B3F;font-weight:800;background:#f2faf5}
+.cmp-kpi-tbl td.win-b{color:#8a6200;font-weight:800;background:#fffbf0}
+.prof-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prof-cmp-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(0,77,44,.22);background:#f3f9f5;color:#004D2C;font:600 12.5px/1.2 inherit;cursor:pointer}
+.prof-cmp-btn:hover{background:#e3f2e9;border-color:#006B3F}
+
+/* My Shooters Drawer */
+.watch-backdrop{position:fixed;inset:0;background:rgba(9,24,17,.45);z-index:998}
+.watch-drawer{position:fixed;top:0;right:0;bottom:0;width:min(390px,100vw);background:#fff;z-index:999;box-shadow:-8px 0 32px rgba(0,0,0,.18);display:flex;flex-direction:column;max-width:100%}
+.watch-drawer[hidden],.watch-backdrop[hidden]{display:none!important}
+.watch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px;background:#004D2C;color:#fff}
+.watch-head h2{margin:0;font-size:17px;color:#FFCD00}
+.watch-head p{margin:3px 0 0;font-size:12px;color:rgba(255,255,255,.82)}
+.watch-close{background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:2px 6px}
+.watch-body{flex:1;overflow-y:auto;padding:14px 16px}
+.watch-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid #dfe8e2;margin-bottom:9px;background:#fafcfa}
+.watch-item-main{min-width:0;flex:1}
+.watch-item-name{font-weight:700;font-size:14px;color:#004D2C;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.watch-item-name:hover{text-decoration:underline}
+.watch-item-sub{font-size:12px;color:#54675e;margin-top:2px}
+.watch-rm{background:none;border:1px solid #d5dfd9;border-radius:6px;padding:4px 8px;font-size:11.5px;color:#62756b;cursor:pointer}
+.watch-rm:hover{border-color:#c0392b;color:#c0392b}
+
+@media (max-width: 820px){
+  .cmp-controls{grid-template-columns:1fr}
+  .cmp-banner{grid-template-columns:1fr}
+  .cmp-vs{width:34px;height:34px;font-size:13px}
+  .sportbar-utils{width:100%;justify-content:flex-end;margin-left:0}
+}
+@media (max-width: 520px){
+  .aps-info-bar{padding:9px 11px;font-size:12px}
+  .stage-grid{grid-template-columns:repeat(2,1fr)}
+  .cmp-kpi-tbl{font-size:12.5px}
+  .cmp-kpi-tbl th,.cmp-kpi-tbl td{padding:7px 6px}
+}
+
+
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prof-avatar.st-NSW{background:linear-gradient(145deg,#00529B,#003A70);color:#fff}
@@ -1156,6 +1275,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <button type="button" role="tab" data-view="criteria" aria-selected="false"><span>Criteria</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="competitions" aria-selected="false"><span>Results</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="athletes" aria-selected="false"><span>Athletes</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="compare" aria-selected="false"><span>Compare</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
     </div>
   </header>
@@ -1170,6 +1290,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <button type="button" role="tab" data-sport="shotgun" aria-selected="false"><span class="sp-name">Shotgun</span><span class="sp-badge" id="sp-badge-shotgun"></span></button>
       </div>
       <span class="sportbar-note" id="sportbar-note">Men's · Women's · Para · Junior</span>
+      <div class="sportbar-utils">
+        <button type="button" class="pin-home-btn" id="pin-home-btn" title="Pin current discipline as default home"><span class="pin-ico" aria-hidden="true">☆</span><span id="pin-home-lbl">Set home</span></button>
+        <button type="button" class="watch-open-btn" id="watch-open-btn" aria-label="Open My Shooters watchlist"><span aria-hidden="true">★</span><span>My Shooters</span><span class="watch-cnt" id="watch-cnt" hidden>0</span></button>
+      </div>
     </div>
   </div>
 
@@ -1283,6 +1407,15 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     <!-- ============ RANKINGS ============ -->
     <section class="view" id="view-rankings" aria-labelledby="lb-h">
       <div class="wrap">
+        <div class="aps-info-bar" id="aps-window-bar"></div>
+        <div class="lb-mode-row">
+          <div class="seg lb-mode-seg" id="lb-mode-seg" role="group" aria-label="Leaderboard view">
+            <button type="button" data-lbmode="rankings" aria-pressed="true">APS Rankings</button>
+            <button type="button" data-lbmode="improved" aria-pressed="false">Most Improved</button>
+          </div>
+          <span class="lb-mode-note" id="lb-mode-note"></span>
+        </div>
+        <div id="lb-rankings-wrap">
         <div class="podium-block" id="podium-block" hidden>
           <div class="section-h"><h2 id="podium-title">Top 3</h2><p id="podium-sub"></p></div>
           <div class="podium" id="podium"></div>
@@ -1296,6 +1429,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
             <div class="field"><span class="lbl" id="year-lbl">Year</span><div class="seg" id="year-seg" role="group" aria-labelledby="year-lbl"></div></div>
             <div class="field"><label for="st-sel">State</label><select id="st-sel"><option value="all">All states</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option></select></div>
             <label class="check"><input type="checkbox" id="ranked"> APS-ranked only</label>
+            <label class="check" id="lb-watch-wrap" hidden><input type="checkbox" id="lb-watch-only"> My Shooters</label>
             <button type="button" class="btn btn-clear" id="lb-clear" hidden>Clear filters</button>
             <div class="field sort-sm"><label for="sort-sm">Sort by</label><select id="sort-sm"></select></div>
           </div>
@@ -1314,6 +1448,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           </div>
         </div>
         <p class="fineprint">Published APS = published Average Performance Score; APS rank = position on the published APS list for that event. Gold, silver and bronze badges mark APS ranks 1–3. A grey # number marks a shooter with no published APS rank and shows their position in the list (within their event when rows are grouped by event). Domestic top-3 avg = average of a shooter's best three domestic scores.</p>
+        </div>
+        <div id="lb-improved-wrap" hidden>
+          <div class="section-h"><h2 id="imp-h">Most Improved This Season</h2><p id="imp-sub">Endorsed (Tier 1/2) season average gain from 2025 to 2026. Minimum 2 Endorsed starts in both 2025 and 2026 in the same event.</p></div>
+          <div class="panel-card table-card">
+            <div class="result-line"><span id="imp-count"></span><span id="imp-rule">Endorsed (Tier 1/2) only · ≥2 starts in 2025 &amp; 2026</span></div>
+            <div class="tbl-wrap">
+              <table class="rank-tbl" aria-label="Most improved shooters">
+                <thead><tr><th class="pos">Rank</th><th class="l">Shooter</th><th class="l" id="imp-ev-th">Event</th><th>2025 Avg</th><th>2026 Avg</th><th>Avg Gain</th><th class="hide-sm">Best Delta</th><th class="hide-sm">Starts</th></tr></thead>
+                <tbody id="imp-body"></tbody>
+              </table>
+              <p class="empty" id="imp-empty" hidden>No shooters meet the minimum 2 Endorsed starts in both 2025 and 2026 for this selection.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1505,6 +1653,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
             <div class="field search-field"><label for="aq">Search athlete</label><input type="search" id="aq" placeholder="Surname or first name" autocomplete="off"></div>
             <div class="field"><label for="ast-sel">State</label><select id="ast-sel"><option value="all">All states</option><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option></select></div>
             <div class="field"><label for="asort">Sort by</label><select id="asort"><option value="name">Name (A–Z)</option><option value="best">Best score</option><option value="n">Entries</option><option value="aps">Published APS</option></select></div>
+            <label class="check" id="ath-watch-wrap" hidden><input type="checkbox" id="ath-watch-only"> My Shooters</label>
             <button type="button" class="btn btn-clear" id="ath-clear" hidden>Clear filters</button>
           </div>
           <div class="result-line"><span id="ath-count"></span></div>
@@ -1526,9 +1675,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         </div>
         <div class="panel-card prof-notfound" id="prof-notfound" hidden></div>
         <div class="prof-card" id="prof-head"></div>
+        <div id="prof-aps-bar" class="aps-info-bar prof-aps-bar" hidden></div>
         <div class="prof-grid">
           <div class="panel-card chart-card">
-            <div class="section-h sm in-card"><h2 id="prof-chart-h">Score progression</h2></div>
+            <div class="section-h sm in-card chart-head-row"><h2 id="prof-chart-h">Score progression</h2><div class="chart-toggles" id="prof-chart-toggles" role="group" aria-label="Chart reference lines"></div></div>
             <div class="chart-box" id="prof-chart"></div>
           </div>
           <div class="panel-card table-card">
@@ -1537,6 +1687,24 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
             <p class="fineprint in-card">Place = position by qualification score among finishers in this dataset for that competition and event.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    
+    <!-- ============ COMPARE SHOOTERS ============ -->
+    <section class="view" id="view-compare" aria-labelledby="cmp-h" hidden>
+      <div class="wrap">
+        <div class="section-h"><h2 id="cmp-h">Compare two shooters</h2><p>Compare any two shooters in the same discipline and event side-by-side — even if they have never shot at the same competition.</p></div>
+        <div class="panel-card cmp-picker-card">
+          <div class="controls cmp-controls">
+            <div class="field"><label for="cmp-ev">Event</label><select id="cmp-ev"></select></div>
+            <div class="field"><label for="cmp-a">Shooter A (Green)</label><input type="search" id="cmp-a-q" placeholder="Filter Shooter A…" autocomplete="off" class="cmp-filter"><select id="cmp-a"></select></div>
+            <div class="cmp-swap-wrap"><button type="button" class="btn" id="cmp-swap" title="Swap shooters" aria-label="Swap shooters">⇄</button></div>
+            <div class="field"><label for="cmp-b">Shooter B (Gold)</label><input type="search" id="cmp-b-q" placeholder="Filter Shooter B…" autocomplete="off" class="cmp-filter"><select id="cmp-b"></select></div>
+            <div class="cmp-share-wrap"><button type="button" class="btn cmp-copy-btn" id="cmp-copy">Copy share link</button></div>
+          </div>
+        </div>
+        <div id="cmp-host"></div>
       </div>
     </section>
 
@@ -1574,8 +1742,18 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   </main>
 </div>
 
-<script src="data-index.js?v=bfb21b18d3"></script>
-<script src="data-pistol.js?v=1d75110747"></script>
+<div class="watch-backdrop" id="watch-backdrop" hidden></div>
+<aside class="watch-drawer" id="watch-drawer" aria-label="My Shooters watchlist" hidden>
+  <div class="watch-head">
+    <div><h2>★ My Shooters</h2><p>Saved locally on this device — no account required.</p></div>
+    <button type="button" class="watch-close" id="watch-close" aria-label="Close My Shooters">×</button>
+  </div>
+  <div class="watch-body" id="watch-body"></div>
+</aside>
+
+
+<script src="data-index.js?v=4dcdd61e56"></script>
+<script src="data-pistol.js?v=fc12cf8fb2"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -1903,6 +2081,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic/Paralympic pathways — Shooting Australia policies only."],
       competitions: [sl + " events &amp; results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
       athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
+      compare: ["Side-by-side comparison", sl + " Compare Shooters", "Compare any two " + sLo + " shooters side-by-side — KPIs, overlaid progression chart, and shared-meet record."],
       grades: ["Official grading systems", "Official Grade Tables", "Published national ISSF grading tables for Pistol, Rifle and Shotgun in Australia."]
     };
     var h = HERO[state.view] || HERO.rankings;
@@ -2031,6 +2210,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (state.ranked && p.saAps == null) return;
       if (stFilter !== "all" && shooterHomeState(p.ni) !== stFilter) return;
       if (q && !fuzzyMatch(p.name, q)) return;
+      if (w2LbWatchOnly && !w2IsWatched(state.sport, p.name)) return;
       var r = { ni: p.ni, ei: p.ei, name: p.name, saAps: p.saAps, saRank: p.saRank, domAps: p.domAps };
       if (state.year === "all" && state.cat === "all") { r.best = p.best; r.avg = p.avg; r.n = p.n; }
       else {
@@ -2134,6 +2314,16 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     renderPills(); renderHero(); renderLB(); syncFilterHash();
   }
   function renderLB() {
+    w2RenderApsWindowBar();
+    w2SyncWatchFilters();
+    if (w2LbMode === "improved") {
+      if ($("lb-rankings-wrap")) $("lb-rankings-wrap").hidden = true;
+      if ($("lb-improved-wrap")) $("lb-improved-wrap").hidden = false;
+      w2RenderMostImproved();
+      return;
+    }
+    if ($("lb-rankings-wrap")) $("lb-rankings-wrap").hidden = false;
+    if ($("lb-improved-wrap")) $("lb-improved-wrap").hidden = true;
     var rows = lbRows();
     renderPodium(rows.length);
     if ($("lb-clear")) $("lb-clear").hidden = !hasActiveLbFilters();
@@ -2171,7 +2361,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         : groupedNow ? '<span class="rk plain unranked" title="No published APS rank — position in this event\'s list">#' + r.evPos + "</span>"
         : '<span class="rk plain unranked" title="No published APS rank — position in this list">#' + (start + i + 1) + "</span>";
       return headRow + '<tr><td class="pos">' + rk + '</td>' +
-        '<td class="l name"><button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" + profileCatBadges(r.ni, r.ei) +
+        '<td class="l name">' + w2StarBtnHtml(state.sport, r.name, false) + '<button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" + profileCatBadges(r.ni, r.ei) +
         (single ? "" : '<div class="only-sm-pill">' + evPill(r.ei) + "</div>") + "</td>" +
         (single ? "" : '<td class="l hide-sm">' + evPill(r.ei) + "</td>") +
         '<td class="num">' + fmt1(r.saAps) + "</td>" +
@@ -2361,6 +2551,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (evf != null && !profs.some(function (p) { return p.ei === evf; })) return;
       if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
       if (q && !fuzzyMatch(NAMES[ni], q)) return;
+      if (w2AthWatchOnly && !w2IsWatched(state.sport, NAMES[ni])) return;
       var use = evf != null ? profs.filter(function (p) { return p.ei === evf; }) : profs;
       if (state.cat !== "all") {
         use = use.filter(function (p) {
@@ -2382,6 +2573,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         if (state.ev !== "all" && codes.indexOf(state.ev) < 0) return;
         if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
         if (q && !fuzzyMatch(NAMES[ni], q)) return;
+        if (w2AthWatchOnly && !w2IsWatched(state.sport, NAMES[ni])) return;
         var use = state.ev !== "all" ? srows.filter(function (e) { return e.code === state.ev; }) : srows;
         if (state.cat !== "all") {
           use = use.filter(function (e) {
@@ -2408,16 +2600,17 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     return out;
   }
   function renderAthletes() {
+    w2SyncWatchFilters();
     var list = athleteList(), slice = list.slice(0, state.athShown);
     $("ath-grid").innerHTML = slice.map(function (a) {
       if (a.stateOnly) {
         return '<button type="button" class="ath ath-state" data-ni="' + a.ni + '"><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
-          '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + stateOnlyBadge(a.ni) + '</span><span class="ath-meta">' + a.codes.map(codePill).join("") + "</span>" +
+          '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + stateOnlyBadge(a.ni) + " " + w2StarBtnHtml(state.sport, a.name, false) + '</span><span class="ath-meta">' + a.codes.map(codePill).join("") + "</span>" +
           '<span class="ath-sub">Best (state) ' + a.best + " · " + a.n + " state score" + (a.n === 1 ? "" : "s") + "</span></span></button>";
       }
       var stN = SL && SL.byShooter[a.ni] ? SL.byShooter[a.ni].length : 0;
       return '<button type="button" class="ath" data-ni="' + a.ni + '"' + (a.ei != null ? ' data-ei="' + a.ei + '"' : "") + '><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
-        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
+        '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + w2StarBtnHtml(state.sport, a.name, false) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
         '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + (stN ? " · +" + stN + " state" : "") + "</span></span></button>";
     }).join("");
     if ($("ath-clear")) $("ath-clear").hidden = !(state.aq.trim() || state.ast !== "all" || state.ev !== "all" || state.cat !== "all");
@@ -2580,11 +2773,13 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("prof-head").innerHTML =
       '<div class="prof-avatar ' + v2StCls + '" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" opacity="0.28"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/></g></svg><span class="ini">' + esc(initials(NAMES[ni]).toUpperCase()) + "</span>" + (v2St ? '<span class="st-pill">' + esc(v2St) + "</span>" : "") + "</div>" +
       '<div class="prof-info"><div class="prof-head-top"><div><h2>' + esc(NAMES[ni]) + (stateOnly ? " " + stateOnlyBadge(ni) : "") + '</h2><p class="prof-ev">' + esc(codeFullName(code)) + " · " + summary + "</p></div>" +
-      '<button type="button" class="share-card-btn" id="btn-share-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share / Save Athlete Card</button></div>' +
+      '<div class="prof-actions">' + w2StarBtnHtml(state.sport, NAMES[ni], true) + '<button type="button" class="prof-cmp-btn" id="btn-prof-cmp" title="Compare with another shooter">⇄ Compare with…</button><button type="button" class="share-card-btn" id="btn-share-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share / Save Athlete Card</button></div></div>' +
       v2BuildIdentityStrip(ni, code, tabs.length) +
       '<div class="prof-kpis">' + kpis + "</div>" + "</div>";
     var scBtn = $("btn-share-card");
     if (scBtn) scBtn.onclick = function () { v2OpenCardModal(ni, code); };
+    var cmpBtn = $("btn-prof-cmp");
+    if (cmpBtn) cmpBtn.onclick = function () { w2OpenCompareFor(state.sport, NAMES[ni], code); };
     v2RenderBlurb(ni);
     v2RenderHonoursAndMulti(ni, code, scope);
 
@@ -2600,8 +2795,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("prof-chart-h").textContent = codeName(code) + " — score progression" + (showAll && hasSt ? " (All Events)" : "");
     var avgLine = p ? p.avg : null;
     var bestV = p ? p.best : null;
-    $("prof-chart").innerHTML = trendRows(rows, avgLine, bestV, showAll && hasSt) +
-      (showAll && hasSt ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
+    var w2ApsMatch = w2MatchCounting(ni, code, endRows);
+    w2RenderProfileApsBar(ni, code, p, endRows, w2ApsMatch);
+    w2RenderChartWithToggles(ni, code, rows, avgLine, bestV, showAll && hasSt, w2ApsMatch);
 
     var showSrc = hasSt;
     $("prof-results").innerHTML = pfResultsTable(ni, code, rows, showSrc);
@@ -3016,7 +3212,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "profile", "grades", "syncing"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "profile", "grades", "syncing"];
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
     ensureSportLoaded(sp).then(function () {
@@ -3032,6 +3228,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if ($("ranked")) $("ranked").checked = false;
       if ($("comp-cat")) $("comp-cat").value = "all";
       applySportData(sp);
+      w2SyncHomePinBtn();
       fillCompSelects();
       renderHsCallout();
       renderUpCallout();
@@ -3066,6 +3263,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (v === "highscores") renderHighScores();
       if (v === "upcoming") renderUpcoming();
       if (v === "criteria") renderCriteria();
+      if (v === "compare") w2RenderCompare();
       if (v === "grades") ogRenderGrades();
     }
     renderHero(); renderPills();
@@ -3338,7 +3536,15 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (h.indexOf("shooter=") === 0) {
         var rawName = decodeURIComponent(h.slice(8));
         openShooterByName(explicitSport, rawName);
+      } else if (h === "improved") {
+        w2LbMode = "improved";
+        w2SyncLbModeButtons();
+        setView("rankings", true);
+      } else if (h === "compare") {
+        w2CompareParams = { a: params.a || null, b: params.b || null, ev: params.ev || null };
+        setView("compare", true);
       } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
+        if (h === "rankings") { w2LbMode = "rankings"; w2SyncLbModeButtons(); }
         setView(h, true);
       } else if (state.view === "profile") {
         setView(profFrom === "profile" ? "rankings" : profFrom, true);
@@ -3346,7 +3552,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     }
     if (explicitSport && explicitSport !== state.sport) {
       ensureSportLoaded(explicitSport).then(function () {
+        state.ev = "all"; state.cat = "all"; state.st = "all"; state.q = "";
         applySportData(explicitSport);
+        w2SyncHomePinBtn();
         fillCompSelects();
         renderHsCallout();
         renderUpCallout();
@@ -4081,19 +4289,23 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   /* Results table with PB / SB tags (tags use all scores for the event, All Events) */
   function pfResultsTable(ni, code, rows, showSrc) {
     var ann = pfPbSb(pfRows(ni, code)), map = {};
+    var _endOnly = rows.filter(function (x) { return x.tier === "endorsed"; });
+    var _apsCnt = w2MatchCounting(ni, code, _endOnly);
     ann.forEach(function (a) { map[a.tier + "|" + a.idx] = a; });
     var h = '<table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th>' + (showSrc ? '<th class="l">Source</th>' : "") + '<th class="pos">Place</th><th>Field</th><th>Score</th></tr></thead><tbody>' +
       rows.slice().reverse().map(function (row) {
         var catTxt = row.cat && row.cat !== "Men" && row.cat !== "Women" ? ' <span class="na">(' + esc(row.cat) + ")</span>" : "";
         if (row.tier === "endorsed") {
           var e = row.e;
-          var a = map["endorsed|" + ENTRIES.indexOf(e)];
+          var _eIdx = ENTRIES.indexOf(e);
+          var a = map["endorsed|" + _eIdx];
+          var _isApsCnt = !!_apsCnt.byEntryIdx[_eIdx];
           var field = ranked(byComp[e.ci + "|" + e.ei] || []);
           var me = field.filter(function (x) { return x.e.ni === ni; })[0];
           var place = me ? me.rank : null;
           return "<tr><td class=\"l\">" + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" + catTxt + "</td>" +
             (showSrc ? '<td class="l">' + endorsedBadge() + "</td>" : "") +
-            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + (a ? pfTags(a) : "") + "</td></tr>";
+            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + (_isApsCnt ? '<span class="tag-aps" title="One of the 3 counting scores in published APS">APS COUNTING</span>' : "") + (a ? pfTags(a) : "") + "</td></tr>";
         }
         var fld = SL.entries.filter(function (x) { return x.ci === row.sci && x.code === row.code; }).map(function (x) { return x.v; }).sort(function (a, b) { return b - a; });
         var pl = fld.indexOf(row.v) + 1;
@@ -4104,7 +4316,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           '<td class="pos">' + (pl ? rankBadge(pl, true) : "—") + "</td><td>" + fld.length + '</td><td class="strong">' + row.v + (sa ? pfTags(sa) : "") + "</td></tr>";
       }).join("") + "</tbody></table>" +
       (rows.length ? "" : '<p class="empty">No endorsed scores for this event.</p>') +
-      (rows.length ? '<p class="legend"><span><span class="tag-pb">PB</span> personal best</span><span><span class="tag-pb past">PB (former)</span> was a personal best at the time</span><span><span class="tag-sb">SB</span> best score of that season (calendar year)</span></p>' +
+      (rows.length ? '<p class="legend"><span><span class="tag-aps">APS COUNTING</span> counts toward published APS (best 3 in 2026)</span><span><span class="tag-pb">PB</span> personal best</span><span><span class="tag-pb past">PB (former)</span> was a personal best at the time</span><span><span class="tag-sb">SB</span> best score of that season (calendar year)</span></p>' +
         '<p class="mk-sub in-card">Tags use every score recorded for this event (Endorsed + state-sanctioned).</p>' : "") +
       (showSrc && rows.some(function (r) { return r.tier === "state"; }) ? '<p class="fineprint in-card">Place for state-sanctioned rows = position by score among state-sanctioned results recorded for that competition and event.</p>' : "");
     return h;
@@ -4122,8 +4334,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var rs = pfRows(ni, code);
     var safe = function (fn, label) { try { return fn(); } catch (e) { if (window.console) console.error(label, e); return ""; } };
     host.innerHTML = '<div class="mk-grid" id="mk-insights">' + safe(function () { return pfFormCard(rs); }, "form") + safe(function () { return pfGapCard(ni, code); }, "gap") + safe(function () { return ogGradeCard(ni, code); }, "grade") + "</div>" +
+      safe(function () { return w2CalcCard(ni, code); }, "calc") +
       safe(function () { return pfMilestonesCard(ni, code); }, "milestones") +
-      '<div class="mk-grid two" id="mk-bottom">' + safe(function () { return pfSeriesCard(ni, code); }, "series") + safe(function () { return pfH2HCard(ni, code); }, "h2h") + "</div>";
+      '<div class="mk-grid two" id="mk-bottom">' + safe(function () { return w2StageSeriesCard(ni, code); }, "series") + safe(function () { return pfH2HCard(ni, code); }, "h2h") + "</div>";
     if (!host.dataset.pfBound) {
       host.dataset.pfBound = "1";
       host.addEventListener("change", function (ev) {
@@ -4136,6 +4349,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         if (s2) s2.focus();
       });
     }
+    w2BindCalc(ni, code);
     host.querySelectorAll("[data-pf-ni]").forEach(function (b) {
       b.addEventListener("click", function () { openShooter(+b.dataset.pfNi, null, "profile"); });
     });
@@ -4777,17 +4991,1038 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   };
 
 
-  /* ---------- Bootstrap (after all V2 constants & functions are initialized) ---------- */
+
+  /* ===================== WAVE 2: APS Transparency, Benchmark Lines, Calculator, Stage Splits, Compare, Most Improved, Watchlist, Default Home, SW ===================== */
+  var W2_WATCH_KEY = "ats_watchlist_v1";
+  var W2_HOME_KEY = "ats_default_sport_v1";
+  var w2LbMode = "rankings";
+  var w2LbWatchOnly = false;
+  var w2AthWatchOnly = false;
+  var w2ChartOpts = { grades: false, mps: false, stateTeam: false };
+  var w2CompareParams = null;
+
+  function w2LoadWatchlist() {
+    try {
+      var raw = localStorage.getItem(W2_WATCH_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return x && x.sp && x.name; }) : [];
+    } catch (_) { return []; }
+  }
+  function w2SaveWatchlist(arr) {
+    try { localStorage.setItem(W2_WATCH_KEY, JSON.stringify(arr)); } catch (_) {}
+    w2UpdateWatchBadge();
+    w2SyncWatchFilters();
+  }
+  function w2IsWatched(sp, name) {
+    var tgt = normExactName(name);
+    return w2LoadWatchlist().some(function (x) { return x.sp === sp && normExactName(x.name) === tgt; });
+  }
+  function w2ToggleWatch(sp, name) {
+    var list = w2LoadWatchlist();
+    var tgt = normExactName(name);
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].sp === sp && normExactName(list[i].name) === tgt) { idx = i; break; }
+    }
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift({ sp: sp, name: name });
+    w2SaveWatchlist(list);
+    return idx < 0;
+  }
+  function w2StarBtnHtml(sp, name, pill) {
+    var on = w2IsWatched(sp, name);
+    if (pill) {
+      return '<button type="button" class="star-btn star-pill' + (on ? " on" : "") + '" data-watch-sp="' + esc(sp) + '" data-watch-name="' + esc(name) + '" aria-pressed="' + on + '" title="' + (on ? "Remove from My Shooters" : "Save to My Shooters") + '">' + (on ? "★ Saved" : "☆ Save shooter") + "</button>";
+    }
+    return '<button type="button" class="star-btn' + (on ? " on" : "") + '" data-watch-sp="' + esc(sp) + '" data-watch-name="' + esc(name) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Save ") + esc(name) + ' in My Shooters" title="' + (on ? "Remove from My Shooters" : "Save to My Shooters") + '">' + (on ? "★" : "☆") + "</button>";
+  }
+  function w2UpdateWatchBadge() {
+    var cnt = w2LoadWatchlist().length;
+    var el = $("watch-cnt");
+    if (el) { el.textContent = String(cnt); el.hidden = cnt === 0; }
+  }
+  function w2SyncWatchFilters() {
+    var has = w2LoadWatchlist().some(function (x) { return x.sp === state.sport; });
+    if ($("lb-watch-wrap")) $("lb-watch-wrap").hidden = !has;
+    if ($("ath-watch-wrap")) $("ath-watch-wrap").hidden = !has;
+    if (!has) {
+      w2LbWatchOnly = false;
+      w2AthWatchOnly = false;
+      if ($("lb-watch-only")) $("lb-watch-only").checked = false;
+      if ($("ath-watch-only")) $("ath-watch-only").checked = false;
+    }
+  }
+  function w2RenderWatchDrawer() {
+    var body = $("watch-body");
+    if (!body) return;
+    var list = w2LoadWatchlist();
+    if (!list.length) {
+      body.innerHTML = '<p class="empty">No shooters saved yet.<br><br>Tap the <strong>☆</strong> star next to any shooter on Rankings, Athletes, or their Profile to build your personal watchlist.</p>';
+      return;
+    }
+    body.innerHTML = list.map(function (item) {
+      var sub = SPORT_LABELS[item.sp] || item.sp;
+      var raw = DISCS[item.sp];
+      if (raw && raw.names && raw.profiles) {
+        var ni = -1, tgt = normExactName(item.name);
+        for (var i = 0; i < raw.names.length; i++) {
+          if (normExactName(raw.names[i]) === tgt) { ni = i; break; }
+        }
+        if (ni >= 0) {
+          var ps = raw.profiles.filter(function (p) { return p[0] === ni; });
+          if (ps.length) {
+            var bestAps = null, bestSc = null, totalN = 0;
+            ps.forEach(function (p) {
+              if (p[2] != null && (bestAps == null || p[2] > bestAps)) bestAps = p[2];
+              if (p[6] != null && (bestSc == null || p[6] > bestSc)) bestSc = p[6];
+              totalN += (p[7] || 0);
+            });
+            sub += (bestAps != null ? " · APS " + bestAps.toFixed(1) : "") + (bestSc != null ? " · Best " + bestSc : "") + " · " + totalN + " starts";
+          }
+        }
+      }
+      return '<div class="watch-item"><div class="watch-item-main"><button type="button" class="watch-item-name" data-wopen-sp="' + esc(item.sp) + '" data-wopen-name="' + esc(item.name) + '">' + esc(item.name) + '</button><div class="watch-item-sub">' + esc(sub) + '</div></div><button type="button" class="watch-rm" data-wrm-sp="' + esc(item.sp) + '" data-wrm-name="' + esc(item.name) + '">Remove</button></div>';
+    }).join("");
+  }
+  function w2OpenWatchDrawer() {
+    var list = w2LoadWatchlist();
+    var needed = [];
+    list.forEach(function (x) { if (!DISCS[x.sp] && needed.indexOf(x.sp) < 0) needed.push(x.sp); });
+    w2RenderWatchDrawer();
+    if ($("watch-backdrop")) $("watch-backdrop").hidden = false;
+    if ($("watch-drawer")) $("watch-drawer").hidden = false;
+    if (needed.length) {
+      Promise.all(needed.map(ensureSportLoaded)).then(w2RenderWatchDrawer);
+    }
+  }
+  function w2CloseWatchDrawer() {
+    if ($("watch-backdrop")) $("watch-backdrop").hidden = true;
+    if ($("watch-drawer")) $("watch-drawer").hidden = true;
+  }
+
+  /* Default Home Discipline */
+  function w2GetHomeSport() {
+    try {
+      var s = localStorage.getItem(W2_HOME_KEY);
+      return SPORTS.indexOf(s) >= 0 ? s : null;
+    } catch (_) { return null; }
+  }
+  function w2SetHomeSport(sp) {
+    try {
+      if (w2GetHomeSport() === sp) localStorage.removeItem(W2_HOME_KEY);
+      else localStorage.setItem(W2_HOME_KEY, sp);
+    } catch (_) {}
+    w2SyncHomePinBtn();
+  }
+  function w2SyncHomePinBtn() {
+    var btn = $("pin-home-btn"), lbl = $("pin-home-lbl");
+    if (!btn || !lbl) return;
+    var pinned = w2GetHomeSport() === state.sport;
+    btn.classList.toggle("pinned", pinned);
+    var ico = btn.querySelector(".pin-ico");
+    if (ico) ico.textContent = pinned ? "★" : "☆";
+    lbl.textContent = pinned ? "Home: " + sportLabel() : "Set home";
+    btn.setAttribute("aria-pressed", String(pinned));
+  }
+
+  /* APS Transparency & Counting Meets */
+  function w2ApsWindowLabel() {
+    return (CUR && CUR.meta && CUR.meta.apsWindowLabel) || (IDX && IDX.apsMeta && IDX.apsMeta.windowLabel) || "1 Jan – 31 Dec 2026";
+  }
+  function w2RenderApsWindowBar() {
+    var bar = $("aps-window-bar");
+    if (!bar) return;
+    var upd = (CUR && CUR.meta && (CUR.meta.sourceUpdatedLabel || CUR.meta.updatedLabel)) || "";
+    bar.innerHTML =
+      '<span class="aps-pill">APS Window</span>' +
+      '<span><strong>' + esc(w2ApsWindowLabel()) + '</strong> · 3-score minimum (average of best 3 eligible Endorsed qualification scores)</span>' +
+      (upd ? '<span style="margin-left:auto;color:#4a5d53">Updated <strong>' + esc(upd) + '</strong></span>' : "");
+  }
+  function w2ApsCountingRaw(ni, code) {
+    var map = CUR && CUR.raw && CUR.raw.apsCounting;
+    return (map && map[ni + "|" + code]) || [];
+  }
+  function w2MatchCounting(ni, code, endRows) {
+    var raw = w2ApsCountingRaw(ni, code);
+    var byEntryIdx = {};
+    var items = [];
+    if (!raw.length) return { byEntryIdx: byEntryIdx, items: items };
+    var used = {};
+    raw.forEach(function (c, i) {
+      var sc = Number(c[0]), meet = c[1] || "", dt = c[2] || "";
+      var bestRow = null, bestDist = 999999;
+      var tC = dt ? Date.parse(dt + "T00:00:00Z") : NaN;
+      (endRows || []).forEach(function (r) {
+        var eIdx = ENTRIES.indexOf(r.e);
+        if (eIdx < 0 || used[eIdx]) return;
+        if (Math.abs(r.v - sc) > 0.05) return;
+        var tR = Date.parse(r.date + "T00:00:00Z");
+        var diffDays = (!isNaN(tC) && !isNaN(tR)) ? Math.abs(tR - tC) / 86400000 : 999;
+        if (diffDays <= 10 && diffDays < bestDist) { bestDist = diffDays; bestRow = r; }
+      });
+      if (!bestRow) {
+        (endRows || []).forEach(function (r) {
+          var eIdx = ENTRIES.indexOf(r.e);
+          if (eIdx < 0 || used[eIdx]) return;
+          if (r.date >= "2026-01-01" && r.date <= "2026-12-31" && Math.abs(r.v - sc) <= 0.05) {
+            bestRow = r;
+          }
+        });
+      }
+      var mIdx = bestRow ? ENTRIES.indexOf(bestRow.e) : -1;
+      if (mIdx >= 0) {
+        used[mIdx] = 1;
+        byEntryIdx[mIdx] = { pos: i + 1, score: sc, meet: meet, date: dt };
+      }
+      items.push({ score: sc, meet: meet, date: dt, matched: mIdx >= 0 });
+    });
+    return { byEntryIdx: byEntryIdx, items: items };
+  }
+  function w2RenderProfileApsBar(ni, code, p, endRows, match) {
+    var bar = $("prof-aps-bar");
+    if (!bar) return;
+    var winLbl = w2ApsWindowLabel();
+    var end26 = (endRows || []).filter(function (r) { return r.date >= "2026-01-01" && r.date <= "2026-12-31"; });
+    if (match.items.length) {
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="aps-pill">APS Counting</span>' +
+        '<span>Active window <strong>' + esc(winLbl) + '</strong> · Best 3 eligible scores (3-score minimum)' + (p && p.saAps != null ? ' · Published APS <strong>' + p.saAps.toFixed(1) + '</strong>' : '') + '</span>' +
+        '<div class="aps-counting-chips">' + match.items.map(function (it, idx) {
+          return '<span class="aps-chip' + (it.matched ? '' : ' intl') + '">#' + (idx + 1) + ' <b>' + esc(it.score) + '</b> ' + esc(it.meet || "Eligible meet") + (it.date ? ' · ' + esc(fmtDate(it.date)) : '') + (it.matched ? '' : ' (ext)') + '</span>';
+        }).join("") + '</div>';
+    } else if (end26.length > 0) {
+      bar.hidden = false;
+      var rem = Math.max(0, 3 - end26.length);
+      bar.innerHTML =
+        '<span class="aps-pill">APS Window</span>' +
+        '<span><strong>' + esc(winLbl) + '</strong> · <strong>' + end26.length + ' of 3</strong> Endorsed domestic scores recorded in 2026' + (rem > 0 ? ' (' + rem + ' more needed for 3-score minimum)' : ' (awaiting published APS update)') + '.</span>';
+    } else {
+      bar.hidden = true;
+    }
+  }
+
+  /* Chart Benchmark Cutoff Lines & Toggles */
+  function w2EventMaxScore(disc, code) {
+    if (disc === "shotgun") return 125;
+    if (disc === "rifle" && !/3P|R7|R8/.test(code)) return 654.0;
+    return 600;
+  }
+  function w2IsDecimalEvent(disc, code) {
+    return disc === "rifle" && !/3P|R7|R8/.test(code);
+  }
+  function w2GetChartBenchmarks(ni, code) {
+    var disc = state.sport;
+    var og = ogOfficial(ni, code);
+    var gradeLines = [];
+    if (og && og.available && og.bands && og.bands.length) {
+      og.bands.forEach(function (b) {
+        var val = og.system === "shotgun" ? Math.round(b[1] * 1.25 * 10) / 10 : b[1];
+        gradeLines.push({ label: b[0] + " Grade (" + (og.system === "shotgun" ? b[1] + "%" : val) + ")", v: val, color: "#006B3F", dash: "4 4" });
+      });
+    }
+    var mpsAll = (IDX && IDX.mpsBenchmarks && IDX.mpsBenchmarks[disc] && IDX.mpsBenchmarks[disc][code]) || [];
+    var mpsLines = [];
+    if (mpsAll.length) {
+      // Pick up to 2 primary non-overlapping benchmarks (prefer WC 25+ & WCh 25+, or single WSPS/Shotgun)
+      var preferred = mpsAll.filter(function (x) { return /(25+)|WSPS|WC 2027$/.test(x.label); });
+      var use = preferred.length ? preferred.slice(0, 2) : mpsAll.slice(0, 2);
+      use.forEach(function (x) {
+        mpsLines.push({ label: x.label + " (" + x.v + ")", v: x.v, color: "#7b2cbf", dash: "6 3" });
+      });
+    }
+    var st = v2HomeState(ni);
+    var stCut = st && IDX && IDX.stateTeamCutoffs && IDX.stateTeamCutoffs[disc] && IDX.stateTeamCutoffs[disc][st] && IDX.stateTeamCutoffs[disc][st][code];
+    var stLines = stCut ? [{ label: stCut.label + " (" + stCut.v + ")", v: stCut.v, color: "#0b5ed7", dash: "3 3" }] : [];
+    return { grades: gradeLines, mps: mpsLines, stateTeam: stLines };
+  }
+  function w2RenderChartWithToggles(ni, code, rows, avgLine, bestV, showTier, apsMatch) {
+    var togHost = $("prof-chart-toggles");
+    var bm = w2GetChartBenchmarks(ni, code);
+    if (togHost) {
+      var btns = [];
+      if (bm.grades.length) btns.push('<button type="button" class="ctog" data-ctog="grades" aria-pressed="' + w2ChartOpts.grades + '">Grades</button>');
+      if (bm.mps.length) btns.push('<button type="button" class="ctog ctog-mps" data-ctog="mps" aria-pressed="' + w2ChartOpts.mps + '">MPS</button>');
+      if (bm.stateTeam.length) btns.push('<button type="button" class="ctog ctog-st" data-ctog="stateTeam" aria-pressed="' + w2ChartOpts.stateTeam + '">State Team</button>');
+      togHost.innerHTML = btns.join("");
+      togHost.querySelectorAll("button[data-ctog]").forEach(function (b) {
+        b.onclick = function () {
+          var k = b.dataset.ctog;
+          w2ChartOpts[k] = !w2ChartOpts[k];
+          w2RenderChartWithToggles(ni, code, rows, avgLine, bestV, showTier, apsMatch);
+        };
+      });
+    }
+    // Build active reference lines (for Grades, filter to lines near the shooter's score range so chart stays readable)
+    var refLines = [];
+    if (w2ChartOpts.grades && bm.grades.length && rows.length) {
+      var vs = rows.map(function (r) { return r.v; });
+      var rMin = Math.min.apply(null, vs), rMax = Math.max.apply(null, vs);
+      var span = state.sport === "shotgun" ? 18 : 35;
+      var near = bm.grades.filter(function (g) { return g.v >= rMin - span && g.v <= rMax + span; });
+      refLines = refLines.concat(near.length ? near : bm.grades.slice(0, 2));
+    }
+    if (w2ChartOpts.mps && bm.mps.length) refLines = refLines.concat(bm.mps);
+    if (w2ChartOpts.stateTeam && bm.stateTeam.length) refLines = refLines.concat(bm.stateTeam);
+
+    $("prof-chart").innerHTML = w2TrendSvg(rows, avgLine, bestV, showTier, apsMatch, refLines) +
+      (showTier ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
+  }
+  function w2TrendSvg(rows, avg, best, showTier, apsMatch, refLines) {
+    if (!rows.length) return '<p class="empty">No scores recorded for this selection.</p>';
+    var W = 600, H = 285, L = 44, R = 14, T = 20, B = showTier ? 66 : 48;
+    var dates = rows.map(function (e) { return Date.parse(e.date + "T00:00:00Z"); });
+    var vs = rows.map(function (e) { return e.v; });
+    var t0 = Math.min.apply(null, dates), t1 = Math.max.apply(null, dates);
+    var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    if (avg != null) { lo = Math.min(lo, avg); hi = Math.max(hi, avg); }
+    (refLines || []).forEach(function (rl) { lo = Math.min(lo, rl.v); hi = Math.max(hi, rl.v); });
+    var pad = Math.max(4, Math.round((hi - lo) * 0.14));
+    var y0 = Math.floor((lo - pad) / 5) * 5, y1 = Math.ceil((hi + pad) / 5) * 5;
+    if (y1 === y0) y1 = y0 + 5;
+    var pw = W - L - R, ph = H - T - B;
+    var X = function (t) { return t1 === t0 ? L + pw / 2 : L + ((t - t0) / (t1 - t0)) * pw; };
+    var Y = function (v) { return T + ph - ((v - y0) / (y1 - y0)) * ph; };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression chart">';
+    for (var i = 0; i <= 4; i++) {
+      var v = y0 + ((y1 - y0) * i) / 4, y = Y(v);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#DCE3DC"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5a6678">' + Math.round(v) + "</text>";
+    }
+    if (avg != null) {
+      var ya = Y(avg);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ya + '" y2="' + ya + '" stroke="#c9a000" stroke-dasharray="5 4" stroke-width="1.6"/>' +
+        '<text x="' + (W - R - 2) + '" y="' + (ya - 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8a6d00">Endorsed avg ' + avg.toFixed(1) + "</text>";
+    }
+    var usedY = [];
+    (refLines || []).forEach(function (rl) {
+      var yr = Y(rl.v);
+      var lblY = yr - 4;
+      usedY.forEach(function (py) { if (Math.abs(lblY - py) < 11) lblY = yr + 11; });
+      usedY.push(lblY);
+      s += '<line class="ref-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + yr.toFixed(1) + '" y2="' + yr.toFixed(1) + '" stroke="' + rl.color + '" stroke-dasharray="' + rl.dash + '" stroke-width="1.5" opacity="0.85"/>' +
+        '<text x="' + (L + 4) + '" y="' + lblY.toFixed(1) + '" text-anchor="start" font-size="10" font-weight="700" fill="' + rl.color + '">' + esc(rl.label) + "</text>";
+    });
+    var pts = rows.map(function (e, k) { return [X(dates[k]), Y(e.v)]; });
+    var endPts = [], stPts = [];
+    rows.forEach(function (e, k) { (e.tier === "state" ? stPts : endPts).push(pts[k]); });
+    function poly(ps, stroke, dash) {
+      if (ps.length < 2) return "";
+      return '<polyline fill="none" stroke="' + stroke + '" stroke-width="2.2"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + ' stroke-linejoin="round" points="' + ps.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>';
+    }
+    if (!showTier && pts.length > 1) {
+      s += '<polygon fill="rgba(0,107,63,.07)" points="' + L + "," + (T + ph) + " " + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + " " + (W - R) + "," + (T + ph) + '"/>';
+    }
+    s += poly(endPts, "#006B3F", "");
+    s += poly(stPts, showTier ? "#C9960A" : "#006B3F", showTier ? "6 4" : "");
+    var cntMap = (apsMatch && apsMatch.byEntryIdx) || {};
+    var hasAnyCnt = false;
+    rows.forEach(function (e, k) {
+      var isBest = best != null && e.v === best && e.tier !== "state";
+      var isCnt = e.tier !== "state" && e.e && !!cntMap[ENTRIES.indexOf(e.e)];
+      if (isCnt) hasAnyCnt = true;
+      var x = pts[k][0].toFixed(1), y = pts[k][1].toFixed(1);
+      var label = esc(e.name) + " · " + esc(e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date)) + " · " + e.v +
+        (isCnt ? " · APS COUNTING" : "") + (e.tier === "state" ? " · State" : " · Endorsed") + (isBest ? " (personal best)" : "");
+      if (e.tier === "state" && showTier) {
+        var rr = 5.5;
+        s += '<polygon class="pt-state" points="' + x + "," + (pts[k][1] - rr).toFixed(1) + " " + (pts[k][0] + rr).toFixed(1) + "," + y + " " + x + "," + (pts[k][1] + rr).toFixed(1) + " " + (pts[k][0] - rr).toFixed(1) + "," + y + '" fill="#fff" stroke="#B8860B" stroke-width="2.2"><title>' + label + "</title></polygon>";
+      } else {
+        if (isCnt) {
+          s += '<circle class="pt-aps-ring" cx="' + x + '" cy="' + y + '" r="8.5" fill="rgba(245,184,0,.22)" stroke="#E0A800" stroke-width="2"/>';
+        }
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + (isBest ? 6 : 4.5) + '" fill="' + (isBest ? "#F5B800" : "#006B3F") + '" stroke="#fff" stroke-width="1.6"><title>' + label + "</title></circle>";
+      }
+      var dStr = e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date);
+      var tStr = e.tier === "state" ? ("State" + (e.state ? " · " + e.state : "")) : ("Endorsed (Tier 1/2)" + (isCnt ? " · APS COUNTING" : ""));
+      s += '<circle class="chart-hit" cx="' + x + '" cy="' + y + '" r="13" fill="transparent" tabindex="0" data-tip-score="' + esc(fmtScore(e.v)) + '" data-tip-comp="' + esc(e.comp || e.name) + '" data-tip-date="' + esc(dStr) + '" data-tip-tier="' + esc(tStr) + '" data-tip-x="' + x + '" data-tip-y="' + y + '"><title>' + label + '</title></circle>';
+    });
+    // Thinned X-axis date ticks (max 5 labels)
+    var step = Math.max(1, Math.ceil(rows.length / 5));
+    var idxs = [];
+    for (var m = 0; m < rows.length; m += step) idxs.push(m);
+    if (idxs[idxs.length - 1] !== rows.length - 1) idxs.push(rows.length - 1);
+    var lastX = -999;
+    idxs.forEach(function (k) {
+      var px = pts[k][0];
+      if (px - lastX < 62 && k !== rows.length - 1) return;
+      lastX = px;
+      var anchor = rows.length === 1 ? "middle" : k === 0 ? "start" : k === rows.length - 1 ? "end" : "middle";
+      s += '<text x="' + px.toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="' + anchor + '" font-size="11" fill="#5a6678">' + esc(fmtDate(rows[k].date).replace(/ \d{2}(\d{2})$/, " '$1")) + "</text>";
+    });
+    if (hasAnyCnt) {
+      s += '<circle cx="' + (L + 6) + '" cy="' + (H - 10) + '" r="4.5" fill="#006B3F" stroke="#E0A800" stroke-width="2"/><text x="' + (L + 16) + '" y="' + (H - 6) + '" font-size="10.5" fill="#5c4300" font-weight="700">Gold halo = APS counting score</text>';
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  /* "What Do I Need Next Match?" Calculator */
+  function w2CurrentCountingScores(ni, code) {
+    var raw = w2ApsCountingRaw(ni, code);
+    if (raw.length) {
+      return {
+        source: "published",
+        scores: raw.map(function (c) { return { v: Number(c[0]), meet: c[1] || "APS score" }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3)
+      };
+    }
+    var ei = EVCODE.indexOf(code);
+    var end26 = ei >= 0 ? endorsedRowsFor(ni, ei).filter(function (r) { return r.date >= "2026-01-01" && r.date <= "2026-12-31"; }) : [];
+    end26.sort(function (a, b) { return b.v - a.v; });
+    return {
+      source: "domestic2026",
+      scores: end26.slice(0, 3).map(function (r) { return { v: r.v, meet: r.name }; })
+    };
+  }
+  function w2CalcPresets(ni, code) {
+    var disc = state.sport;
+    var presets = [];
+    // 1. Next Grade Up (single-match target)
+    var og = ogOfficial(ni, code);
+    if (og && og.available && og.bands && og.bands.length) {
+      var curBest = og.best || 0;
+      var bandsAsc = og.bands.slice().reverse();
+      for (var i = 0; i < bandsAsc.length; i++) {
+        var cut = og.system === "shotgun" ? Math.ceil(bandsAsc[i][1] * 1.25) : bandsAsc[i][1];
+        if (cut > curBest) {
+          presets.push({ id: "grade", mode: "single", label: "Next Grade (" + bandsAsc[i][0] + ": " + cut + ")", target: cut });
+          break;
+        }
+      }
+    }
+    // 2. Top 10 & Top 3 APS in this event
+    var ei = EVCODE.indexOf(code);
+    if (ei >= 0) {
+      var apsList = PROFILES.filter(function (p) { return p.ei === ei && p.saAps != null; }).map(function (p) { return p.saAps; }).sort(function (a, b) { return b - a; });
+      if (apsList.length >= 10) presets.push({ id: "top10", mode: "aps", label: "Top 10 APS (" + apsList[9].toFixed(1) + ")", target: apsList[9] });
+      if (apsList.length >= 3) presets.push({ id: "top3", mode: "aps", label: "Top 3 APS (" + apsList[2].toFixed(1) + ")", target: apsList[2] });
+    }
+    // 3. Official MPS
+    var mpsArr = (IDX && IDX.mpsBenchmarks && IDX.mpsBenchmarks[disc] && IDX.mpsBenchmarks[disc][code]) || [];
+    if (mpsArr.length) {
+      var pMps = mpsArr.filter(function (x) { return /(25+)|WSPS|WC 2027$/.test(x.label); })[0] || mpsArr[0];
+      presets.push({ id: "mps", mode: "aps", label: pMps.label + " (" + pMps.v + ")", target: pMps.v });
+    }
+    // 4. State Team MQS
+    var st = v2HomeState(ni);
+    var stCut = st && IDX && IDX.stateTeamCutoffs && IDX.stateTeamCutoffs[disc] && IDX.stateTeamCutoffs[disc][st] && IDX.stateTeamCutoffs[disc][st][code];
+    if (stCut) {
+      presets.push({ id: "state", mode: "single", label: stCut.label + " (" + stCut.v + ")", target: stCut.v });
+    }
+    return presets;
+  }
+  function w2CalcCard(ni, code) {
+    var disc = state.sport;
+    var cur = w2CurrentCountingScores(ni, code);
+    var maxSc = w2EventMaxScore(disc, code);
+    var isDec = w2IsDecimalEvent(disc, code);
+    var presets = w2CalcPresets(ni, code);
+    var curAvg = cur.scores.length ? cur.scores.reduce(function (a, b) { return a + b.v; }, 0) / cur.scores.length : null;
+    var defTarget = presets.length ? presets[0].target : (curAvg != null ? Math.min(maxSc, Math.round((curAvg + (disc === "shotgun" ? 2 : 3)) * 10) / 10) : (disc === "shotgun" ? 110 : isDec ? 620 : 560));
+    var minSlider = disc === "shotgun" ? 60 : (isDec ? 520 : 420);
+    var step = isDec ? "0.1" : "0.1";
+    var slotsHtml = cur.scores.length
+      ? '<div class="calc-slots"><span>Current 2026 counting scores (' + cur.scores.length + '/3):</span>' +
+        cur.scores.map(function (s, idx) {
+          var isDrop = cur.scores.length === 3 && idx === 2;
+          return '<span class="calc-slot' + (isDrop ? " drop" : "") + '">#' + (idx + 1) + ': <b>' + s.v + '</b>' + (isDrop ? ' (replaced next)' : '') + '</span>';
+        }).join("") + '</div>'
+      : '<div class="calc-slots"><span>No 2026 Endorsed scores yet (0/3 toward 3-score APS minimum).</span></div>';
+
+    return '<div class="mk-card calc-card" id="mk-calc">' +
+      '<div class="section-h sm in-card"><h2>What do I need next match?</h2></div>' +
+      '<p class="mk-sub" style="margin-top:0">Calculate the exact Endorsed qualification score needed at your next competition to reach a Grade, MPS, State Team MQS, or target APS average (3-score minimum).</p>' +
+      (presets.length ? '<div class="calc-presets" id="calc-presets">' + presets.map(function (pr, i) {
+        return '<button type="button" class="calc-preset' + (i === 0 ? " on" : "") + '" data-cmode="' + pr.mode + '" data-ctarget="' + pr.target + '" data-clabel="' + esc(pr.label) + '">' + esc(pr.label) + '</button>';
+      }).join("") + '</div>' : '') +
+      '<div class="calc-inputs">' +
+      '<label for="calc-num">Target APS / Score</label>' +
+      '<input type="number" id="calc-num" class="calc-num" min="' + minSlider + '" max="' + maxSc + '" step="' + step + '" value="' + defTarget + '">' +
+      '<input type="range" id="calc-range" class="calc-range" min="' + minSlider + '" max="' + maxSc + '" step="' + step + '" value="' + defTarget + '" aria-label="Target score slider">' +
+      '</div>' +
+      '<div class="calc-result" id="calc-out"></div>' +
+      slotsHtml +
+      '</div>';
+  }
+  function w2BindCalc(ni, code) {
+    var box = $("mk-calc");
+    if (!box) return;
+    var disc = state.sport;
+    var cur = w2CurrentCountingScores(ni, code);
+    var maxSc = w2EventMaxScore(disc, code);
+    var isDec = w2IsDecimalEvent(disc, code);
+    var num = $("calc-num"), rng = $("calc-range"), out = $("calc-out");
+    var mode = "aps", label = "Target APS";
+    var firstBtn = box.querySelector(".calc-preset.on");
+    if (firstBtn) { mode = firstBtn.dataset.cmode || "aps"; label = firstBtn.dataset.clabel || "Target"; }
+
+    function fmtNeed(v) { return isDec ? (Math.ceil(v * 10 - 1e-9) / 10).toFixed(1) : String(Math.ceil(v - 1e-9)); }
+
+    function recompute() {
+      var T = parseFloat(num.value);
+      if (isNaN(T) || !out) return;
+      out.className = "calc-result";
+      if (mode === "single") {
+        var best26 = cur.scores.length ? cur.scores[0].v : null;
+        if (best26 != null && best26 >= T) {
+          out.className = "calc-result done";
+          out.innerHTML = '<span class="calc-big">Achieved</span> You already have a 2026 Endorsed score of <strong>' + best26 + '</strong> (≥ ' + T + ' for ' + esc(label) + ').';
+        } else if (T > maxSc) {
+          out.className = "calc-result warn";
+          out.innerHTML = '<span class="calc-big">Out of reach</span> Target ' + T + ' exceeds the maximum possible score (' + maxSc + ').';
+        } else {
+          var gap = best26 != null ? ' (+' + (T - best26).toFixed(isDec ? 1 : 0) + ' above your 2026 best of ' + best26 + ')' : '';
+          out.innerHTML = '<span class="calc-big">Need ' + fmtNeed(T) + '</span> Shoot <strong>' + fmtNeed(T) + '</strong> in a single match to hit <strong>' + esc(label) + '</strong>' + gap + '.';
+        }
+        return;
+      }
+      // APS 3-score average mode
+      var k = cur.scores.length;
+      if (k === 3) {
+        var s1 = cur.scores[0].v, s2 = cur.scores[1].v, s3 = cur.scores[2].v;
+        var curAps = (s1 + s2 + s3) / 3;
+        if (curAps >= T - 1e-9) {
+          out.className = "calc-result done";
+          out.innerHTML = '<span class="calc-big">Already there!</span> Your current 3-score APS is <strong>' + curAps.toFixed(1) + '</strong> (already ≥ ' + T.toFixed(1) + ').';
+          return;
+        }
+        var need = 3 * T - s1 - s2;
+        if (need > maxSc + 1e-9) {
+          out.className = "calc-result warn";
+          out.innerHTML = '<span class="calc-big">Out of reach in 1 match</span> Reaching <strong>' + T.toFixed(1) + '</strong> APS from your top two scores (' + s1 + ', ' + s2 + ') would require <strong>' + fmtNeed(need) + '</strong> (above max ' + maxSc + '). You’ll need multiple higher matches.';
+        } else {
+          out.innerHTML = '<span class="calc-big">Need ' + fmtNeed(need) + '</span> Shoot <strong>' + fmtNeed(need) + '</strong> next Endorsed match to reach <strong>' + T.toFixed(1) + '</strong> APS — replaces your lowest counting score (<strong>' + s3 + '</strong>).';
+        }
+      } else if (k === 2) {
+        var a1 = cur.scores[0].v, a2 = cur.scores[1].v;
+        var need2 = 3 * T - a1 - a2;
+        if (need2 > maxSc + 1e-9) {
+          out.className = "calc-result warn";
+          out.innerHTML = '<span class="calc-big">Out of reach in 1 match</span> Reaching <strong>' + T.toFixed(1) + '</strong> APS on your 3rd counting match (with ' + a1 + ', ' + a2 + ') would require <strong>' + fmtNeed(need2) + '</strong> (above max ' + maxSc + ').';
+        } else {
+          out.innerHTML = '<span class="calc-big">Need ' + fmtNeed(Math.max(0, need2)) + '</span> Shoot <strong>' + fmtNeed(Math.max(0, need2)) + '</strong> next Endorsed match to publish a <strong>' + T.toFixed(1) + '</strong> APS — fills your <strong>3rd of 3</strong> counting slots!';
+        }
+      } else {
+        var rem = 3 - k;
+        var avgNeeded = k === 1 ? (3 * T - cur.scores[0].v) / 2 : T;
+        if (avgNeeded > maxSc + 1e-9) {
+          out.className = "calc-result warn";
+          out.innerHTML = '<span class="calc-big">Needs ' + rem + ' matches</span> You have ' + k + '/3 counting scores in 2026; averaging ' + T.toFixed(1) + ' would require ' + fmtNeed(avgNeeded) + ' per remaining match (above max ' + maxSc + ').';
+        } else {
+          out.innerHTML = '<span class="calc-big">~' + fmtNeed(avgNeeded) + ' × ' + rem + '</span> You have <strong>' + k + ' of 3</strong> counting scores in 2026 — shoot ~<strong>' + fmtNeed(avgNeeded) + '</strong> across your next <strong>' + rem + '</strong> Endorsed matches to reach <strong>' + T.toFixed(1) + '</strong> APS.';
+        }
+      }
+    }
+
+    box.querySelectorAll(".calc-preset").forEach(function (b) {
+      b.onclick = function () {
+        box.querySelectorAll(".calc-preset").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        mode = b.dataset.cmode || "aps";
+        label = b.dataset.clabel || "Target";
+        num.value = b.dataset.ctarget;
+        rng.value = b.dataset.ctarget;
+        recompute();
+      };
+    });
+    num.oninput = function () {
+      mode = "aps"; label = "Custom APS";
+      box.querySelectorAll(".calc-preset").forEach(function (x) { x.classList.remove("on"); });
+      rng.value = num.value;
+      recompute();
+    };
+    rng.oninput = function () {
+      mode = "aps"; label = "Custom APS";
+      box.querySelectorAll(".calc-preset").forEach(function (x) { x.classList.remove("on"); });
+      num.value = rng.value;
+      recompute();
+    };
+    recompute();
+  }
+
+  /* Stage & Series Split Analytics (replaces pfSeriesCard when usable data exists) */
+  function w2StageSeriesCard(ni, code) {
+    var disc = state.sport, rs = pfRows(ni, code);
+    var withs = [];
+    rs.forEach(function (r) {
+      var p = pfParseSeries(disc, r.seriesTxt, r.v);
+      if (p[0]) withs.push({ r: r, s: p[0] });
+    });
+    var xRows = rs.map(function (r) { return v2InnerTenOf(r); }).filter(function (x) { return x != null; });
+    if (!withs.length && !xRows.length) return "";
+
+    var h = '<div class="mk-card" id="mk-series"><div class="section-h sm in-card"><h2>Stage &amp; series splits</h2></div>';
+    if (withs.length) {
+      var n = withs[0].s.length;
+      var same = withs.filter(function (x) { return x.s.length === n; });
+      var stageBoxes = [];
+      var stageSummary = "";
+
+      if (disc === "pistol" && code === "M25RF" && n === 6) {
+        // 25m Rapid Fire: S1+S4 = 8s, S2+S5 = 6s, S3+S6 = 4s
+        var a8 = pfR1(pfMean(same.map(function (x) { return (x.s[0] + x.s[3]) / 2; })));
+        var a6 = pfR1(pfMean(same.map(function (x) { return (x.s[1] + x.s[4]) / 2; })));
+        var a4 = pfR1(pfMean(same.map(function (x) { return (x.s[2] + x.s[5]) / 2; })));
+        var h1 = pfR1(pfMean(same.map(function (x) { return x.s[0] + x.s[1] + x.s[2]; })));
+        var h2 = pfR1(pfMean(same.map(function (x) { return x.s[3] + x.s[4] + x.s[5]; })));
+        var hiSt = Math.max(a8, a6, a4);
+        stageBoxes = [
+          { l: "8-Second", v: pfF1(a8), s: "avg / 100", best: a8 === hiSt },
+          { l: "6-Second", v: pfF1(a6), s: "avg / 100", best: a6 === hiSt },
+          { l: "4-Second", v: pfF1(a4), s: "avg / 100", best: a4 === hiSt },
+          { l: "Stage 1 vs 2", v: (h2 - h1 >= 0 ? "+" : "") + pfF1(pfR1(h2 - h1)), s: pfF1(h1) + " → " + pfF1(h2), best: false }
+        ];
+        stageSummary = "25m Rapid Fire stage averages across " + same.length + " match" + (same.length === 1 ? "" : "es") + ".";
+      } else if (disc === "pistol" && /^(W25P|M25P|P25|CFP25)$/.test(code) && n === 6) {
+        var prec = pfR1(pfMean(same.map(function (x) { return x.s[0] + x.s[1] + x.s[2]; })));
+        var rap = pfR1(pfMean(same.map(function (x) { return x.s[3] + x.s[4] + x.s[5]; })));
+        var delta = pfR1(rap - prec);
+        stageBoxes = [
+          { l: "Precision", v: pfF1(prec), s: "avg / 300", best: prec >= rap },
+          { l: "Rapid", v: pfF1(rap), s: "avg / 300", best: rap > prec },
+          { l: "Rapid − Prec", v: (delta >= 0 ? "+" : "") + pfF1(delta), s: delta > 0.5 ? "Stronger in Rapid" : delta < -0.5 ? "Stronger in Precision" : "Balanced", best: false }
+        ];
+        stageSummary = "Precision vs Rapid stage split across " + same.length + " match" + (same.length === 1 ? "" : "es") + ".";
+      } else if (disc === "pistol" && code === "STD25" && n === 6) {
+        var s150 = pfR1(pfMean(same.map(function (x) { return x.s[0] + x.s[1]; })));
+        var s20 = pfR1(pfMean(same.map(function (x) { return x.s[2] + x.s[3]; })));
+        var s10 = pfR1(pfMean(same.map(function (x) { return x.s[4] + x.s[5]; })));
+        var hiStd = Math.max(s150, s20, s10);
+        stageBoxes = [
+          { l: "150s (Prec)", v: pfF1(s150), s: "avg / 200", best: s150 === hiStd },
+          { l: "20s (Timed)", v: pfF1(s20), s: "avg / 200", best: s20 === hiStd },
+          { l: "10s (Rapid)", v: pfF1(s10), s: "avg / 200", best: s10 === hiStd }
+        ];
+        stageSummary = "25m Standard Pistol stage averages across " + same.length + " match" + (same.length === 1 ? "" : "es") + ".";
+      } else if (disc === "rifle" && /^(M50R3P|W50R3P|R503P|R7|R8)$/.test(code) && (n === 6 || n === 3)) {
+        var kn = pfR1(pfMean(same.map(function (x) { return n === 6 ? x.s[0] + x.s[1] : x.s[0]; })));
+        var pr = pfR1(pfMean(same.map(function (x) { return n === 6 ? x.s[2] + x.s[3] : x.s[1]; })));
+        var st = pfR1(pfMean(same.map(function (x) { return n === 6 ? x.s[4] + x.s[5] : x.s[2]; })));
+        var hi3p = Math.max(kn, pr, st);
+        stageBoxes = [
+          { l: "Kneeling", v: pfF1(kn), s: "avg / 200", best: kn === hi3p },
+          { l: "Prone", v: pfF1(pr), s: "avg / 200", best: pr === hi3p },
+          { l: "Standing", v: pfF1(st), s: "avg / 200", best: st === hi3p }
+        ];
+        stageSummary = "50m 3-Positions stage averages across " + same.length + " match" + (same.length === 1 ? "" : "es") + ".";
+      } else if (disc === "shotgun" && n === 5) {
+        var allRds = [];
+        same.forEach(function (x) { allRds = allRds.concat(x.s); });
+        var rdAvgs = [0, 1, 2, 3, 4].map(function (idx) { return pfR1(pfMean(same.map(function (x) { return x.s[idx]; }))); });
+        var bestRd = Math.max.apply(null, allRds), worstRd = Math.min.apply(null, allRds);
+        var sdsSg = same.map(function (x) { return pfPsd(x.s); });
+        stageBoxes = [
+          { l: "Avg / 25", v: pfF1(pfR1(pfMean(allRds))), s: "across " + same.length + " meets", best: false },
+          { l: "Best Round", v: String(bestRd), s: "out of 25", best: true },
+          { l: "Lowest Round", v: String(worstRd), s: "out of 25", best: false },
+          { l: "Consistency", v: "±" + pfF1(pfR1(pfMean(sdsSg))), s: "round spread", best: false }
+        ];
+        stageSummary = "25-target round splits across " + same.length + " match" + (same.length === 1 ? "" : "es") + ".";
+      }
+
+      if (stageBoxes.length) {
+        h += '<p class="mk-sub" style="margin-top:0">' + esc(stageSummary) + '</p>' +
+          '<div class="stage-grid">' + stageBoxes.map(function (b) {
+            return '<div class="stage-box' + (b.best ? " best" : "") + '"><span class="st-l">' + esc(b.l) + '</span><span class="st-v">' + esc(b.v) + '</span><span class="st-s">' + esc(b.s) + '</span></div>';
+          }).join("") + '</div>';
+      }
+
+      // Per-series/round bar chart
+      var posAvg = [];
+      for (var i = 0; i < n; i++) posAvg.push(pfR1(pfMean(same.map(function (x) { return x.s[i]; }))));
+      var lo = Math.min.apply(null, posAvg), hi = Math.max.apply(null, posAvg);
+      var base = Math.max(0, lo - (hi - lo) * 1.2 - 0.5);
+      var barPrefix = disc === "shotgun" ? "R" : "S";
+      h += '<div class="ser-bars">' + posAvg.map(function (v, idx) {
+        var pct = hi > base ? Math.max(6, (v - base) / (hi - base) * 100) : 50;
+        return '<div class="b' + (v === hi ? " best" : "") + '"><span class="v">' + pfF1(v) + '</span><div class="bar" style="height:' + pct.toFixed(0) + '%"></div><span class="n">' + barPrefix + (idx + 1) + '</span></div>';
+      }).join("") + '</div>';
+
+      var allser = []; same.forEach(function (x) { allser = allser.concat(x.s); });
+      var sds = same.filter(function (x) { return x.s.length > 1; }).map(function (x) { return pfPsd(x.s); });
+      var half = Math.floor(n / 2);
+      var fh = pfMean(same.map(function (x) { return pfMean(x.s.slice(0, half)); })), sh = pfMean(same.map(function (x) { return pfMean(x.s.slice(-half)); }));
+      var diff = pfR1(sh) - pfR1(fh);
+      var xAvg = xRows.length ? pfR1(pfMean(xRows)) : null;
+      var xPct = xAvg != null ? pfR1((xAvg / 60) * 100) : null;
+
+      h += '<div class="ser-kpis">' +
+        '<div><span class="l">Best ' + (disc === "shotgun" ? "round" : "series") + '</span><span class="v">' + pfFmt(Math.max.apply(null, allser)) + '</span></div>' +
+        '<div><span class="l">Consistency</span><span class="v">± ' + (sds.length ? pfF1(pfR1(pfMean(sds))) : "—") + '</span></div>' +
+        '<div><span class="l">2nd half vs 1st</span><span class="v">' + (diff > 0 ? "+" : "") + pfF1(diff) + '</span></div>' +
+        (xAvg != null ? '<div><span class="l">Inner-ten rate</span><span class="v">' + pfF1(xAvg) + 'x <small>(' + pfF1(xPct) + '%)</small></span></div>' : '') +
+        '</div>';
+    } else if (xRows.length) {
+      var xA = pfR1(pfMean(xRows));
+      h += '<p class="mk-sub" style="margin-top:0">Inner-ten average across ' + xRows.length + ' match' + (xRows.length === 1 ? "" : "es") + ': <strong>' + pfF1(xA) + 'x</strong> (' + pfF1(pfR1((xA / 60) * 100)) + '% of 60 shots).</p>';
+    }
+    return h + '<span class="mk-data">Data: All Events with recorded series/inner tens</span></div>';
+  }
+
+  /* Most Improved This Season (2025 -> 2026, strictly Endorsed Tier 1/2, >= 2 starts each season) */
+  function w2SyncLbModeButtons() {
+    document.querySelectorAll("#lb-mode-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lbmode === w2LbMode));
+    });
+    var note = $("lb-mode-note");
+    if (note) {
+      note.textContent = w2LbMode === "improved" ? "Comparing 2026 vs 2025 Endorsed (Tier 1/2) season averages" : "";
+    }
+  }
+  function w2RenderMostImproved() {
+    var evf = state.ev === "all" ? null : EVCODE.indexOf(state.ev);
+    var stFilter = state.st || "all";
+    var q = (state.q || "").trim();
+    var byKey = {};
+    ENTRIES.forEach(function (e) {
+      var yr = COMPS[e.ci].year;
+      if (yr !== 2025 && yr !== 2026) return;
+      if (evf != null && e.ei !== evf) return;
+      if (state.cat !== "all" && !entryMatchesCat(e, state.cat)) return;
+      if (stFilter !== "all" && shooterHomeState(e.ni) !== stFilter) return;
+      if (q && !fuzzyMatch(NAMES[e.ni], q)) return;
+      if (w2LbWatchOnly && !w2IsWatched(state.sport, NAMES[e.ni])) return;
+      var k = e.ni + "|" + e.ei;
+      if (!byKey[k]) byKey[k] = { ni: e.ni, ei: e.ei, v25: [], v26: [] };
+      if (yr === 2025) byKey[k].v25.push(e.v);
+      else byKey[k].v26.push(e.v);
+    });
+    var rows = [];
+    Object.keys(byKey).forEach(function (k) {
+      var g = byKey[k];
+      if (g.v25.length < 2 || g.v26.length < 2) return;
+      var a25 = g.v25.reduce(function (a, b) { return a + b; }, 0) / g.v25.length;
+      var a26 = g.v26.reduce(function (a, b) { return a + b; }, 0) / g.v26.length;
+      var b25 = Math.max.apply(null, g.v25), b26 = Math.max.apply(null, g.v26);
+      rows.push({
+        ni: g.ni, ei: g.ei, name: NAMES[g.ni],
+        a25: r1(a25), a26: r1(a26), gain: r1(a26 - a25),
+        bestDelta: r1(b26 - b25), n25: g.v25.length, n26: g.v26.length
+      });
+    });
+    rows.sort(function (a, b) { return b.gain - a.gain || b.a26 - a.a26 || a.name.localeCompare(b.name); });
+    var single = state.ev !== "all";
+    if ($("imp-ev-th")) $("imp-ev-th").hidden = single;
+    if ($("imp-empty")) $("imp-empty").hidden = rows.length > 0;
+    if ($("imp-count")) $("imp-count").textContent = rows.length ? (rows.length + " qualifying shooter-event" + (rows.length === 1 ? "" : "s") + (single ? " in " + evName(evf) : "")) : "No qualifying shooters";
+    var body = $("imp-body");
+    if (!body) return;
+    body.innerHTML = rows.slice(0, 60).map(function (r, i) {
+      var gCls = r.gain >= 0 ? "gain-pos" : "gain-neg";
+      var gStr = (r.gain >= 0 ? "+" : "") + r.gain.toFixed(1);
+      var bStr = (r.bestDelta >= 0 ? "+" : "") + (Number.isInteger(r.bestDelta) ? r.bestDelta : r.bestDelta.toFixed(1));
+      return '<tr><td class="pos">' + rankBadge(i + 1) + '</td>' +
+        '<td class="l name">' + w2StarBtnHtml(state.sport, r.name, false) + '<button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + '</button></td>' +
+        (single ? "" : '<td class="l">' + evPill(r.ei) + '</td>') +
+        '<td>' + r.a25.toFixed(1) + '</td>' +
+        '<td class="strong">' + r.a26.toFixed(1) + '</td>' +
+        '<td class="' + gCls + '">' + gStr + '</td>' +
+        '<td class="hide-sm">' + bStr + '</td>' +
+        '<td class="hide-sm">' + r.n25 + ' → ' + r.n26 + '</td></tr>';
+    }).join("");
+  }
+
+  /* Compare Any Two Shooters Side-by-Side */
+  function w2OpenCompareFor(sp, shooterName, evCode) {
+    w2CompareParams = { a: shooterName, b: null, ev: evCode || null };
+    setView("compare", true);
+    w2SyncCompareHash();
+  }
+  function w2SyncCompareHash() {
+    var evSel = $("cmp-ev"), aSel = $("cmp-a"), bSel = $("cmp-b");
+    if (!evSel || !aSel || !bSel) return;
+    var evc = evSel.value, na = NAMES[+aSel.value], nb = NAMES[+bSel.value];
+    var qs = [];
+    if (na) qs.push("a=" + encodeURIComponent(na));
+    if (nb) qs.push("b=" + encodeURIComponent(nb));
+    if (evc) qs.push("ev=" + encodeURIComponent(evc));
+    setHash("#" + state.sport + "/compare" + (qs.length ? "?" + qs.join("&") : ""), true);
+  }
+  function w2RenderCompare() {
+    var evSel = $("cmp-ev"), aSel = $("cmp-a"), bSel = $("cmp-b"), host = $("cmp-host");
+    if (!evSel || !aSel || !bSel || !host) return;
+    // Populate events
+    var evOpts = EV.map(function (ev, ei) {
+      var cnt = PROFILES.filter(function (p) { return p.ei === ei; }).length;
+      return { ei: ei, code: ev.code, name: ev.name, cnt: cnt };
+    }).filter(function (x) { return x.cnt >= 2; });
+    if (!evOpts.length) { host.innerHTML = '<p class="empty">Not enough shooters in this discipline to compare yet.</p>'; return; }
+
+    var curEv = (w2CompareParams && w2CompareParams.ev && evOpts.some(function (x) { return x.code === w2CompareParams.ev; }))
+      ? w2CompareParams.ev
+      : (evSel.value && evOpts.some(function (x) { return x.code === evSel.value; }) ? evSel.value : evOpts[0].code);
+
+    evSel.innerHTML = evOpts.map(function (x) { return '<option value="' + esc(x.code) + '">' + esc(x.name) + ' (' + x.cnt + ')</option>'; }).join("");
+    evSel.value = curEv;
+
+    function fillShootersForEv(evCode, keepA, keepB) {
+      var ei = EVCODE.indexOf(evCode);
+      var list = PROFILES.filter(function (p) { return p.ei === ei; }).slice().sort(function (a, b) {
+        return (b.saAps != null ? b.saAps : -1) - (a.saAps != null ? a.saAps : -1) || b.best - a.best || a.name.localeCompare(b.name);
+      });
+      var qa = ($("cmp-a-q") && $("cmp-a-q").value || "").trim();
+      var qb = ($("cmp-b-q") && $("cmp-b-q").value || "").trim();
+      var listA = qa ? list.filter(function (p) { return fuzzyMatch(p.name, qa); }) : list;
+      var listB = qb ? list.filter(function (p) { return fuzzyMatch(p.name, qb); }) : list;
+      if (!listA.length) listA = list;
+      if (!listB.length) listB = list;
+
+      aSel.innerHTML = listA.map(function (p) { return '<option value="' + p.ni + '">' + esc(p.name) + (p.saAps != null ? ' (APS ' + p.saAps.toFixed(1) + ')' : ' (Best ' + p.best + ')') + '</option>'; }).join("");
+      bSel.innerHTML = listB.map(function (p) { return '<option value="' + p.ni + '">' + esc(p.name) + (p.saAps != null ? ' (APS ' + p.saAps.toFixed(1) + ')' : ' (Best ' + p.best + ')') + '</option>'; }).join("");
+
+      function pickByName(sel, arr, nm, fallbackIdx) {
+        if (nm) {
+          var tgt = normExactName(nm);
+          var hit = arr.filter(function (p) { return normExactName(p.name) === tgt; })[0];
+          if (hit) { sel.value = String(hit.ni); return; }
+        }
+        if (arr[fallbackIdx]) sel.value = String(arr[fallbackIdx].ni);
+      }
+      if (keepA != null && listA.some(function (p) { return p.ni === keepA; })) aSel.value = String(keepA);
+      else pickByName(aSel, listA, w2CompareParams && w2CompareParams.a, 0);
+
+      if (keepB != null && listB.some(function (p) { return p.ni === keepB; })) bSel.value = String(keepB);
+      else {
+        pickByName(bSel, listB, w2CompareParams && w2CompareParams.b, listB.length > 1 ? 1 : 0);
+        if (bSel.value === aSel.value && listB.length > 1) {
+          var other = listB.filter(function (p) { return String(p.ni) !== aSel.value; })[0];
+          if (other) bSel.value = String(other.ni);
+        }
+      }
+    }
+
+    function drawCompareBody() {
+      var code = evSel.value, ei = EVCODE.indexOf(code);
+      var niA = +aSel.value, niB = +bSel.value;
+      var pA = PROFILES.filter(function (p) { return p.ni === niA && p.ei === ei; })[0];
+      var pB = PROFILES.filter(function (p) { return p.ni === niB && p.ei === ei; })[0];
+      if (!pA || !pB) { host.innerHTML = '<p class="empty">Select two shooters to compare.</p>'; return; }
+
+      var rowsA = endorsedRowsFor(niA, ei), rowsB = endorsedRowsFor(niB, ei);
+      var avg26 = function (rs) {
+        var r26 = rs.filter(function (r) { return r.date >= "2026-01-01" && r.date <= "2026-12-31"; });
+        return r26.length ? r1(r26.reduce(function (a, b) { return a + b.v; }, 0) / r26.length) : null;
+      };
+      var xRate = function (ni) {
+        var xs = pfRows(ni, code).map(function (r) { return v2InnerTenOf(r); }).filter(function (x) { return x != null; });
+        return xs.length ? r1(xs.reduce(function (a, b) { return a + b; }, 0) / xs.length) : null;
+      };
+      var stA = v2HomeState(niA), stB = v2HomeState(niB);
+      var srA = stateRankOf(niA, code), srB = stateRankOf(niB, code);
+      var ogA = ogOfficial(niA, code), ogB = ogOfficial(niB, code);
+      var s26A = avg26(rowsA), s26B = avg26(rowsB);
+      var xA = xRate(niA), xB = xRate(niB);
+
+      function cmpRow(lbl, va, vb, fmtFn, lowerWins) {
+        var na = va == null, nb = vb == null;
+        var winA = !na && !nb && (lowerWins ? va < vb : va > vb);
+        var winB = !na && !nb && (lowerWins ? vb < va : vb > va);
+        return '<tr><td class="metric">' + esc(lbl) + '</td><td class="' + (winA ? "win" : "") + '">' + (na ? "—" : esc(fmtFn(va))) + '</td><td class="' + (winB ? "win-b" : "") + '">' + (nb ? "—" : esc(fmtFn(vb))) + '</td></tr>';
+      }
+
+      // Dual-line overlaid SVG chart
+      var dualSvg = w2DualChartSvg(NAMES[niA], rowsA, NAMES[niB], rowsB);
+
+      // Shared-meet Head-to-Head
+      var h2h = pfH2H(niA, niB, code);
+      var h2hHtml = '<div class="panel-card" style="margin-top:16px"><div class="section-h sm in-card"><h2>Shared competitions (Head-to-Head)</h2></div>';
+      if (h2h && h2h.shared && h2h.shared.length) {
+        h2hHtml += '<p class="mk-sub" style="margin-top:0"><strong>' + esc(NAMES[niA]) + '</strong> vs <strong>' + esc(NAMES[niB]) + '</strong>: <strong>' + h2h.aWins + '–' + h2h.bWins + (h2h.ties ? '–' + h2h.ties : '') + '</strong> across ' + h2h.shared.length + ' shared competition' + (h2h.shared.length === 1 ? '' : 's') + '.</p>' +
+          '<div class="tbl-wrap"><table class="rank-tbl"><thead><tr><th class="l">Date</th><th class="l">Competition</th><th>' + esc(NAMES[niA]) + '</th><th>' + esc(NAMES[niB]) + '</th><th>Margin</th></tr></thead><tbody>' +
+          h2h.shared.slice().reverse().map(function (m) {
+            var d = r1(m.a - m.b);
+            return '<tr><td class="l">' + esc(pfDate(m.row)) + '</td><td class="l">' + esc(m.comp) + '</td><td class="' + (d > 0 ? "strong" : "") + '">' + m.a + '</td><td class="' + (d < 0 ? "strong" : "") + '">' + m.b + '</td><td>' + (d > 0 ? "+" : "") + d + '</td></tr>';
+          }).join("") + '</tbody></table></div>';
+      } else {
+        h2hHtml += '<p class="mk-sub" style="margin-top:0">No shared domestic competitions recorded between <strong>' + esc(NAMES[niA]) + '</strong> and <strong>' + esc(NAMES[niB]) + '</strong> in ' + esc(codeName(code)) + ' yet — side-by-side KPIs and progression overlay compare their individual domestic results.</p>';
+      }
+      h2hHtml += '</div>';
+
+      host.innerHTML =
+        '<div class="cmp-banner">' +
+          '<div class="cmp-side a"><h3><button type="button" class="name-btn" data-ni="' + niA + '" data-ei="' + ei + '">' + esc(NAMES[niA]) + '</button></h3><div class="cmp-meta">' + (stA ? esc(stA) + ' · ' : '') + pA.n + ' endorsed starts · ' + esc(codeName(code)) + '</div></div>' +
+          '<div class="cmp-vs">VS</div>' +
+          '<div class="cmp-side b"><h3><button type="button" class="name-btn" data-ni="' + niB + '" data-ei="' + ei + '">' + esc(NAMES[niB]) + '</button></h3><div class="cmp-meta">' + (stB ? esc(stB) + ' · ' : '') + pB.n + ' endorsed starts · ' + esc(codeName(code)) + '</div></div>' +
+        '</div>' +
+        '<div class="prof-grid">' +
+          '<div class="panel-card table-card"><div class="section-h sm in-card"><h2>Side-by-side KPIs</h2></div><div class="tbl-wrap"><table class="cmp-kpi-tbl"><thead><tr><th class="metric">Metric</th><th>' + esc(NAMES[niA]) + '</th><th>' + esc(NAMES[niB]) + '</th></tr></thead><tbody>' +
+            cmpRow("Published APS", pA.saAps, pB.saAps, function (v) { return v.toFixed(1); }, false) +
+            cmpRow("APS Rank", pA.saRank, pB.saRank, function (v) { return "#" + v; }, true) +
+            cmpRow("Personal Best", pA.best, pB.best, function (v) { return String(v); }, false) +
+            cmpRow("Top-3 Avg", pA.domAps, pB.domAps, function (v) { return v.toFixed(1); }, false) +
+            cmpRow("2026 Season Avg", s26A, s26B, function (v) { return v.toFixed(1); }, false) +
+            '<tr><td class="metric">Official Grade</td><td>' + esc(ogA && ogA.grade ? ogA.grade + " Grade" : "—") + '</td><td>' + esc(ogB && ogB.grade ? ogB.grade + " Grade" : "—") + '</td></tr>' +
+            '<tr><td class="metric">State Rank</td><td>' + (srA ? esc("#" + srA.rank + " " + srA.state) : "—") + '</td><td>' + (srB ? esc("#" + srB.rank + " " + srB.state) : "—") + '</td></tr>' +
+            cmpRow("Inner-Ten Rate", xA, xB, function (v) { return v.toFixed(1) + "x"; }, false) +
+          '</tbody></table></div></div>' +
+          '<div class="panel-card chart-card"><div class="section-h sm in-card"><h2>Overlaid progression</h2></div><div class="chart-box">' + dualSvg + '</div></div>' +
+        '</div>' + h2hHtml;
+
+      host.querySelectorAll("button.name-btn[data-ni]").forEach(function (btn) {
+        btn.onclick = function () { openShooter(+btn.dataset.ni, btn.dataset.ei != null ? +btn.dataset.ei : null, "compare"); };
+      });
+    }
+
+    fillShootersForEv(curEv, null, null);
+    w2CompareParams = null;
+    drawCompareBody();
+
+    evSel.onchange = function () {
+      if ($("cmp-a-q")) $("cmp-a-q").value = "";
+      if ($("cmp-b-q")) $("cmp-b-q").value = "";
+      fillShootersForEv(evSel.value, null, null);
+      drawCompareBody();
+      w2SyncCompareHash();
+    };
+    aSel.onchange = function () { drawCompareBody(); w2SyncCompareHash(); };
+    bSel.onchange = function () { drawCompareBody(); w2SyncCompareHash(); };
+    if ($("cmp-a-q")) $("cmp-a-q").oninput = function () { fillShootersForEv(evSel.value, null, +bSel.value); drawCompareBody(); };
+    if ($("cmp-b-q")) $("cmp-b-q").oninput = function () { fillShootersForEv(evSel.value, +aSel.value, null); drawCompareBody(); };
+    if ($("cmp-swap")) $("cmp-swap").onclick = function () {
+      var tmp = aSel.value; aSel.value = bSel.value; bSel.value = tmp;
+      drawCompareBody(); w2SyncCompareHash();
+    };
+    if ($("cmp-copy")) $("cmp-copy").onclick = function () {
+      w2SyncCompareHash();
+      var url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          $("cmp-copy").textContent = "Copied!";
+          setTimeout(function () { $("cmp-copy").textContent = "Copy share link"; }, 1800);
+        }).catch(function () {});
+      }
+    };
+  }
+  function w2DualChartSvg(nameA, rowsA, nameB, rowsB) {
+    var all = rowsA.concat(rowsB);
+    if (!all.length) return '<p class="empty">No Endorsed scores to plot.</p>';
+    var W = 600, H = 275, L = 44, R = 14, T = 20, B = 54;
+    var dates = all.map(function (r) { return Date.parse(r.date + "T00:00:00Z"); });
+    var vs = all.map(function (r) { return r.v; });
+    var t0 = Math.min.apply(null, dates), t1 = Math.max.apply(null, dates);
+    var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    var pad = Math.max(4, Math.round((hi - lo) * 0.15));
+    var y0 = Math.floor((lo - pad) / 5) * 5, y1 = Math.ceil((hi + pad) / 5) * 5;
+    if (y1 === y0) y1 = y0 + 5;
+    var pw = W - L - R, ph = H - T - B;
+    var X = function (t) { return t1 === t0 ? L + pw / 2 : L + ((t - t0) / (t1 - t0)) * pw; };
+    var Y = function (v) { return T + ph - ((v - y0) / (y1 - y0)) * ph; };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Overlaid progression comparison chart">';
+    for (var i = 0; i <= 4; i++) {
+      var v = y0 + ((y1 - y0) * i) / 4, y = Y(v);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#DCE3DC"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5a6678">' + Math.round(v) + "</text>";
+    }
+    function seriesSvg(nm, rs, color) {
+      var sorted = rs.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+      var pts = sorted.map(function (r) { return [X(Date.parse(r.date + "T00:00:00Z")), Y(r.v)]; });
+      var out = "";
+      if (pts.length > 1) {
+        out += '<polyline fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" points="' + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>';
+      }
+      sorted.forEach(function (r, k) {
+        out += '<circle cx="' + pts[k][0].toFixed(1) + '" cy="' + pts[k][1].toFixed(1) + '" r="4.5" fill="' + color + '" stroke="#fff" stroke-width="1.5"><title>' + esc(nm) + " · " + esc(r.name) + " · " + esc(fmtDate(r.date)) + " · " + r.v + "</title></circle>";
+      });
+      return out;
+    }
+    s += seriesSvg(nameA, rowsA, "#006B3F");
+    s += seriesSvg(nameB, rowsB, "#C9960A");
+    // Start & end date labels
+    var dMin = all.map(function (r) { return r.date; }).sort()[0];
+    var dMax = all.map(function (r) { return r.date; }).sort().slice(-1)[0];
+    s += '<text x="' + L + '" y="' + (H - B + 18) + '" text-anchor="start" font-size="11" fill="#5a6678">' + esc(fmtDate(dMin)) + '</text>';
+    if (dMax !== dMin) s += '<text x="' + (W - R) + '" y="' + (H - B + 18) + '" text-anchor="end" font-size="11" fill="#5a6678">' + esc(fmtDate(dMax)) + '</text>';
+    // Legend
+    s += '<circle cx="' + (L + 6) + '" cy="' + (H - 12) + '" r="5" fill="#006B3F"/><text x="' + (L + 16) + '" y="' + (H - 8) + '" font-size="11" font-weight="700" fill="#004D2C">' + esc(nameA) + '</text>';
+    s += '<circle cx="' + (L + 220) + '" cy="' + (H - 12) + '" r="5" fill="#C9960A"/><text x="' + (L + 230) + '" y="' + (H - 8) + '" font-size="11" font-weight="700" fill="#8a6200">' + esc(nameB) + '</text>';
+    s += "</svg>";
+    return s;
+  }
+
+  /* Bind Wave 2 global events */
+  function w2BindEvents() {
+    if ($("pin-home-btn")) {
+      $("pin-home-btn").addEventListener("click", function () { w2SetHomeSport(state.sport); });
+    }
+    if ($("watch-open-btn")) $("watch-open-btn").addEventListener("click", w2OpenWatchDrawer);
+    if ($("watch-close")) $("watch-close").addEventListener("click", w2CloseWatchDrawer);
+    if ($("watch-backdrop")) $("watch-backdrop").addEventListener("click", w2CloseWatchDrawer);
+    if ($("lb-watch-only")) $("lb-watch-only").addEventListener("change", function () { w2LbWatchOnly = this.checked; state.page = 1; renderLB(); });
+    if ($("ath-watch-only")) $("ath-watch-only").addEventListener("change", function () { w2AthWatchOnly = this.checked; state.athShown = ATH_PAGE; renderAthletes(); });
+
+    document.querySelectorAll("#lb-mode-seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        w2LbMode = b.dataset.lbmode;
+        w2SyncLbModeButtons();
+        renderLB();
+        setHash("#" + state.sport + "/" + (w2LbMode === "improved" ? "improved" : "rankings"), true);
+      });
+    });
+
+    // Delegated star button clicks (stop propagation so athlete card doesn't open)
+    document.addEventListener("click", function (ev) {
+      var sb = ev.target.closest && ev.target.closest("button.star-btn[data-watch-name]");
+      if (sb) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        var sp = sb.dataset.watchSp, nm = sb.dataset.watchName;
+        var nowOn = w2ToggleWatch(sp, nm);
+        var isPill = sb.classList.contains("star-pill");
+        sb.classList.toggle("on", nowOn);
+        sb.setAttribute("aria-pressed", String(nowOn));
+        sb.textContent = isPill ? (nowOn ? "★ Saved" : "☆ Save shooter") : (nowOn ? "★" : "☆");
+        if (!$("watch-drawer").hidden) w2RenderWatchDrawer();
+        return;
+      }
+      var wo = ev.target.closest && ev.target.closest("button[data-wopen-name]");
+      if (wo) {
+        w2CloseWatchDrawer();
+        openShooterByName(wo.dataset.wopenSp, wo.dataset.wopenName);
+        return;
+      }
+      var wr = ev.target.closest && ev.target.closest("button[data-wrm-name]");
+      if (wr) {
+        w2ToggleWatch(wr.dataset.wrmSp, wr.dataset.wrmName);
+        w2RenderWatchDrawer();
+        if (state.view === "rankings") renderLB();
+        else if (state.view === "athletes") renderAthletes();
+        else if (state.view === "profile") renderProfile();
+        return;
+      }
+    });
+
+    // Sync pin button whenever sport changes
+    document.querySelectorAll("#sport-tabs button").forEach(function (b) {
+      b.addEventListener("click", function () { setTimeout(w2SyncHomePinBtn, 50); });
+    });
+
+    w2UpdateWatchBadge();
+    w2SyncHomePinBtn();
+  }
+
+  /* ---------- Bootstrap (after all V2 & Wave 2 constants & functions are initialized) ---------- */
   applySportData("pistol");
   renderHsCallout();
   renderUpCallout();
   renderOverview();
   bind();
+  w2BindEvents();
   fillCompSelects();
+
   if (location.hash && location.hash.length > 1) {
     fromHash();
   } else {
-    setView("rankings", true);
+    var savedHome = w2GetHomeSport();
+    if (savedHome && savedHome !== "pistol") {
+      setSport(savedHome, false);
+    } else {
+      setView("rankings", true);
+    }
+  }
+
+  // Register PWA Service Worker cleanly
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
   }
 })();
 </script>
