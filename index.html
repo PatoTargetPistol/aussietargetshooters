@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)</title>
-<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,300 shooters, 9,501 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="theme-color" content="#004D2C">
 <link rel="canonical" href="https://aussietargetshooters.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aussie Target Shooters">
 <meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,300 shooters, 9,501 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
 <meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,335 shooters, 9,500 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,300 shooters, 9,501 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
 <meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -1752,8 +1752,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=4dcdd61e56"></script>
-<script src="data-pistol.js?v=fc12cf8fb2"></script>
+<script src="data-index.js?v=58e48b575c"></script>
+<script src="data-pistol.js?v=01b23cf22a"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -1853,11 +1853,24 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     }
     return true;
   }
+  function aliasQueryMatches(name, rawQ) {
+    var all = IDX && IDX.nameAliases;
+    if (!all) return false;
+    var q = normExactName(rawQ);
+    if (!q) return false;
+    var target = normExactName(name);
+    for (var sp in all) {
+      var c = all[sp][q];
+      if (c && normExactName(c) === target) return true;
+    }
+    return false;
+  }
   function fuzzyMatch(name, rawQ) {
     var q = normSearch(rawQ);
     if (!q) return true;
     var n = normSearch(name);
     if (n.indexOf(q) >= 0) return true;
+    if (aliasQueryMatches(name, rawQ)) return true;
     var qToks = q.split(" ").filter(Boolean);
     var nToks = n.split(" ").filter(Boolean);
     return qToks.every(function (qt) {
@@ -3447,7 +3460,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   function normExactName(s) {
     return cleanName(s).toLowerCase().replace(/\s+/g, " ").trim();
   }
+  function aliasCanonicalName(sp, rawName) {
+    var m = IDX && IDX.nameAliases && IDX.nameAliases[sp];
+    if (!m) return null;
+    var k = normExactName(rawName);
+    return (k && m[k]) || null;
+  }
   function findShooterInIndex(sp, rawName) {
+    var hit = findShooterInIndexExact(sp, rawName);
+    if (hit) return hit;
+    var canon = aliasCanonicalName(sp, rawName);
+    if (canon && normExactName(canon) !== normExactName(rawName)) return findShooterInIndexExact(sp, canon);
+    return null;
+  }
+  function findShooterInIndexExact(sp, rawName) {
     var target = normExactName(rawName);
     if (!target) return null;
     if (IDX && IDX.searchIndex && IDX.searchIndex[sp]) {
@@ -3895,10 +3921,23 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   /* Rank within state (Endorsed Tier 1/2 only, home state from the site's home-state data) */
   var SR_CACHE = {};
+  // Same home-state source as the profile header: state layer first, then the core bundle's
+  // endorsed homeState map (available before state-<disc>.js has loaded).
+  function srHomeMap() {
+    var out = {};
+    var core = (CUR && CUR.raw && CUR.raw.homeState) || {};
+    Object.keys(core).forEach(function (k) { if (core[k]) out[k] = core[k]; });
+    var slh = (SL && SL.homeState) || {};
+    Object.keys(slh).forEach(function (k) { if (slh[k]) out[k] = slh[k]; });
+    return out;
+  }
   function srTable() {
     var sp = state.sport;
-    if (SR_CACHE[sp]) return SR_CACHE[sp];
-    var home = (SL && SL.homeState) || {};
+    var home = srHomeMap();
+    // Cache key includes the sport bundle and whether the state layer is loaded, so a table
+    // computed before state-<disc>.js arrived is never reused afterwards.
+    var sig = (SL ? "sl" : "core") + ":" + Object.keys(home).length + ":" + PROFILES.length + ":" + NAMES.length;
+    if (SR_CACHE[sp] && SR_CACHE[sp].sig === sig && SR_CACHE[sp].cur === CUR) return SR_CACHE[sp].table;
     var byEv = {};
     PROFILES.forEach(function (p) { (byEv[p.ei] = byEv[p.ei] || []).push(p); });
     var out = {};
@@ -3922,7 +3961,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         groups[st].forEach(function (ni, i) { out[ni + '|' + ei] = { state: st, rank: i + 1, of: groups[st].length }; });
       });
     });
-    SR_CACHE[sp] = out;
+    SR_CACHE[sp] = { sig: sig, cur: CUR, table: out };
     return out;
   }
   function stateRankOf(ni, code) {
@@ -4892,7 +4931,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
     var tiles = [
       { k: "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ("Published APS " + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
-      { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : "Home state unrecorded", hi: false },
+      { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : (shooterHomeState(ni) ? (shooterHomeState(ni) + " · no Endorsed rank for this event") : "Home state unrecorded"), hi: false },
       { k: "PERSONAL BEST", v: pfFmt(bestV), s: "Recorded qualification PB", hi: false },
       { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : v2Starts(p ? p.n : rs.length, "endorsed"), hi: false }
     ];
