@@ -1133,6 +1133,14 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
   .cmp-kpi-tbl th,.cmp-kpi-tbl td{padding:7px 6px}
 }
 
+/* Calculated APS visual distinction (teal/slate-blue vs official gold) */
+.aps-pill.calc{background:#e6f4fa;border-color:#68a9c6;color:#0b4b68}
+.aps-src-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.03em;vertical-align:middle;white-space:nowrap;line-height:1.4}
+.aps-src-tag.calc{background:#e6f4fa;border:1px solid #68a9c6;color:#0b4b68}
+.tag-aps.calc{background:#e6f4fa;border-color:#68a9c6;color:#0b4b68}
+.aps-chip.calc{background:#f2f9fc;border-color:#9bc7db;color:#0b4b68}
+.aps-note-calc{display:block;width:100%;font-size:11.5px;color:#3d5866;margin-top:2px}
+
 
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -1752,8 +1760,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=662983ef91"></script>
-<script src="data-pistol.js?v=727c0b68f1"></script>
+<script src="data-index.js?v=7be56d3e81"></script>
+<script src="data-pistol.js?v=8957d37ddb"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2025,6 +2033,17 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var p = iso.split("-"), m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
   }
+  var CALC_APS_TIP = "Calculated from Tier 1/2 Endorsed qualification scores using the 3-best-score APS formula; not published on Shooting Australia's official APS tables.";
+  function isCalcApsCode(code) {
+    var list = CUR && CUR.meta && CUR.meta.calculatedApsEvents;
+    return !!(list && code && list.indexOf(code) >= 0);
+  }
+  function isCalcApsEi(ei) {
+    return ei != null && ei >= 0 && isCalcApsCode(EVCODE[ei]);
+  }
+  function calcApsPill(label) {
+    return '<span class="aps-src-tag calc" title="' + esc(CALC_APS_TIP) + '">' + esc(label || "Calculated APS") + '</span>';
+  }
   function evName(ei) { return PILL[EVCODE[ei]] || EV[ei].name; }
   function evPill(ei) { return '<span class="ev-pill ev-' + EVCODE[ei] + '">' + esc(evName(ei)) + "</span>"; }
   function medalCls(r) { return r === 1 ? " m1" : r === 2 ? " m2" : r === 3 ? " m3" : ""; }
@@ -2291,12 +2310,17 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       .sort(function (a, b) { return b.best - a.best || (b.avg || 0) - (a.avg || 0) || a.name.localeCompare(b.name); }).slice(0, 3);
     $("podium-block").hidden = !top.length;
     $("podium-title").textContent = evName(ei) + " — top 3";
-    $("podium-sub").textContent = byBest ? "Leading shooters by best domestic qualification score (no published APS list is available for this event)." : "Leading shooters by published APS.";
+    var podCalc = isCalcApsEi(ei);
+    $("podium-sub").textContent = byBest
+      ? "Leading shooters by best domestic qualification score (fewer than 3 Endorsed 2026 scores recorded for an APS ranking)."
+      : (podCalc
+        ? "Leading shooters by Calculated APS — " + CALC_APS_TIP
+        : "Leading shooters by published APS.");
     $("podium").innerHTML = top.map(function (p, i) {
       var r = byBest ? i + 1 : (p.saRank || i + 1);
       return '<div class="pod' + medalCls(r) + '"><div class="pod-top"><div class="pod-rank">#' + r + '</div><div>' +
         '<button type="button" class="pod-name" data-ni="' + p.ni + '" data-ei="' + ei + '">' + esc(p.name) + "</button>" +
-        '<p class="pod-line">' + (byBest ? '<b>' + fmtN(p.best) + '</b> best score' : '<b>' + fmt1(p.saAps) + '</b> APS') + '</p></div></div>' +
+        '<p class="pod-line">' + (byBest ? '<b>' + fmtN(p.best) + '</b> best score' : '<b>' + fmt1(p.saAps) + '</b> ' + (podCalc ? 'Calculated APS' : 'APS')) + '</p></div></div>' +
         '<div class="pod-stats"><div><div class="v">' + fmtN(p.best) + '</div><div class="l">Best</div></div>' +
         '<div><div class="v">' + fmt1(p.avg) + '</div><div class="l">Avg</div></div>' +
         '<div><div class="v">' + p.n + '</div><div class="l">Entries</div></div></div>' +
@@ -2349,11 +2373,18 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
     var head = "<tr>" + LB_COLS.map(function (c) {
       if (c.k === "ev" && single) return "";
+      var lbl = c.label, ttl = c.title;
+      if (c.k === "saAps") {
+        if (state.ev !== "all" && isCalcApsCode(state.ev)) { lbl = "Calculated APS"; ttl = CALC_APS_TIP; }
+        else if (state.ev === "all" && CUR && CUR.meta && CUR.meta.calculatedApsEvents && CUR.meta.calculatedApsEvents.length) {
+          lbl = "APS"; ttl = "Official Shooting Australia Published APS, or Calculated APS where SA does not publish an official table";
+        }
+      }
       var cls = (c.cls || "") + (c.hideSm ? " hide-sm" : "");
-      var attrs = ' class="' + cls.trim() + '"' + (c.title ? ' title="' + esc(c.title) + '"' : "");
-      if (!c.sort) return "<th" + attrs + ">" + esc(c.label) + "</th>";
+      var attrs = ' class="' + cls.trim() + '"' + (ttl ? ' title="' + esc(ttl) + '"' : "");
+      if (!c.sort) return "<th" + attrs + ">" + esc(lbl) + "</th>";
       var sorted = state.sort === c.k ? ' aria-sort="' + (state.dir === "asc" ? "ascending" : "descending") + '"' : "";
-      return "<th" + attrs + sorted + '><button type="button" data-sort="' + c.k + '">' + esc(c.label) + "</button></th>";
+      return "<th" + attrs + sorted + '><button type="button" data-sort="' + c.k + '">' + esc(lbl) + "</button></th>";
     }).join("") + "</tr>";
 
     var groupedNow = lbGrouped();
@@ -2365,19 +2396,19 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         var cont = i === 0 && start > 0 && rows[start - 1].ei === r.ei;
         var cnt = 0; rows.forEach(function (x) { if (x.ei === r.ei) cnt++; });
         headRow = '<tr class="ev-group"><th scope="rowgroup" colspan="' + ncols + '"><span class="ev-group-name">' + esc(evName(r.ei)) +
+          (isCalcApsEi(r.ei) ? " " + calcApsPill("Calculated APS") : "") +
           (cont ? ' <span class="ev-group-cont">(continued)</span>' : "") + '</span><span class="ev-group-count">' + cnt + " row" + (cnt === 1 ? "" : "s") + "</span></th></tr>";
       }
       lastEi = r.ei;
-      // Rank column: published APS rank when known (gold/silver/bronze for 1–3), otherwise position in this list
-      // (within the event's own list when rows are grouped by event).
+      var rowCalc = isCalcApsEi(r.ei);
       var rk = r.saRank != null ? rankBadge(r.saRank)
-        : groupedNow ? '<span class="rk plain unranked" title="No published APS rank — position in this event\'s list">#' + r.evPos + "</span>"
-        : '<span class="rk plain unranked" title="No published APS rank — position in this list">#' + (start + i + 1) + "</span>";
+        : groupedNow ? '<span class="rk plain unranked" title="No APS rank yet (fewer than 3 eligible 2026 scores) — position in this event\'s list">#' + r.evPos + "</span>"
+        : '<span class="rk plain unranked" title="No APS rank yet (fewer than 3 eligible 2026 scores) — position in this list">#' + (start + i + 1) + "</span>";
       return headRow + '<tr><td class="pos">' + rk + '</td>' +
         '<td class="l name">' + w2StarBtnHtml(state.sport, r.name, false) + '<button type="button" class="name-btn" data-ni="' + r.ni + '" data-ei="' + r.ei + '">' + esc(r.name) + "</button>" + profileCatBadges(r.ni, r.ei) +
         (single ? "" : '<div class="only-sm-pill">' + evPill(r.ei) + "</div>") + "</td>" +
         (single ? "" : '<td class="l hide-sm">' + evPill(r.ei) + "</td>") +
-        '<td class="num">' + fmt1(r.saAps) + "</td>" +
+        '<td class="num">' + fmt1(r.saAps) + (rowCalc && r.saAps != null ? calcApsPill("Calc") : "") + "</td>" +
         '<td class="strong">' + fmtN(r.best) + "</td><td>" + fmt1(r.avg) + "</td>" +
         '<td class="hide-sm">' + fmt1(r.domAps) + '</td><td class="hide-sm">' + r.n + "</td></tr>";
     }).join("");
@@ -2400,6 +2431,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     $("lb-pager").hidden = rows.length === 0;
     $("sort-sm").value = state.sort + ":" + state.dir;
     renderStateSearchHint();
+    w2RenderApsWindowBar();
   }
   function renderCrossDisciplineHits(hostId, anchorId, rawQ) {
     var host = $(hostId);
@@ -2759,10 +2791,13 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       (scope === "all" ? '<span class="scope-note">' + esc(STATE_NOTE) + "</span>" : '<span class="scope-note">Showing Endorsed (Tier 1/2) scores. Switch to All Events to include ' + stAllCount + " state-sanctioned score" + (stAllCount === 1 ? "" : "s") + ".</span>") +
       "</div>" : "";
 
+    var profCalc = isCalcApsCode(code);
+    var apsKpiLbl = profCalc ? "Calculated APS" : "Published APS";
+    var apsRankLbl = profCalc ? "Calculated APS rank" : "APS rank";
     var kpis;
     if (p) {
-      kpis = pk("Published APS", p.saAps == null ? "—" : p.saAps.toFixed(1)) +
-        pk("APS rank", r == null ? "Not ranked" : "#" + r) +
+      kpis = pk(apsKpiLbl, p.saAps == null ? "—" : p.saAps.toFixed(1)) +
+        pk(apsRankLbl, r == null ? "Not ranked" : "#" + r) +
         pk("Personal best", p.best) +
         pk("Domestic avg", p.avg.toFixed(1)) +
         pk("Top-3 avg", p.domAps == null ? "—" : p.domAps.toFixed(1)) +
@@ -2772,7 +2807,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       var best = vs.length ? Math.max.apply(null, vs) : null;
       var avg = vs.length ? vs.reduce(function (a, b) { return a + b; }, 0) / vs.length : null;
       var sm = {}; stRows.forEach(function (e) { sm[e.date + e.name] = 1; });
-      kpis = pk("Published APS", "—") + pk("APS rank", "Not ranked") +
+      kpis = pk(apsKpiLbl, "—") + pk(apsRankLbl, "Not ranked") +
         pk("Best (state)", best == null ? "—" : best) + pk("Avg (state)", avg == null ? "—" : avg.toFixed(1)) +
         pk("State scores", vs.length) + pk("State meets", Object.keys(sm).length);
     }
@@ -4344,7 +4379,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           var place = me ? me.rank : null;
           return "<tr><td class=\"l\">" + esc(fmtDate(COMPS[e.ci].date)) + '</td><td class="l"><button type="button" class="name-btn" data-comp="' + e.ci + '" data-ei="' + e.ei + '">' + esc(COMPS[e.ci].name) + "</button>" + catTxt + "</td>" +
             (showSrc ? '<td class="l">' + endorsedBadge() + "</td>" : "") +
-            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + (_isApsCnt ? '<span class="tag-aps" title="One of the 3 counting scores in published APS">APS COUNTING</span>' : "") + (a ? pfTags(a) : "") + "</td></tr>";
+            '<td class="pos">' + (place == null ? "—" : rankBadge(place)) + "</td><td>" + field.length + '</td><td class="strong">' + e.v + (_isApsCnt ? (isCalcApsCode(code) ? '<span class="tag-aps calc" title="' + esc(CALC_APS_TIP) + '">CALC APS COUNTING</span>' : '<span class="tag-aps" title="One of the 3 counting scores in published APS">APS COUNTING</span>') : "") + (a ? pfTags(a) : "") + "</td></tr>";
         }
         var fld = SL.entries.filter(function (x) { return x.ci === row.sci && x.code === row.code; }).map(function (x) { return x.v; }).sort(function (a, b) { return b - a; });
         var pl = fld.indexOf(row.v) + 1;
@@ -4648,7 +4683,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           var srTxt = ev.sr ? (esc(ev.sr.state) + " #" + ev.sr.rank + "/" + (ev.sr.of || ev.sr.total)) : "—";
           return '<tr class="v2-click' + (isAct ? " v2-active" : "") + '" data-v2-code="' + esc(ev.code) + '" data-v2-ei="' + (ev.ei == null ? "" : ev.ei) + '">' +
             '<td class="l"><strong>' + esc(ev.name) + "</strong>" + (isSig ? '<span class="sig-badge">★ Signature</span>' : "") + "</td>" +
-            "<td>" + (ev.saRank != null ? "<strong>#" + ev.saRank + "</strong>" : "—") + "</td>" +
+            "<td>" + (ev.saRank != null ? ("<strong>#" + ev.saRank + "</strong>" + (isCalcApsCode(ev.code) ? calcApsPill("Calc") : "")) : "—") + "</td>" +
             "<td>" + srTxt + "</td>" +
             "<td><strong>" + pfFmt(ev.best) + "</strong></td>" +
             "<td>" + pfF1(ev.avg) + "</td>" +
@@ -4930,7 +4965,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var avgV = p ? p.avg : (rs.length ? pfMean(rs.map(function (r) { return r.v; })) : null);
 
     var tiles = [
-      { k: "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ("Published APS " + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
+      { k: isCalcApsCode(code) ? "CALCULATED APS RANK" : "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ((isCalcApsCode(code) ? "Calculated APS " : "Published APS ") + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
       { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : (shooterHomeState(ni) ? (shooterHomeState(ni) + " · no Endorsed rank for this event") : "Home state unrecorded"), hi: false },
       { k: "PERSONAL BEST", v: pfFmt(bestV), s: "Recorded qualification PB", hi: false },
       { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : v2Starts(p ? p.n : rs.length, "endorsed"), hi: false }
@@ -5172,10 +5207,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var bar = $("aps-window-bar");
     if (!bar) return;
     var upd = (CUR && CUR.meta && (CUR.meta.sourceUpdatedLabel || CUR.meta.updatedLabel)) || "";
-    bar.innerHTML =
-      '<span class="aps-pill">APS Window</span>' +
-      '<span><strong>' + esc(w2ApsWindowLabel()) + '</strong> · 3-score minimum (average of best 3 eligible Endorsed qualification scores)</span>' +
-      (upd ? '<span style="margin-left:auto;color:#4a5d53">Updated <strong>' + esc(upd) + '</strong></span>' : "");
+    var isCalcEv = state.ev !== "all" && isCalcApsCode(state.ev);
+    var hasCalcDisc = !!(CUR && CUR.meta && CUR.meta.calculatedApsEvents && CUR.meta.calculatedApsEvents.length);
+    if (isCalcEv) {
+      bar.innerHTML =
+        '<span class="aps-pill calc" title="' + esc(CALC_APS_TIP) + '">Calculated APS</span>' +
+        '<span><strong>' + esc(w2ApsWindowLabel()) + '</strong> · ' + esc(CALC_APS_TIP) + '</span>' +
+        (upd ? '<span style="margin-left:auto;color:#4a5d53">Updated <strong>' + esc(upd) + '</strong></span>' : "");
+    } else {
+      bar.innerHTML =
+        '<span class="aps-pill">APS Window</span>' +
+        '<span><strong>' + esc(w2ApsWindowLabel()) + '</strong> · 3-score minimum (average of best 3 eligible Endorsed qualification scores)' +
+        (hasCalcDisc ? ' · Events not on Shooting Australia\'s published APS tables show <strong title="' + esc(CALC_APS_TIP) + '">Calculated APS</strong>' : '') + '</span>' +
+        (upd ? '<span style="margin-left:auto;color:#4a5d53">Updated <strong>' + esc(upd) + '</strong></span>' : "");
+    }
   }
   function w2ApsCountingRaw(ni, code) {
     var map = CUR && CUR.raw && CUR.raw.apsCounting;
@@ -5221,21 +5266,24 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var bar = $("prof-aps-bar");
     if (!bar) return;
     var winLbl = w2ApsWindowLabel();
+    var isCalc = isCalcApsCode(code);
     var end26 = (endRows || []).filter(function (r) { return r.date >= "2026-01-01" && r.date <= "2026-12-31"; });
     if (match.items.length) {
       bar.hidden = false;
       bar.innerHTML =
-        '<span class="aps-pill">APS Counting</span>' +
-        '<span>Active window <strong>' + esc(winLbl) + '</strong> · Best 3 eligible scores (3-score minimum)' + (p && p.saAps != null ? ' · Published APS <strong>' + p.saAps.toFixed(1) + '</strong>' : '') + '</span>' +
+        '<span class="aps-pill' + (isCalc ? ' calc' : '') + '"' + (isCalc ? ' title="' + esc(CALC_APS_TIP) + '"' : '') + '>' + (isCalc ? 'Calculated APS' : 'APS Counting') + '</span>' +
+        '<span>Active window <strong>' + esc(winLbl) + '</strong> · Best 3 eligible scores (3-score minimum)' + (p && p.saAps != null ? ' · ' + (isCalc ? 'Calculated APS' : 'Published APS') + ' <strong>' + p.saAps.toFixed(1) + '</strong>' : '') + '</span>' +
+        (isCalc ? '<span class="aps-note-calc">' + esc(CALC_APS_TIP) + '</span>' : '') +
         '<div class="aps-counting-chips">' + match.items.map(function (it, idx) {
-          return '<span class="aps-chip' + (it.matched ? '' : ' intl') + '">#' + (idx + 1) + ' <b>' + esc(it.score) + '</b> ' + esc(it.meet || "Eligible meet") + (it.date ? ' · ' + esc(fmtDate(it.date)) : '') + (it.matched ? '' : ' (ext)') + '</span>';
+          return '<span class="aps-chip' + (isCalc ? ' calc' : '') + (it.matched ? '' : ' intl') + '">#' + (idx + 1) + ' <b>' + esc(it.score) + '</b> ' + esc(it.meet || "Eligible meet") + (it.date ? ' · ' + esc(fmtDate(it.date)) : '') + (it.matched ? '' : ' (ext)') + '</span>';
         }).join("") + '</div>';
     } else if (end26.length > 0) {
       bar.hidden = false;
       var rem = Math.max(0, 3 - end26.length);
       bar.innerHTML =
-        '<span class="aps-pill">APS Window</span>' +
-        '<span><strong>' + esc(winLbl) + '</strong> · <strong>' + end26.length + ' of 3</strong> Endorsed domestic scores recorded in 2026' + (rem > 0 ? ' (' + rem + ' more needed for 3-score minimum)' : ' (awaiting published APS update)') + '.</span>';
+        '<span class="aps-pill' + (isCalc ? ' calc' : '') + '"' + (isCalc ? ' title="' + esc(CALC_APS_TIP) + '"' : '') + '>' + (isCalc ? 'Calculated APS' : 'APS Window') + '</span>' +
+        '<span><strong>' + esc(winLbl) + '</strong> · <strong>' + end26.length + ' of 3</strong> Endorsed domestic scores recorded in 2026' + (rem > 0 ? ' (' + rem + ' more needed for 3-score minimum)' : (isCalc ? '' : ' (awaiting published APS update)')) + '.</span>' +
+        (isCalc ? '<span class="aps-note-calc">' + esc(CALC_APS_TIP) + '</span>' : '');
     } else {
       bar.hidden = true;
     }
@@ -5304,10 +5352,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (w2ChartOpts.mps && bm.mps.length) refLines = refLines.concat(bm.mps);
     if (w2ChartOpts.stateTeam && bm.stateTeam.length) refLines = refLines.concat(bm.stateTeam);
 
-    $("prof-chart").innerHTML = w2TrendSvg(rows, avgLine, bestV, showTier, apsMatch, refLines) +
+    $("prof-chart").innerHTML = w2TrendSvg(rows, avgLine, bestV, showTier, apsMatch, refLines, code) +
       (showTier ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
   }
-  function w2TrendSvg(rows, avg, best, showTier, apsMatch, refLines) {
+  function w2TrendSvg(rows, avg, best, showTier, apsMatch, refLines, code) {
     if (!rows.length) return '<p class="empty">No scores recorded for this selection.</p>';
     var W = 600, H = 285, L = 44, R = 14, T = 20, B = showTier ? 66 : 48;
     var dates = rows.map(function (e) { return Date.parse(e.date + "T00:00:00Z"); });
@@ -5367,7 +5415,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         s += '<polygon class="pt-state" points="' + x + "," + (pts[k][1] - rr).toFixed(1) + " " + (pts[k][0] + rr).toFixed(1) + "," + y + " " + x + "," + (pts[k][1] + rr).toFixed(1) + " " + (pts[k][0] - rr).toFixed(1) + "," + y + '" fill="#fff" stroke="#B8860B" stroke-width="2.2"><title>' + label + "</title></polygon>";
       } else {
         if (isCnt) {
-          s += '<circle class="pt-aps-ring" cx="' + x + '" cy="' + y + '" r="8.5" fill="rgba(245,184,0,.22)" stroke="#E0A800" stroke-width="2"/>';
+          var calcChart = isCalcApsCode(code);
+          s += '<circle class="pt-aps-ring" cx="' + x + '" cy="' + y + '" r="8.5" fill="' + (calcChart ? 'rgba(43,130,168,.20)' : 'rgba(245,184,0,.22)') + '" stroke="' + (calcChart ? '#2b82a8' : '#E0A800') + '" stroke-width="2"/>';
         }
         s += '<circle cx="' + x + '" cy="' + y + '" r="' + (isBest ? 6 : 4.5) + '" fill="' + (isBest ? "#F5B800" : "#006B3F") + '" stroke="#fff" stroke-width="1.6"><title>' + label + "</title></circle>";
       }
@@ -5389,7 +5438,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       s += '<text x="' + px.toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="' + anchor + '" font-size="11" fill="#5a6678">' + esc(fmtDate(rows[k].date).replace(/ \d{2}(\d{2})$/, " '$1")) + "</text>";
     });
     if (hasAnyCnt) {
-      s += '<circle cx="' + (L + 6) + '" cy="' + (H - 10) + '" r="4.5" fill="#006B3F" stroke="#E0A800" stroke-width="2"/><text x="' + (L + 16) + '" y="' + (H - 6) + '" font-size="10.5" fill="#5c4300" font-weight="700">Gold halo = APS counting score</text>';
+      var calcLeg = isCalcApsCode(code);
+      s += '<circle cx="' + (L + 6) + '" cy="' + (H - 10) + '" r="4.5" fill="#006B3F" stroke="' + (calcLeg ? '#2b82a8' : '#E0A800') + '" stroke-width="2"/><text x="' + (L + 16) + '" y="' + (H - 6) + '" font-size="10.5" fill="' + (calcLeg ? '#0b4b68' : '#5c4300') + '" font-weight="700">' + (calcLeg ? 'Blue halo = Calculated APS counting score' : 'Gold halo = APS counting score') + '</text>';
     }
     s += "</svg>";
     return s;
@@ -5432,8 +5482,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var ei = EVCODE.indexOf(code);
     if (ei >= 0) {
       var apsList = PROFILES.filter(function (p) { return p.ei === ei && p.saAps != null; }).map(function (p) { return p.saAps; }).sort(function (a, b) { return b - a; });
-      if (apsList.length >= 10) presets.push({ id: "top10", mode: "aps", label: "Top 10 APS (" + apsList[9].toFixed(1) + ")", target: apsList[9] });
-      if (apsList.length >= 3) presets.push({ id: "top3", mode: "aps", label: "Top 3 APS (" + apsList[2].toFixed(1) + ")", target: apsList[2] });
+      var apsPreLbl = isCalcApsCode(code) ? "Calc. APS" : "APS";
+      if (apsList.length >= 10) presets.push({ id: "top10", mode: "aps", label: "Top 10 " + apsPreLbl + " (" + apsList[9].toFixed(1) + ")", target: apsList[9] });
+      if (apsList.length >= 3) presets.push({ id: "top3", mode: "aps", label: "Top 3 " + apsPreLbl + " (" + apsList[2].toFixed(1) + ")", target: apsList[2] });
     }
     // 3. Official MPS
     var mpsArr = (IDX && IDX.mpsBenchmarks && IDX.mpsBenchmarks[disc] && IDX.mpsBenchmarks[disc][code]) || [];
@@ -5467,9 +5518,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         }).join("") + '</div>'
       : '<div class="calc-slots"><span>No 2026 Endorsed scores yet (0/3 toward 3-score APS minimum).</span></div>';
 
+    var calcEv = isCalcApsCode(code);
     return '<div class="mk-card calc-card" id="mk-calc">' +
-      '<div class="section-h sm in-card"><h2>What do I need next match?</h2></div>' +
-      '<p class="mk-sub" style="margin-top:0">Calculate the exact Endorsed qualification score needed at your next competition to reach a Grade, MPS, State Team MQS, or target APS average (3-score minimum).</p>' +
+      '<div class="section-h sm in-card"><h2>What do I need next match?' + (calcEv ? ' ' + calcApsPill("Calculated APS") : '') + '</h2></div>' +
+      '<p class="mk-sub" style="margin-top:0">Calculate the exact Endorsed qualification score needed at your next competition to reach a Grade, MPS, State Team MQS, or target ' + (calcEv ? 'Calculated APS' : 'APS') + ' average (3-score minimum).' + (calcEv ? ' ' + esc(CALC_APS_TIP) : '') + '</p>' +
       (presets.length ? '<div class="calc-presets" id="calc-presets">' + presets.map(function (pr, i) {
         return '<button type="button" class="calc-preset' + (i === 0 ? " on" : "") + '" data-cmode="' + pr.mode + '" data-ctarget="' + pr.target + '" data-clabel="' + esc(pr.label) + '">' + esc(pr.label) + '</button>';
       }).join("") + '</div>' : '') +
@@ -5884,7 +5936,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         '</div>' +
         '<div class="prof-grid">' +
           '<div class="panel-card table-card"><div class="section-h sm in-card"><h2>Side-by-side KPIs</h2></div><div class="tbl-wrap"><table class="cmp-kpi-tbl"><thead><tr><th class="metric">Metric</th><th>' + esc(NAMES[niA]) + '</th><th>' + esc(NAMES[niB]) + '</th></tr></thead><tbody>' +
-            cmpRow("Published APS", pA.saAps, pB.saAps, function (v) { return v.toFixed(1); }, false) +
+            cmpRow(isCalcApsCode(code) ? "Calculated APS" : "Published APS", pA.saAps, pB.saAps, function (v) { return v.toFixed(1); }, false) +
             cmpRow("APS Rank", pA.saRank, pB.saRank, function (v) { return "#" + v; }, true) +
             cmpRow("Personal Best", pA.best, pB.best, function (v) { return String(v); }, false) +
             cmpRow("Top-3 Avg", pA.domAps, pB.domAps, function (v) { return v.toFixed(1); }, false) +
