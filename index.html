@@ -1747,6 +1747,44 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Aussie Target Shooters","url":"https://aussietargetshooters.com.au/","description":"Australian domestic ISSF & Para target shooting results across Pistol, Rifle and Shotgun.","potentialAction":{"@type":"SearchAction","target":"https://aussietargetshooters.com.au/#rankings?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="51086f7a-3179-47ed-9308-367e145883e0" data-domains="aussietargetshooters.com.au,www.aussietargetshooters.com.au"></script>
+<script>
+/* Hash-route analytics: the analytics script records the initial page view itself.
+   Programmatic tab switches use history.pushState/replaceState (no hashchange), so
+   those are wrapped too. Views are de-duplicated by the last recorded URL, and any
+   hash rewrite during initial startup is folded into the initial page view. */
+(function () {
+  function currentUrl() { return location.pathname + (location.hash || ""); }
+  var lastUrl = currentUrl();
+  var booted = document.readyState === "complete";
+  function onRouteChange() {
+    var url = currentUrl();
+    if (url === lastUrl) return;
+    lastUrl = url;
+    if (!booted) return;
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(function (props) { return Object.assign({}, props, { url: url }); });
+      }
+    } catch (e) {}
+  }
+  window.addEventListener("load", function () {
+    booted = true;
+    lastUrl = currentUrl();
+  });
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("popstate", onRouteChange);
+  ["pushState", "replaceState"].forEach(function (name) {
+    var orig = history[name];
+    if (typeof orig !== "function") return;
+    history[name] = function () {
+      var ret = orig.apply(this, arguments);
+      try { onRouteChange(); } catch (e) {}
+      return ret;
+    };
+  });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#app-main">Skip to results</a>
@@ -2529,8 +2567,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   </div>
 </div>
 
-<script src="data-index.js?v=29fbcfeba4"></script>
-<script src="data-pistol.js?v=a090b4d263"></script>
+<script src="data-index.js?v=583fe0bc38"></script>
+<script src="data-pistol.js?v=d54c490e1d"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
