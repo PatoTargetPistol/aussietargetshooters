@@ -1934,7 +1934,15 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
                   <option value="all">All published states</option>
                   <option value="VIC">VIC</option>
                   <option value="QLD">QLD</option>
+                  <option value="WA">WA</option>
                 </select>
+              </div>
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Category</span>
+                <div class="hr-pills" id="hr-r-cat" role="group" aria-label="Filter records by category">
+                  <button type="button" data-rcat="all" aria-pressed="true">All</button>
+                  <button type="button" data-rcat="junior" aria-pressed="false">Junior &amp; Sub Junior</button>
+                </div>
               </div>
               <div class="hr-fgroup hr-fsearch">
                 <label class="hr-flabel" for="hr-r-q">Search records</label>
@@ -1998,8 +2006,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=936918057d"></script>
-<script src="data-pistol.js?v=66be3b50a4"></script>
+<script src="data-index.js?v=690a8cfc62"></script>
+<script src="data-pistol.js?v=734bceaa5b"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2330,6 +2338,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         if (hrState.rDisc !== "all") qs.push("disc=" + encodeURIComponent(hrState.rDisc));
         if (hrState.rLevel !== "all") qs.push("level=" + encodeURIComponent(hrState.rLevel));
         if (hrState.rState !== "all") qs.push("st=" + encodeURIComponent(hrState.rState));
+        if (hrState.rCat && hrState.rCat !== "all") qs.push("rcat=" + encodeURIComponent(hrState.rCat));
         if (hrState.rQ && hrState.rQ.trim()) qs.push("q=" + encodeURIComponent(hrState.rQ.trim()));
       } else {
         if (hrState.hDisc !== "all") qs.push("disc=" + encodeURIComponent(hrState.hDisc));
@@ -3890,6 +3899,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           hrState.rDisc = params.disc || "all";
           hrState.rLevel = params.level || "all";
           hrState.rState = params.st || "all";
+          hrState.rCat = params.rcat || "all";
           hrState.rQ = params.q || "";
         } else {
           hrState.hDisc = params.disc || "all";
@@ -6396,6 +6406,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     rDisc: "all",
     rLevel: "all",
     rState: "all",
+    rCat: "all",
     rQ: ""
   };
 
@@ -6515,7 +6526,22 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     document.querySelectorAll("#hr-r-disc button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rdisc === hrState.rDisc)); });
     document.querySelectorAll("#hr-r-level button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rlevel === hrState.rLevel)); });
     if ($("hr-r-state-wrap")) $("hr-r-state-wrap").hidden = hrState.rLevel === "national";
-    if ($("hr-r-state")) $("hr-r-state").value = hrState.rState;
+    if ($("hr-r-state")) {
+      var sel = $("hr-r-state");
+      var states = {};
+      ((window.ATS_HONOURS && window.ATS_HONOURS.records) || []).forEach(function (r) { if (r.state) states[r.state] = 1; });
+      Object.keys(states).sort().forEach(function (st) {
+        if (!Array.prototype.some.call(sel.options, function (o) { return o.value === st; })) {
+          var opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          sel.appendChild(opt);
+        }
+      });
+      sel.value = hrState.rState;
+      if (sel.value !== hrState.rState) { hrState.rState = "all"; sel.value = "all"; }
+    }
+    document.querySelectorAll("#hr-r-cat button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rcat === hrState.rCat)); });
     if ($("hr-r-q") && $("hr-r-q").value !== hrState.rQ) $("hr-r-q").value = hrState.rQ;
   }
 
@@ -6616,6 +6642,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (hrState.rDisc !== "all" && r.discipline !== hrState.rDisc) return false;
       if (hrState.rLevel !== "all" && r.scope !== hrState.rLevel) return false;
       if (hrState.rLevel !== "national" && hrState.rState !== "all" && r.state !== hrState.rState) return false;
+      if (hrState.rCat === "junior" && !/junior/i.test(r.category || "")) return false;
       if (q) {
         var hay = normSearch([r.holder, r.event, r.category, r.recordType, r.body, r.state || "", r.venue, r.dateSet, r.score].join(" "));
         if (hay.indexOf(q) < 0) return false;
@@ -6723,6 +6750,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if ($("hr-r-state")) {
       $("hr-r-state").addEventListener("change", function () { hrState.rState = this.value; hrRenderView(); setHash(buildViewHash("honours"), false); });
     }
+    document.querySelectorAll("#hr-r-cat button").forEach(function (b) {
+      b.addEventListener("click", function () { hrState.rCat = b.dataset.rcat; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    });
     if ($("hr-r-q")) {
       $("hr-r-q").addEventListener("input", function () { hrState.rQ = this.value; hrRenderView(); setHash(buildViewHash("honours"), false); });
     }
