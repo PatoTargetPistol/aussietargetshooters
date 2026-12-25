@@ -1760,8 +1760,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=7be56d3e81"></script>
-<script src="data-pistol.js?v=8957d37ddb"></script>
+<script src="data-index.js?v=b60083c512"></script>
+<script src="data-pistol.js?v=4d66447170"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -1910,7 +1910,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var names = raw.names || [];
     var comps = (raw.competitions || []).map(function (c, i) { return { i: i, name: c[0], date: c[1], year: c[2], url: "" }; });
     var profiles = (raw.profiles || []).map(function (p) {
-      return { ni: p[0], ei: p[1], saAps: p[2], saRank: p[3], domAps: p[4], avg: p[5], best: p[6], n: p[7], rank: p[8], name: names[p[0]] };
+      return { ni: p[0], ei: p[1], saAps: p[2], saRank: p[3], domAps: p[4], avg: p[5], best: p[6], n: p[7], rank: p[8], name: names[p[0]],
+        // All-sanctioned Personal Best (Endorsed + state-sanctioned qualification), baked at build time.
+        pb: p.length > 9 && p[9] != null ? p[9] : p[6], pbMeet: p.length > 10 ? (p[10] || "") : "", pbDate: p.length > 11 ? (p[11] || "") : "", pbTier: p.length > 12 ? (p[12] || "") : "" };
     });
     var entries = (raw.entries || []).map(function (e) { return { ni: e[0], ei: e[1], ci: e[2], cat: e[3], v: e[4] }; });
     var bp = {}, bs = {}, bc = {}, spMap = {}, yrs = {};
@@ -2798,7 +2800,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (p) {
       kpis = pk(apsKpiLbl, p.saAps == null ? "—" : p.saAps.toFixed(1)) +
         pk(apsRankLbl, r == null ? "Not ranked" : "#" + r) +
-        pk("Personal best", p.best) +
+        pk("Personal best", pbOf(p), pbNote(p)) +
         pk("Domestic avg", p.avg.toFixed(1)) +
         pk("Top-3 avg", p.domAps == null ? "—" : p.domAps.toFixed(1)) +
         pk("Meets shot", Object.keys(meets).length);
@@ -2842,7 +2844,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
     $("prof-chart-h").textContent = codeName(code) + " — score progression" + (showAll && hasSt ? " (All Events)" : "");
     var avgLine = p ? p.avg : null;
-    var bestV = p ? p.best : null;
+    var bestV = p ? pbOf(p) : null;
     var w2ApsMatch = w2MatchCounting(ni, code, endRows);
     w2RenderProfileApsBar(ni, code, p, endRows, w2ApsMatch);
     w2RenderChartWithToggles(ni, code, rows, avgLine, bestV, showAll && hasSt, w2ApsMatch);
@@ -2852,7 +2854,29 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     pfRenderFeatures(ni, code);
     v2RenderBottomExtras(ni, code, scope);
   }
-  function pk(l, v) { return '<div class="pk"><span class="l">' + esc(l) + '</span><span class="v">' + esc(v) + "</span></div>"; }
+  // Personal Best = all sanctioned qualification shoots where the build baked it (pbScope), else Endorsed best.
+  function pbAllScope() { return !!(CUR && CUR.raw && CUR.raw.pbScope === "all-sanctioned"); }
+  function pbOf(p) { return p ? (p.pb != null ? p.pb : p.best) : null; }
+  function pbNote(p) {
+    if (!p || !pbAllScope()) return "";
+    var bits = [];
+    if (p.pbMeet) bits.push(p.pbMeet);
+    if (p.pbDate && /^\d{4}-\d{2}-\d{2}/.test(p.pbDate)) bits.push(fmtDate(p.pbDate));
+    var src = p.pbTier === "state" ? "state-sanctioned" : (p.pbTier === "endorsed" ? "Endorsed" : "");
+    return "All sanctioned qualification shoots" + (bits.length ? " · " + bits.join(", ") : "") + (src ? " (" + src + ")" : "");
+  }
+  function pbShort(p) {
+    if (!p || !pbAllScope()) return "Recorded qualification PB";
+    var bits = [];
+    if (p.pbMeet) bits.push(p.pbMeet);
+    if (p.pbDate && /^\d{4}-\d{2}-\d{2}/.test(p.pbDate)) bits.push(fmtDate(p.pbDate));
+    // Card tile is narrow: keep the sublabel short (full meet name is in the KPI tooltip).
+    var dt = (p.pbDate && /^\d{4}-\d{2}-\d{2}/.test(p.pbDate)) ? fmtDate(p.pbDate) : "";
+    var src = p.pbTier === "state" ? "State-sanctioned" : (p.pbTier === "endorsed" ? "Endorsed" : "");
+    var shortBits = [src, dt].filter(Boolean);
+    return shortBits.length ? shortBits.join(" · ") : "All sanctioned qualification shoots";
+  }
+  function pk(l, v, title) { return '<div class="pk"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="l">' + esc(l) + '</span><span class="v">' + esc(v) + "</span></div>"; }
 
   function trend(es, p) {
     if (!es.length) return "";
@@ -3013,7 +3037,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (showTier) s += poly(stPts, "#C9960A").replace('stroke-width="2.2"', 'stroke-width="2.2" stroke-dasharray="6 4"');
     else s += poly(stPts, "#006B3F");
     rows.forEach(function (e, k) {
-      var isBest = best != null && e.v === best && e.tier !== "state";
+      var isBest = best != null && e.v === best && (e.tier !== "state" || pbAllScope());
       var x = pts[k][0].toFixed(1), y = pts[k][1].toFixed(1);
       var label = esc(e.name) + " · " + esc(e.tier === "state" ? fmtStateDate(e) : fmtDate(e.date)) + " · " + e.v + (e.tier === "state" ? " · State" + (e.state ? " · " + esc(e.state) : "") : " · Endorsed") + (isBest ? " (personal best)" : "");
       if (e.tier === "state" && showTier) {
@@ -4646,7 +4670,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         var rs = pfRows(ni, item.code).filter(function (r) { return scope === "all" ? true : r.tier === "endorsed"; });
         var p = item.prof;
         var vs = rs.map(function (r) { return r.v; });
-        var best = p && scope !== "all" ? p.best : (vs.length ? Math.max.apply(null, vs) : (p ? p.best : null));
+        var best = p && scope !== "all" ? pbOf(p) : (vs.length ? Math.max.apply(null, vs.concat(pbAllScope() && p && pbOf(p) != null ? [pbOf(p)] : [])) : (p ? pbOf(p) : null));
         var avg = p && scope !== "all" ? p.avg : (vs.length ? pfMean(vs) : (p ? p.avg : null));
         var meetsMap = {};
         rs.forEach(function (r) { meetsMap[r.date + "|" + r.comp] = 1; });
@@ -4961,13 +4985,13 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var sr = stateRankOf(ni, code);
     var grade = v2LatestGrade(ni, code);
     var rs = pfRows(ni, code).filter(function (r) { return r.tier === "endorsed"; });
-    var bestV = p ? p.best : (rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null);
+    var bestV = p ? pbOf(p) : (rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null);
     var avgV = p ? p.avg : (rs.length ? pfMean(rs.map(function (r) { return r.v; })) : null);
 
     var tiles = [
       { k: isCalcApsCode(code) ? "CALCULATED APS RANK" : "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ((isCalcApsCode(code) ? "Calculated APS " : "Published APS ") + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
       { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : (shooterHomeState(ni) ? (shooterHomeState(ni) + " · no Endorsed rank for this event") : "Home state unrecorded"), hi: false },
-      { k: "PERSONAL BEST", v: pfFmt(bestV), s: "Recorded qualification PB", hi: false },
+      { k: "PERSONAL BEST", v: pfFmt(bestV), s: pbShort(p), hi: false },
       { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : v2Starts(p ? p.n : rs.length, "endorsed"), hi: false }
     ];
 
@@ -5404,7 +5428,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var cntMap = (apsMatch && apsMatch.byEntryIdx) || {};
     var hasAnyCnt = false;
     rows.forEach(function (e, k) {
-      var isBest = best != null && e.v === best && e.tier !== "state";
+      var isBest = best != null && e.v === best && (e.tier !== "state" || pbAllScope());
       var isCnt = e.tier !== "state" && e.e && !!cntMap[ENTRIES.indexOf(e.e)];
       if (isCnt) hasAnyCnt = true;
       var x = pts[k][0].toFixed(1), y = pts[k][1].toFixed(1);
@@ -5938,7 +5962,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           '<div class="panel-card table-card"><div class="section-h sm in-card"><h2>Side-by-side KPIs</h2></div><div class="tbl-wrap"><table class="cmp-kpi-tbl"><thead><tr><th class="metric">Metric</th><th>' + esc(NAMES[niA]) + '</th><th>' + esc(NAMES[niB]) + '</th></tr></thead><tbody>' +
             cmpRow(isCalcApsCode(code) ? "Calculated APS" : "Published APS", pA.saAps, pB.saAps, function (v) { return v.toFixed(1); }, false) +
             cmpRow("APS Rank", pA.saRank, pB.saRank, function (v) { return "#" + v; }, true) +
-            cmpRow("Personal Best", pA.best, pB.best, function (v) { return String(v); }, false) +
+            cmpRow("Personal Best", pbOf(pA), pbOf(pB), function (v) { return String(v); }, false) +
             cmpRow("Top-3 Avg", pA.domAps, pB.domAps, function (v) { return v.toFixed(1); }, false) +
             cmpRow("2026 Season Avg", s26A, s26B, function (v) { return v.toFixed(1); }, false) +
             '<tr><td class="metric">Official Grade</td><td>' + esc(ogA && ogA.grade ? ogA.grade + " Grade" : "—") + '</td><td>' + esc(ogB && ogB.grade ? ogB.grade + " Grade" : "—") + '</td></tr>' +
