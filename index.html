@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)</title>
-<meta name="description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,293 shooters, 9,681 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<title>Aussie Target Shooters — Australian ISSF &amp; Para Results</title>
+<meta name="description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
 <meta name="theme-color" content="#004D2C">
 <link rel="canonical" href="https://aussietargetshooters.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aussie Target Shooters">
 <meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta property="og:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,293 shooters, 9,681 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta property="og:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
 <meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta name="twitter:description" content="Explore Australian domestic ISSF &amp; Para target shooting results across Pistol, Rifle and Shotgun: 1,293 shooters, 9,681 scores from 93 meets. Search shooters, compare APS rankings, browse 2027 entry forms and selection criteria.">
+<meta name="twitter:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
 <meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -1275,6 +1275,43 @@ table.hr-rec-tbl tr:hover td{background:#F8FBF9}
   .hr-prof-sections{grid-template-columns:1fr}
 }
 
+/* === Deep QA Sprint Fixes (BUG-02, BUG-15, BUG-17) === */
+.topbar .wrap { max-width: 1320px; padding: 0 18px; }
+.topbar-inner { gap: 10px; }
+.topbar-brand { flex: none; white-space: nowrap; font-size: .9rem; }
+.mainnav { gap: 3px; flex-wrap: nowrap; min-width: 0; }
+.mainnav button { padding: 14px 6px; font-size: .73rem; letter-spacing: .015em; gap: 4px; }
+.mainnav .dot { width: 8px; height: 8px; }
+@media (max-width: 1180px) {
+  .topbar-brand { font-size: .84rem; gap: 7px; }
+  .topbar-logo { width: 26px; height: 26px; }
+  .mainnav { gap: 2px; }
+  .mainnav button { padding: 12px 4px; font-size: .68rem; letter-spacing: 0; }
+  .mainnav .dot { display: none; }
+}
+@media (max-width: 900px) {
+  .mainnav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+.hero-kicker { color: #FFE047 !important; }
+.frame, .content, .view, #hs-all, #hs-single { max-width: 100%; min-width: 0; }
+.panel-card.table-card { min-width: 0; max-width: 100%; overflow-x: auto !important; }
+#view-highscores table.rank-tbl.hs-tbl { min-width: 0; }
+@media (max-width: 920px) { #view-highscores .panel-card.table-card { overflow-x: auto !important; -webkit-overflow-scrolling: touch; } }
+.tbl-wrap { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 720px) {
+  .star-btn { width: 38px; height: 38px; min-width: 38px; min-height: 38px; font-size: 17px; }
+  .pin-home-btn, .watch-open-btn, .wip-dismiss { min-height: 38px; padding: 8px 12px; }
+  table.rank-tbl th button, table.rank-tbl th.sort { min-height: 36px; }
+}
+
+@media (max-width: 920px) {
+  #view-highscores .panel-card.table-card, #view-highscores .tbl-wrap { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  #view-highscores table.hs-tbl { width: 100% !important; min-width: 0 !important; table-layout: auto !important; }
+  #view-highscores table.hs-tbl th, #view-highscores table.hs-tbl td { padding: 8px 5px !important; font-size: .78rem !important; white-space: normal !important; }
+  #view-highscores table.hs-tbl td.hs-compcell { min-width: 0 !important; }
+}
+html, body, .frame { overflow-x: clip; }
+
 
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -1397,6 +1434,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 .v2-card,.v2-honours,.v2-blurb,.v2-grid-2,.v2-grid-2 > *{min-width:0;max-width:100%}
 .v2-tbl-wrap{max-width:100%;overflow-x:auto}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Aussie Target Shooters","url":"https://aussietargetshooters.com.au/","description":"Australian domestic ISSF & Para target shooting results across Pistol, Rifle and Shotgun.","potentialAction":{"@type":"SearchAction","target":"https://aussietargetshooters.com.au/#rankings?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
 </head>
 <body>
 <a class="skip" href="#app-main">Skip to results</a>
@@ -1623,10 +1663,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           <div class="section-h"><h2 id="hs-all-h">All events — current high scores</h2><p id="hs-all-sub">One row per event. Season columns show the highest score recorded in each season.</p></div>
           <div class="panel-card table-card">
             <div class="tbl-wrap">
-              <table class="rank-tbl hs-tbl" aria-label="High scores by pistol event">
+              <div class="tbl-wrap"><table class="rank-tbl hs-tbl" aria-label="High scores by pistol event">
                 <thead id="hs-head"></thead>
                 <tbody id="hs-body"></tbody>
-              </table>
+              </table></div>
             </div>
           </div>
         </div>
@@ -1636,10 +1676,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
           <div class="podium hs-podium" id="hs-podium"></div>
           <div class="panel-card table-card hs-single-card">
             <div class="tbl-wrap">
-              <table class="rank-tbl hs-tbl hs-single-tbl" aria-label="Highest single-match scores">
+              <div class="tbl-wrap"><table class="rank-tbl hs-tbl hs-single-tbl" aria-label="Highest single-match scores">
                 <thead><tr><th class="pos">Rank</th><th>Score</th><th class="l">Shooter</th><th class="l">Competition</th><th class="l hide-sm">Date</th><th class="l hide-sm">Category</th></tr></thead>
                 <tbody id="hs-single-body"></tbody>
-              </table>
+              </table></div>
               <p class="empty" id="hs-single-empty" hidden>No scores recorded for this selection.</p>
             </div>
           </div>
@@ -2006,8 +2046,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=690a8cfc62"></script>
-<script src="data-pistol.js?v=734bceaa5b"></script>
+<script src="data-index.js?v=c4ffed980a"></script>
+<script src="data-pistol.js?v=350942ea11"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2369,19 +2409,19 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var sl = sportLabel(), sLo = sl.toLowerCase();
     var m = CUR.meta;
     var HERO = {
-      overview: ["Australian domestic ISSF &amp; Para " + sLo, sl + " Overview", ""],
+      overview: ["Australian domestic ISSF & Para " + sLo, sl + " Overview", ""],
       rankings: ["Domestic " + sLo + " rankings", sl + " Rankings", ""],
       highscores: ["Domestic " + sLo + " high scores", sl + " High Scores", ""],
       upcoming: ["2027 Shooting Australia Endorsed Series", "2027 " + sl + " Events", "Confirmed 2027 domestic endorsed " + sLo + " events, host entry forms & qualifying pathways."],
       criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic/Paralympic pathways — Shooting Australia policies only."],
-      competitions: [sl + " events &amp; results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
+      competitions: [sl + " events & results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
       athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
       compare: ["Side-by-side comparison", sl + " Compare Shooters", "Compare any two " + sLo + " shooters side-by-side — KPIs, overlaid progression chart, and shared-meet record."],
-      honours: ["Australian shooting history", "Honours &amp; Records", "Olympic, Paralympic &amp; Commonwealth Games representatives alongside verified Australian National and State ISSF records."],
+      honours: ["Australian shooting history", "Honours & Records", "Olympic, Paralympic & Commonwealth Games representatives alongside verified Australian National and State ISSF records."],
       grades: ["Official grading systems", "Official Grade Tables", "Published national ISSF grading tables for Pistol, Rifle and Shotgun in Australia."]
     };
     var h = HERO[state.view] || HERO.rankings;
-    $("hero-kicker").innerHTML = h[0];
+    $("hero-kicker").textContent = h[0];
     $("hero-title").textContent = h[1];
     var sub = h[2];
     if (CUR.status === "syncing" && state.view !== "upcoming" && state.view !== "criteria") {
@@ -3549,9 +3589,12 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   /* ---------- views & events ---------- */
   var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "honours", "profile", "grades", "syncing"];
+  var sportSwitchSeq = 0;
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
+    var reqId = ++sportSwitchSeq;
     ensureSportLoaded(sp).then(function () {
+      if (reqId !== sportSwitchSeq) return;
       state.ev = "all"; state.cat = "all"; state.year = "all"; state.st = "all"; state.q = ""; state.ranked = false; state.page = 1;
       state.aq = ""; state.ast = "all"; state.athShown = ATH_PAGE; discOpen = false;
       state.comp = null; state.compEv = null; state.compCat = "all";
@@ -3848,6 +3891,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       openShooter(ni, null);
     });
   }
+  function safeDecode(s) {
+    try { return decodeURIComponent(s); } catch (_) { return s; }
+  }
   function fromHash() {
     var rawH = (location.hash || "").replace(/^#/, "");
     if (!rawH) {
@@ -3861,7 +3907,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (qStr) {
       qStr.split("&").forEach(function (kv) {
         var eq = kv.indexOf("=");
-        if (eq > 0) params[decodeURIComponent(kv.slice(0, eq))] = decodeURIComponent(kv.slice(eq + 1));
+        if (eq > 0) params[safeDecode(kv.slice(0, eq))] = safeDecode(kv.slice(eq + 1));
       });
     }
     var parts = h.split("/");
@@ -3884,7 +3930,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if ($("ast-sel")) $("ast-sel").value = state.ast;
 
       if (h.indexOf("shooter=") === 0) {
-        var rawName = decodeURIComponent(h.slice(8));
+        var rawName = safeDecode(h.slice(8));
         openShooterByName(explicitSport, rawName);
       } else if (h === "improved") {
         w2LbMode = "improved";
@@ -5248,6 +5294,27 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     ctx.font = "600 26px Manrope, sans-serif";
     ctx.fillText(subParts.join(" · ").slice(0, 56), 240, 322);
 
+    // Honours & Record Holder pills on PNG card
+    var hrCard = hrProfileData(ni);
+    if (hrCard && hrCard.badges && hrCard.badges.length) {
+      var bx = 240, by = 338;
+      ctx.font = "800 17px Manrope, sans-serif";
+      hrCard.badges.slice(0, 4).forEach(function (b) {
+        var bw = Math.min(240, ctx.measureText(b).width + 26);
+        if (bx + bw > W - 76) return;
+        ctx.fillStyle = "rgba(245,184,0,0.22)";
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, 32, 16);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(245,184,0,0.7)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#FFE047";
+        ctx.fillText(b, bx + 13, by + 22);
+        bx += bw + 10;
+      });
+    }
+
     // Event banner
     ctx.fillStyle = "rgba(245,184,0,0.16)";
     ctx.beginPath();
@@ -5260,19 +5327,24 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     ctx.font = "800 32px Manrope, sans-serif";
     ctx.fillText(codeFullName(code), 108, 435);
 
-    // Gather stats
+    // Gather stats (with state-sanctioned fallback for state-only profiles)
     var p = pfProfileOf(ni, code);
     var sr = stateRankOf(ni, code);
     var grade = v2LatestGrade(ni, code);
-    var rs = pfRows(ni, code).filter(function (r) { return r.tier === "endorsed"; });
-    var bestV = p ? pbOf(p) : (rs.length ? Math.max.apply(null, rs.map(function (r) { return r.v; })) : null);
-    var avgV = p ? p.avg : (rs.length ? pfMean(rs.map(function (r) { return r.v; })) : null);
+    var allCodeRows = pfRows(ni, code);
+    var rs = allCodeRows.filter(function (r) { return r.tier === "endorsed"; });
+    var isStOnlyCard = !p && !rs.length && allCodeRows.length > 0;
+    var srcRows = isStOnlyCard ? allCodeRows : rs;
+    var bestV = p ? pbOf(p) : (srcRows.length ? Math.max.apply(null, srcRows.map(function (r) { return r.v; })) : null);
+    var avgV = p ? p.avg : (srcRows.length ? pfMean(srcRows.map(function (r) { return r.v; })) : null);
+    var pbSub = p ? pbShort(p) : (isStOnlyCard ? "State-sanctioned qualification PB" : "Recorded qualification PB");
+    var avgSub = grade ? ("Domestic avg " + pfF1(avgV)) : (isStOnlyCard ? v2Starts(srcRows.length, "state") : v2Starts(p ? p.n : rs.length, "endorsed"));
 
     var tiles = [
-      { k: isCalcApsCode(code) ? "CALCULATED APS RANK" : "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ((isCalcApsCode(code) ? "Calculated APS " : "Published APS ") + p.saAps.toFixed(1)) : "Endorsed Tier 1/2", hi: true },
-      { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : "—", s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : (shooterHomeState(ni) ? (shooterHomeState(ni) + " · no Endorsed rank for this event") : "Home state unrecorded"), hi: false },
-      { k: "PERSONAL BEST", v: pfFmt(bestV), s: pbShort(p), hi: false },
-      { k: grade ? "OFFICIAL GRADE" : "DOMESTIC AVERAGE", v: grade ? grade : pfF1(avgV), s: grade ? ("Domestic avg " + pfF1(avgV)) : v2Starts(p ? p.n : rs.length, "endorsed"), hi: false }
+      { k: isCalcApsCode(code) ? "CALCULATED APS RANK" : "AUSTRALIAN APS RANK", v: (p && p.saRank != null) ? ("#" + p.saRank) : "Unranked", s: (p && p.saAps != null) ? ((isCalcApsCode(code) ? "Calculated APS " : "Published APS ") + p.saAps.toFixed(1)) : (isStOnlyCard ? "State-sanctioned profile" : "Endorsed Tier 1/2"), hi: true },
+      { k: "STATE RANK", v: sr ? (sr.state + " #" + sr.rank) : (st ? st : "—"), s: sr ? ("of " + (sr.of || sr.total) + " ranked in " + sr.state) : (st ? (st + " · no Endorsed rank for this event") : "Home state unrecorded"), hi: false },
+      { k: "PERSONAL BEST", v: pfFmt(bestV), s: pbSub, hi: false },
+      { k: grade ? "OFFICIAL GRADE" : (isStOnlyCard ? "STATE AVERAGE" : "DOMESTIC AVERAGE"), v: grade ? grade : pfF1(avgV), s: avgSub, hi: false }
     ];
 
     // Draw 2x2 stat cards
@@ -5303,19 +5375,22 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     });
 
     // Qualification honours strip on card
-    var allEnd = pfRows(ni, null).filter(function (r) { return r.tier === "endorsed"; });
+    var allRowsCard = pfRows(ni, null);
+    var allEnd = allRowsCard.filter(function (r) { return r.tier === "endorsed"; });
+    var stripRows = allEnd.length ? allEnd : allRowsCard;
+    var stripHdr = allEnd.length ? "DOMESTIC RECORD (ENDORSED TIER 1/2)" : "DOMESTIC RECORD (STATE-SANCTIONED)";
     var w = 0, pod = 0;
-    allEnd.forEach(function (r) { var pl = pfPlace(r).place; if (pl === 1) w++; if (pl <= 3) pod++; });
+    stripRows.forEach(function (r) { var pl = pfPlace(r).place; if (pl === 1) w++; if (pl <= 3) pod++; });
     ctx.fillStyle = "rgba(255,255,255,0.07)";
     ctx.beginPath();
     ctx.roundRect(76, 1022, W - 152, 118, 18);
     ctx.fill();
     ctx.fillStyle = "#F5B800";
     ctx.font = "800 20px Manrope, sans-serif";
-    ctx.fillText("DOMESTIC RECORD (ENDORSED TIER 1/2)", 108, 1064);
+    ctx.fillText(stripHdr, 108, 1064);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "700 28px Manrope, sans-serif";
-    var recLine = v2Starts(allEnd.length) + " · " + w + " × 1st qual · " + pod + " top-3 qual finishes";
+    var recLine = v2Starts(stripRows.length) + " · " + w + " × 1st qual · " + pod + " top-3 qual finishes";
     ctx.fillText(recLine, 108, 1108);
 
     // Footer bar
@@ -5473,6 +5548,12 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       Promise.all(needed.map(ensureSportLoaded)).then(w2RenderWatchDrawer);
     }
   }
+  // Escape closes watch-drawer and ac-modal-bg (BUG-13)
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    if ($("watch-drawer") && !$("watch-drawer").hidden) w2CloseWatchDrawer();
+    if ($("ac-modal-bg") && !$("ac-modal-bg").hidden) $("ac-modal-bg").hidden = true;
+  });
   function w2CloseWatchDrawer() {
     if ($("watch-backdrop")) $("watch-backdrop").hidden = true;
     if ($("watch-drawer")) $("watch-drawer").hidden = true;
@@ -5898,11 +5979,16 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         }
       } else {
         var rem = 3 - k;
-        var avgNeeded = k === 1 ? (3 * T - cur.scores[0].v) / 2 : T;
-        if (avgNeeded > maxSc + 1e-9) {
+        if (T < 0) T = 0;
+        var avgNeeded = Math.max(0, k === 1 ? (3 * T - cur.scores[0].v) / 2 : T);
+        if (avgNeeded <= 0) {
+          out.className = "calc-result done";
+          out.innerHTML = '<span class="calc-big">Any valid score</span> You have <strong>' + k + ' of 3</strong> counting scores in 2026 — target <strong>' + T.toFixed(1) + '</strong> APS is already achievable with any valid score in your next <strong>' + rem + '</strong> Endorsed matches.';
+        } else if (avgNeeded > maxSc + 1e-9) {
           out.className = "calc-result warn";
           out.innerHTML = '<span class="calc-big">Needs ' + rem + ' matches</span> You have ' + k + '/3 counting scores in 2026; averaging ' + T.toFixed(1) + ' would require ' + fmtNeed(avgNeeded) + ' per remaining match (above max ' + maxSc + ').';
         } else {
+          out.className = "calc-result";
           out.innerHTML = '<span class="calc-big">~' + fmtNeed(avgNeeded) + ' × ' + rem + '</span> You have <strong>' + k + ' of 3</strong> counting scores in 2026 — shoot ~<strong>' + fmtNeed(avgNeeded) + '</strong> across your next <strong>' + rem + '</strong> Endorsed matches to reach <strong>' + T.toFixed(1) + '</strong> APS.';
         }
       }
@@ -6135,9 +6221,39 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   function w2RenderCompare() {
     var evSel = $("cmp-ev"), aSel = $("cmp-a"), bSel = $("cmp-b"), host = $("cmp-host");
     if (!evSel || !aSel || !bSel || !host) return;
+    // Ensure state layer is loaded when comparing a state-only shooter
+    if (w2CompareParams && w2CompareParams.a && !(SL && SL.present) && !w2CompareParams._stTried && typeof ensureStateLoaded === "function") {
+      var _hasEndA = PROFILES.some(function (p) { return p.name === w2CompareParams.a; });
+      if (!_hasEndA) {
+        w2CompareParams._stTried = true;
+        ensureStateLoaded(state.sport).then(function () { w2RenderCompare(); });
+      }
+    }
+    function cmpListForEv(evCode) {
+      var ei = EVCODE.indexOf(evCode);
+      var list = PROFILES.filter(function (p) { return p.ei === ei; }).slice();
+      var seen = {};
+      list.forEach(function (p) { seen[p.ni] = 1; });
+      if (SL && SL.present && SL.entries && SL.entries.length) {
+        var stByNi = {};
+        SL.entries.forEach(function (e) {
+          if (e.code !== evCode || seen[e.ni]) return;
+          if (!stByNi[e.ni]) stByNi[e.ni] = [];
+          stByNi[e.ni].push(e.v);
+        });
+        Object.keys(stByNi).forEach(function (k) {
+          var ni = +k, vs = stByNi[k];
+          if (!NAMES[ni] || !vs.length) return;
+          var best = Math.max.apply(null, vs);
+          var avg = vs.reduce(function (a, b) { return a + b; }, 0) / vs.length;
+          list.push({ ni: ni, ei: ei, name: NAMES[ni], saAps: null, saRank: null, domAps: null, avg: r1(avg), best: best, n: 0, stateN: vs.length, stateOnly: true });
+        });
+      }
+      return list;
+    }
     // Populate events
     var evOpts = EV.map(function (ev, ei) {
-      var cnt = PROFILES.filter(function (p) { return p.ei === ei; }).length;
+      var cnt = cmpListForEv(ev.code).length;
       return { ei: ei, code: ev.code, name: ev.name, cnt: cnt };
     }).filter(function (x) { return x.cnt >= 2; });
     if (!evOpts.length) { host.innerHTML = '<p class="empty">Not enough shooters in this discipline to compare yet.</p>'; return; }
@@ -6150,8 +6266,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     evSel.value = curEv;
 
     function fillShootersForEv(evCode, keepA, keepB) {
-      var ei = EVCODE.indexOf(evCode);
-      var list = PROFILES.filter(function (p) { return p.ei === ei; }).slice().sort(function (a, b) {
+      var list = cmpListForEv(evCode).sort(function (a, b) {
         return (b.saAps != null ? b.saAps : -1) - (a.saAps != null ? a.saAps : -1) || b.best - a.best || a.name.localeCompare(b.name);
       });
       var qa = ($("cmp-a-q") && $("cmp-a-q").value || "").trim();
@@ -6188,11 +6303,13 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     function drawCompareBody() {
       var code = evSel.value, ei = EVCODE.indexOf(code);
       var niA = +aSel.value, niB = +bSel.value;
-      var pA = PROFILES.filter(function (p) { return p.ni === niA && p.ei === ei; })[0];
-      var pB = PROFILES.filter(function (p) { return p.ni === niB && p.ei === ei; })[0];
+      var allEvList = cmpListForEv(code);
+      var pA = allEvList.filter(function (p) { return p.ni === niA; })[0];
+      var pB = allEvList.filter(function (p) { return p.ni === niB; })[0];
       if (!pA || !pB) { host.innerHTML = '<p class="empty">Select two shooters to compare.</p>'; return; }
 
-      var rowsA = endorsedRowsFor(niA, ei), rowsB = endorsedRowsFor(niB, ei);
+      var rowsA = pA.stateOnly ? pfRows(niA, code) : endorsedRowsFor(niA, ei);
+      var rowsB = pB.stateOnly ? pfRows(niB, code) : endorsedRowsFor(niB, ei);
       var avg26 = function (rs) {
         var r26 = rs.filter(function (r) { return r.date >= "2026-01-01" && r.date <= "2026-12-31"; });
         return r26.length ? r1(r26.reduce(function (a, b) { return a + b.v; }, 0) / r26.length) : null;
@@ -6234,9 +6351,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
       host.innerHTML =
         '<div class="cmp-banner">' +
-          '<div class="cmp-side a"><h3><button type="button" class="name-btn" data-ni="' + niA + '" data-ei="' + ei + '">' + esc(NAMES[niA]) + '</button></h3><div class="cmp-meta">' + (stA ? esc(stA) + ' · ' : '') + pA.n + ' endorsed starts · ' + esc(codeName(code)) + '</div></div>' +
+          '<div class="cmp-side a"><h3><button type="button" class="name-btn" data-ni="' + niA + '" data-ei="' + ei + '">' + esc(NAMES[niA]) + '</button></h3><div class="cmp-meta">' + (stA ? esc(stA) + ' · ' : '') + (pA.stateOnly ? (pA.stateN + ' state-sanctioned starts · ') : (pA.n + ' endorsed starts · ')) + esc(codeName(code)) + '</div></div>' +
           '<div class="cmp-vs">VS</div>' +
-          '<div class="cmp-side b"><h3><button type="button" class="name-btn" data-ni="' + niB + '" data-ei="' + ei + '">' + esc(NAMES[niB]) + '</button></h3><div class="cmp-meta">' + (stB ? esc(stB) + ' · ' : '') + pB.n + ' endorsed starts · ' + esc(codeName(code)) + '</div></div>' +
+          '<div class="cmp-side b"><h3><button type="button" class="name-btn" data-ni="' + niB + '" data-ei="' + ei + '">' + esc(NAMES[niB]) + '</button></h3><div class="cmp-meta">' + (stB ? esc(stB) + ' · ' : '') + (pB.stateOnly ? (pB.stateN + ' state-sanctioned starts · ') : (pB.n + ' endorsed starts · ')) + esc(codeName(code)) + '</div></div>' +
         '</div>' +
         '<div class="prof-grid">' +
           '<div class="panel-card table-card"><div class="section-h sm in-card"><h2>Side-by-side KPIs</h2></div><div class="tbl-wrap"><table class="cmp-kpi-tbl"><thead><tr><th class="metric">Metric</th><th>' + esc(NAMES[niA]) + '</th><th>' + esc(NAMES[niB]) + '</th></tr></thead><tbody>' +
@@ -6587,6 +6704,18 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
     if ($("hr-h-count")) {
       $("hr-h-count").textContent = "Showing " + rows.length + " of " + (HD.athletes || []).length + " verified Australian international athletes";
+    }
+    if (q) {
+      var _hrTier = function (a) {
+        var nm = (a.name || "").toLowerCase();
+        if (nm === q) return 0;
+        if (nm.indexOf(q) === 0) return 1;
+        if (nm.indexOf(q) >= 0) return 2;
+        return 3;
+      };
+      rows.sort(function (a, b) {
+        return (_hrTier(a) - _hrTier(b)) || (a.name || "").localeCompare(b.name || "");
+      });
     }
     if (!rows.length) {
       $("hr-h-grid").innerHTML = '<p class="empty">No athletes match the current filters.</p>';
