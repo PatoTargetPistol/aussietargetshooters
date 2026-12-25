@@ -1405,6 +1405,224 @@ html, body, .frame { overflow-x: clip; }
 }
 
 
+/* === Battle of the States === */
+/* Nav tightening so 10 tabs + global search pill fit with 0px clipping at 1280px & 1024px */
+.topbar .wrap { max-width: 1340px; padding: 0 14px; }
+.topbar-inner { gap: 8px; }
+.topbar-brand { font-size: .86rem; gap: 7px; }
+.topbar-logo { width: 26px; height: 26px; }
+.mainnav { gap: 2px; }
+.mainnav button { padding: 14px 5px; font-size: .71rem; letter-spacing: .01em; gap: 3px; }
+.mainnav .dot { width: 7px; height: 7px; }
+@media (max-width: 1200px) {
+  .topbar .wrap { padding: 0 10px; }
+  .topbar-inner { gap: 5px; }
+  .topbar-brand { font-size: .78rem; gap: 5px; }
+  .topbar-logo { width: 22px; height: 22px; }
+  .mainnav { gap: 1px; }
+  .mainnav button { padding: 12px 3.5px; font-size: .635rem; letter-spacing: 0; }
+  .mainnav .dot { display: none; }
+  .gsearch-trigger { padding: 4px 6px; gap: 3px; font-size: 11px; }
+}
+@media (max-width: 900px) {
+  .topbar-brand { font-size: .88rem; }
+  .mainnav { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 4px; }
+  .mainnav button { padding: 10px 8px; font-size: .74rem; }
+}
+
+.bos-head-row {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px;
+}
+.bos-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+.bos-ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+.bos-ctrl-label { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #56645C; }
+.bos-pills, .bos-sort-pills, .bos-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.bos-pills button, .bos-sort-pills button, .bos-presets button {
+  appearance: none; border: 1px solid #cddad2; background: #fff; color: #1d3228;
+  font: 700 .78rem/1 inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.bos-pills button:hover, .bos-sort-pills button:hover, .bos-presets button:hover { border-color: var(--green); color: var(--green); }
+.bos-pills button[aria-pressed="true"], .bos-sort-pills button[aria-pressed="true"] {
+  background: var(--green-ink); border-color: var(--green-ink); color: #FFE047;
+}
+.bos-loading { padding: 28px; text-align: center; font-weight: 700; color: #365043; }
+
+/* State chips */
+.bos-st-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 800 .74rem/1 inherit; letter-spacing: .03em;
+  padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.bos-st-chip.sm { font-size: .68rem; padding: 2px 6px; }
+.bos-st-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* 1. Spotlight podium + 8-state power bar */
+.bos-podium-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px;
+}
+.bos-pod-card {
+  background: #fff; border: 1px solid #d5e2da; border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 2px 10px rgba(0,45,25,.05); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bos-pod-card.rank-1 { border-top: 4px solid #eab308; background: linear-gradient(180deg, #fffdf2 0%, #fff 45%); }
+.bos-pod-card.rank-2 { border-top: 4px solid #94a3b8; }
+.bos-pod-card.rank-3 { border-top: 4px solid #b45309; }
+.bos-pod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bos-pod-rank { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #56645C; }
+.bos-pod-name { font-size: 1.15rem; font-weight: 800; color: #0B3D26; margin: 0; display: flex; align-items: center; gap: 8px; }
+.bos-pod-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bos-pod-kpi { background: #f4f8f5; border-radius: 8px; padding: 7px 6px; text-align: center; }
+.bos-pod-kpi strong { display: block; font-size: 1rem; font-weight: 800; color: #0B3D26; line-height: 1.15; }
+.bos-pod-kpi span { font-size: .65rem; font-weight: 700; color: #56645C; text-transform: uppercase; letter-spacing: .04em; }
+.bos-pod-stars { display: flex; flex-wrap: wrap; gap: 5px; font-size: .74rem; color: #3d5247; }
+.bos-link-btn {
+  appearance: none; border: 0; background: none; padding: 0; color: #005A34;
+  font: 700 inherit; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(0,90,52,.35);
+  text-underline-offset: 2px; text-align: left;
+}
+.bos-link-btn:hover { color: #003d22; text-decoration-color: currentColor; }
+
+.bos-powerbar-card {
+  background: #fff; border: 1px solid #d5e2da; border-radius: 12px; padding: 14px 16px; margin-bottom: 24px;
+}
+.bos-powerbar-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; font-size: .8rem; font-weight: 700; color: #1d3228;
+}
+.bos-powerbar-track {
+  display: flex; width: 100%; height: 22px; border-radius: 999px; overflow: hidden;
+  background: #edf3ef; gap: 2px;
+}
+.bos-powerbar-seg {
+  height: 100%; min-width: 4px; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .02em;
+  cursor: pointer; transition: opacity .15s;
+}
+.bos-powerbar-seg:hover { opacity: .88; }
+.bos-powerbar-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; font-size: .75rem; color: #3b4f44; }
+.bos-powerbar-legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+
+/* Sections */
+.bos-block { margin-bottom: 28px; }
+.bos-block-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.bos-block-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; color: #0B3D26; }
+.bos-sub { margin: 3px 0 0; font-size: .84rem; color: #56645C; }
+.bos-formula-note { margin: 8px 2px 0; font-size: .76rem; color: #56645C; line-height: 1.45; }
+.bos-info-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; background: #e1ece5; color: #004D2C;
+  font-size: .65rem; font-weight: 800; margin-left: 3px; vertical-align: middle;
+}
+
+/* Standings table */
+.bos-tbl tbody tr { cursor: pointer; transition: background .12s; }
+.bos-tbl tbody tr:hover { background: #f2f8f4; }
+.bos-tbl td.bos-pts { font-weight: 800; color: #004D2C; }
+.bos-tbl td.bos-gold { font-weight: 800; color: #92400e; }
+.bos-st-cell { display: inline-flex; align-items: center; gap: 8px; }
+.bos-st-fullname { font-weight: 700; color: #10201A; }
+.bos-calc-badge {
+  display: inline-block; font-size: .64rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; padding: 2px 6px; border-radius: 4px;
+  background: #fef3c7; color: #92400e; border: 1px solid #f5d08a; margin-left: 6px; vertical-align: middle;
+}
+.bos-disc-tag {
+  display: inline-block; font-size: .64rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; padding: 2px 6px; border-radius: 4px;
+  background: #e6f2ec; color: #004D2C; margin-right: 6px; vertical-align: middle;
+}
+
+/* Virtual 3-Person Team Cards */
+.bos-select {
+  appearance: auto; border: 1px solid #c5d6cc; background: #fff; color: #10201A;
+  border-radius: 8px; padding: 8px 10px; font: 700 .82rem/1.2 inherit; min-width: 170px;
+}
+.bos-team-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.bos-team-card {
+  background: #fff; border: 1px solid #d5e2da; border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bos-team-card-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid #edf3ef; padding-bottom: 8px;
+}
+.bos-team-card-title { font-weight: 800; font-size: .95rem; color: #0B3D26; margin: 0; }
+.bos-team-card-meta { font-size: .74rem; color: #56645C; white-space: nowrap; }
+.bos-team-row {
+  border: 1px solid #e6efe9; border-radius: 9px; padding: 9px 11px; background: #fafdfb;
+}
+.bos-team-row.is-win { border-color: #d9a300; background: #fffdf3; }
+.bos-team-row-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;
+}
+.bos-team-score { font-weight: 800; font-size: .92rem; color: #004D2C; }
+.bos-team-score small { font-weight: 600; font-size: .72rem; color: #56645C; margin-left: 4px; }
+.bos-team-members { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .76rem; color: #364a40; }
+.bos-team-empty { font-size: .82rem; color: #56645C; padding: 6px 0; }
+
+/* Matrix table */
+.bos-pod-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.bos-jump-btn {
+  appearance: none; border: 1px solid #c5d6cc; background: #f4f8f5; color: #004D2C;
+  font: 700 .74rem/1 inherit; padding: 6px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+.bos-jump-btn:hover { background: var(--green-ink); border-color: var(--green-ink); color: #FFE047; }
+
+/* Head-to-Head Showdown */
+.bos-h2h-card { padding: 18px; }
+.bos-h2h-pickers {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px; align-items: end; margin-bottom: 18px;
+}
+.bos-h2h-side { display: flex; flex-direction: column; gap: 5px; }
+.bos-h2h-side label { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #56645C; }
+.bos-h2h-vs {
+  font-weight: 900; font-size: .9rem; color: #0B3D26; background: #FFE047;
+  padding: 8px 12px; border-radius: 999px; letter-spacing: .06em;
+}
+.bos-h2h-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(120deg, #0B3D26 0%, #004D2C 100%); color: #fff;
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 16px;
+}
+.bos-h2h-scoreline { font-size: 1.2rem; font-weight: 900; letter-spacing: .01em; color: #FFE047; }
+.bos-h2h-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.bos-tug-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 128px minmax(0, 1fr) 52px; gap: 8px; align-items: center; }
+.bos-tug-val { font-weight: 800; font-size: .88rem; color: #10201A; }
+.bos-tug-val.left { text-align: right; }
+.bos-tug-val.right { text-align: left; }
+.bos-tug-val.win { color: #005A34; }
+.bos-tug-label { text-align: center; font-size: .74rem; font-weight: 700; color: #475a50; }
+.bos-tug-track { height: 12px; border-radius: 999px; background: #edf3ef; overflow: hidden; display: flex; }
+.bos-tug-track.left { justify-content: flex-end; }
+.bos-tug-fill { height: 100%; border-radius: 999px; min-width: 0; transition: width .2s; }
+
+.bos-h2h-evtbl td.bos-h2h-win { background: #edf8f1; font-weight: 800; color: #004D2C; }
+
+@media (max-width: 960px) {
+  .bos-podium-grid { grid-template-columns: 1fr; }
+  .bos-team-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .bos-st-fullname { display: none; }
+  .bos-h2h-pickers { grid-template-columns: 1fr; }
+  .bos-h2h-vs { justify-self: center; }
+  .bos-tug-row { grid-template-columns: 36px minmax(0, 1fr) 96px minmax(0, 1fr) 36px; gap: 5px; }
+  .bos-tug-label { font-size: .68rem; }
+  .bos-tug-val { font-size: .8rem; }
+  .bos-select { min-width: 0; width: 100%; }
+}
+
+
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prof-avatar.st-NSW{background:linear-gradient(145deg,#00529B,#003A70);color:#fff}
@@ -1550,6 +1768,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <button type="button" role="tab" data-view="competitions" aria-selected="false"><span>Results</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="athletes" aria-selected="false"><span>Athletes</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="compare" aria-selected="false"><span>Compare</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="states" aria-selected="false"><span>States</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="honours" aria-selected="false"><span>Honours &amp; Records</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
       <button type="button" class="gsearch-trigger" id="gsearch-open" aria-label="Search all disciplines (press /)" title="Search shooters &amp; honours (/)">
@@ -2104,6 +2323,156 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       </div>
     </section>
 
+    <!-- ============ BATTLE OF THE STATES ============ -->
+    <section class="view" id="view-states" hidden aria-labelledby="states-h">
+      <div class="wrap">
+        <div class="bos-head-row">
+          <div class="section-h">
+            <h2 id="states-h">Battle of the States</h2>
+            <p>How Australia's states and territories stack up across national Tier 1/2 Endorsed APS rankings, ISSF 3-person virtual teams, Olympians &amp; official National Records.</p>
+          </div>
+          <div class="bos-controls" aria-label="Battle of the States controls">
+            <div class="bos-ctrl-group">
+              <span class="bos-ctrl-label">Discipline</span>
+              <div class="bos-pills" id="bos-disc-pills" role="group" aria-label="Select discipline">
+                <button type="button" data-bdisc="all" aria-pressed="true">All Disciplines</button>
+                <button type="button" data-bdisc="pistol" aria-pressed="false">Pistol</button>
+                <button type="button" data-bdisc="rifle" aria-pressed="false">Rifle</button>
+                <button type="button" data-bdisc="shotgun" aria-pressed="false">Shotgun</button>
+              </div>
+            </div>
+            <div class="bos-ctrl-group" id="bos-scope-wrap">
+              <span class="bos-ctrl-label">APS Scope</span>
+              <div class="bos-pills" id="bos-scope-pills" role="group" aria-label="Select APS scope">
+                <button type="button" data-bscope="official" aria-pressed="true">Official SA APS</button>
+                <button type="button" data-bscope="all_aps" aria-pressed="false">All APS (+ Calculated)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bos-loading" class="panel-card bos-loading" hidden>Loading Battle of the States…</div>
+
+        <div id="bos-content">
+          <!-- 1. State Leader Spotlight & 8-State Power Bar -->
+          <div class="bos-spotlight" id="bos-spotlight"></div>
+
+          <!-- 2. Overall State Standings (Medal Table + Constructors Power Ranking) -->
+          <div class="bos-block">
+            <div class="bos-block-head">
+              <div>
+                <h3>Overall State Standings</h3>
+                <p class="bos-sub" id="bos-standings-sub">Click any state row to load it into the Head-to-Head Showdown below.</p>
+              </div>
+              <div class="bos-sort-pills" id="bos-sort-pills" role="group" aria-label="Sort standings">
+                <button type="button" data-bsort="medals" aria-pressed="true">Medal Table</button>
+                <button type="button" data-bsort="power" aria-pressed="false">Power Points</button>
+                <button type="button" data-bsort="teams" aria-pressed="false">Virtual Team Titles</button>
+                <button type="button" data-bsort="depth" aria-pressed="false">Ranked Depth</button>
+              </div>
+            </div>
+            <div class="panel-card table-card">
+              <div class="tbl-wrap bos-tbl-wrap">
+                <table class="rank-tbl bos-tbl" id="bos-standings-tbl">
+                  <thead>
+                    <tr>
+                      <th class="num">#</th>
+                      <th>State</th>
+                      <th class="num" title="National #1 APS finishes">🥇 #1</th>
+                      <th class="num" title="National #2 APS finishes">🥈 #2</th>
+                      <th class="num" title="National #3 APS finishes">🥉 #3</th>
+                      <th class="num" title="Top-10 national APS finishes">Top 10</th>
+                      <th class="num" title="Events won by this state's virtual 3-person APS team">Team Titles</th>
+                      <th class="num" title="Unique APS-ranked shooters (Tier 1/2 Endorsed only)">Ranked</th>
+                      <th class="num" title="Official National Records from governing-body publications held by active athletes">Nat. Recs</th>
+                      <th class="num" title="Australian Olympians in this discipline">Olympians</th>
+                      <th class="num" title="F1 Constructors-style weighted Top-10 points: 25-18-15-12-10-8-6-4-2-1">Power Pts <span class="bos-info-dot" aria-label="25-18-15-12-10-8-6-4-2-1 for Top-10 APS finishes">?</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bos-standings-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="bos-formula-note">
+              <strong>Power Points formula (Constructors scale):</strong> Top-10 national APS finishes score 25 · 18 · 15 · 12 · 10 · 8 · 6 · 4 · 2 · 1 points per event.
+              Strictly Tier 1/2 Endorsed APS rankings only — zero state-sanctioned scores. National Records count official governing-body publications only.
+            </p>
+          </div>
+
+          <!-- 3. Virtual 3-Person State Team Scoring (ISSF Team Format) -->
+          <div class="bos-block">
+            <div class="bos-block-head">
+              <div>
+                <h3>Virtual 3-Person State Team Scoring</h3>
+                <p class="bos-sub">Mirrors real ISSF 3-person team scoring: sum of each state's top 3 APS-ranked shooters per event. States need ≥3 APS-ranked shooters in an event to qualify.</p>
+              </div>
+              <div class="bos-team-select-wrap">
+                <label class="sr-only" for="bos-team-ev">Filter virtual team event</label>
+                <select id="bos-team-ev" class="bos-select"></select>
+              </div>
+            </div>
+            <div class="bos-team-grid" id="bos-team-grid"></div>
+          </div>
+
+          <!-- 4. Event-by-Event State Dominance Matrix -->
+          <div class="bos-block">
+            <div class="bos-block-head">
+              <div>
+                <h3>Event-by-Event State Dominance Matrix</h3>
+                <p class="bos-sub">Individual #1, full podium states, and Virtual 3-Person Team winner for every APS-ranked event.</p>
+              </div>
+            </div>
+            <div class="panel-card table-card">
+              <div class="tbl-wrap bos-tbl-wrap">
+                <table class="rank-tbl bos-matrix-tbl">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Individual #1</th>
+                      <th>Podium States (🥇🥈🥉)</th>
+                      <th>Virtual Team #1 (Top 3)</th>
+                      <th class="num">Rankings</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bos-matrix-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Head-to-Head State Showdown (State of Origin Style) -->
+          <div class="bos-block" id="bos-h2h-section">
+            <div class="bos-block-head">
+              <div>
+                <h3>Head-to-Head State Showdown</h3>
+                <p class="bos-sub">Compare any two Australian states side-by-side across medals, depth, honours, and every event.</p>
+              </div>
+              <div class="bos-presets" id="bos-h2h-presets" role="group" aria-label="Quick state rivalries">
+                <button type="button" data-h2h="NSW,VIC">NSW vs VIC</button>
+                <button type="button" data-h2h="QLD,NSW">QLD vs NSW</button>
+                <button type="button" data-h2h="VIC,SA">VIC vs SA</button>
+                <button type="button" data-h2h="WA,SA">WA vs SA</button>
+              </div>
+            </div>
+            <div class="panel-card bos-h2h-card">
+              <div class="bos-h2h-pickers">
+                <div class="bos-h2h-side">
+                  <label for="bos-h2h-a">State A</label>
+                  <select id="bos-h2h-a" class="bos-select"></select>
+                </div>
+                <div class="bos-h2h-vs" aria-hidden="true">VS</div>
+                <div class="bos-h2h-side">
+                  <label for="bos-h2h-b">State B</label>
+                  <select id="bos-h2h-b" class="bos-select"></select>
+                </div>
+              </div>
+              <div id="bos-h2h-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="view" id="view-grades" hidden aria-labelledby="grades-h">
       <div class="wrap">
         <div class="prof-toolbar">
@@ -2160,8 +2529,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   </div>
 </div>
 
-<script src="data-index.js?v=009986f321"></script>
-<script src="data-pistol.js?v=72d7b5d2c0"></script>
+<script src="data-index.js?v=ae259c802d"></script>
+<script src="data-pistol.js?v=a6d85c2109"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2485,6 +2854,12 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (state.cat && state.cat !== "all") qs.push("cat=" + encodeURIComponent(state.cat));
       if (state.ast && state.ast !== "all") qs.push("st=" + encodeURIComponent(state.ast));
       if (state.aq && state.aq.trim()) qs.push("q=" + encodeURIComponent(state.aq.trim()));
+    } else if (v === "states") {
+      base = "#states";
+      if (bosState.disc && bosState.disc !== "all") qs.push("disc=" + encodeURIComponent(bosState.disc));
+      if (bosState.scope && bosState.scope !== "official") qs.push("scope=" + encodeURIComponent(bosState.scope));
+      if (bosState.sort && bosState.sort !== "medals") qs.push("sort=" + encodeURIComponent(bosState.sort));
+      if (bosState.a && bosState.b) { qs.push("a=" + encodeURIComponent(bosState.a)); qs.push("b=" + encodeURIComponent(bosState.b)); }
     } else if (v === "honours") {
       base = "#honours";
       if (hrState.tab && hrState.tab !== "honours") qs.push("tab=" + encodeURIComponent(hrState.tab));
@@ -2531,6 +2906,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       competitions: [sl + " events & results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
       athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
       compare: ["Side-by-side comparison", sl + " Compare Shooters", "Compare any two " + sLo + " shooters side-by-side — KPIs, overlaid progression chart, and shared-meet record."],
+      states: ["Australian state vs state rankings", "Battle of the States", "Medal tables, Constructors power points, virtual ISSF 3-person state teams & head-to-head rivalries across Pistol, Rifle & Shotgun."],
       honours: ["Australian shooting history", "Honours & Records", "Olympic, Paralympic & Commonwealth Games representatives alongside verified Australian National and State ISSF records."],
       grades: ["Official grading systems", "Official Grade Tables", "Published national ISSF grading tables for Pistol, Rifle and Shotgun in Australia."]
     };
@@ -2606,7 +2982,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (empty && state.cat === c) state.cat = "all";
       b.setAttribute("aria-pressed", String(c === state.cat));
     });
-    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades" || state.view === "honours";
+    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades" || state.view === "honours" || state.view === "states";
   }
 
   /* ---------- overview ---------- */
@@ -3205,7 +3581,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var p = profs.filter(function (x) { return x.ei === profEi; })[0] || null;
     var code = profCode;
 
-    $("prof-back-label").textContent = profFrom === "competitions" ? "Back to competitions" : profFrom === "athletes" ? "Back to athletes" : profFrom === "overview" ? "Back to overview" : profFrom === "highscores" ? "Back to high scores" : profFrom === "honours" ? "Back to honours & records" : "Back to rankings";
+    $("prof-back-label").textContent = profFrom === "competitions" ? "Back to competitions" : profFrom === "athletes" ? "Back to athletes" : profFrom === "overview" ? "Back to overview" : profFrom === "highscores" ? "Back to high scores" : profFrom === "states" ? "Back to Battle of the States" : profFrom === "honours" ? "Back to honours & records" : "Back to rankings";
     $("prof-evtabs").innerHTML = tabs.length > 1 ? tabs.map(function (x) {
       return '<button type="button" role="tab" data-ei="' + (x.ei == null ? "" : x.ei) + '" data-code="' + esc(x.code) + '" aria-selected="' + (x.code === code) + '">' + esc(codeName(x.code)) + "</button>";
     }).join("") : "";
@@ -3728,7 +4104,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "honours", "profile", "grades", "syncing"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "states", "honours", "profile", "grades", "syncing"];
   var sportSwitchSeq = 0;
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
@@ -3758,7 +4134,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   function setView(v, keepHash) {
     state.view = v;
-    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria" && v !== "honours";
+    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria" && v !== "honours" && v !== "states";
     VIEWS.forEach(function (x) {
       var el = $("view-" + x);
       if (!el) return;
@@ -3784,6 +4160,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (v === "criteria") renderCriteria();
       if (v === "compare") w2RenderCompare();
       if (v === "honours") hrRenderView();
+      if (v === "states") bosRenderView();
       if (v === "grades") ogRenderGrades();
     }
     renderHero(); renderPills();
@@ -4089,6 +4466,16 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       } else if (h === "compare") {
         w2CompareParams = { a: params.a || null, b: params.b || null, ev: params.ev || null };
         setView("compare", true);
+      } else if (h === "states") {
+        if (params.disc && ["all", "pistol", "rifle", "shotgun"].indexOf(params.disc) >= 0) bosState.disc = params.disc;
+        else if (explicitSport) bosState.disc = explicitSport;
+        else bosState.disc = "all";
+        bosState.scope = params.scope === "all_aps" ? "all_aps" : "official";
+        bosState.sort = ["medals", "power", "teams", "depth"].indexOf(params.sort) >= 0 ? params.sort : "medals";
+        bosState.a = params.a || null;
+        bosState.b = params.b || null;
+        bosState.teamEv = "all";
+        setView("states", true);
       } else if (h === "honours") {
         hrState.tab = params.tab === "records" ? "records" : "honours";
         if (hrState.tab === "records") {
@@ -7061,7 +7448,373 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   renderOverview();
   bind();
   w2BindEvents();
+  /* ---------- Battle of the States (lazy-loaded data-states.js) ---------- */
+  var bosState = { disc: "all", scope: "official", sort: "medals", teamEv: "all", a: null, b: null };
+
+  function ensureStatesLoaded() {
+    if (window.ATS_STATES) return Promise.resolve(window.ATS_STATES);
+    var src = IDX && IDX.bundles && IDX.bundles.states;
+    if (!src) return Promise.resolve(null);
+    return loadScriptOnce(src).then(function () { return window.ATS_STATES || null; });
+  }
+
+  function bosStateMeta(code) {
+    var list = (window.ATS_STATES && window.ATS_STATES.states) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].code === code) return list[i];
+    return { code: code || "?", name: code || "Unknown", color: "#56645C", bg: "#eef2ef", fg: "#1d3228" };
+  }
+
+  function bosChip(code, small) {
+    var m = bosStateMeta(code);
+    return '<span class="bos-st-chip' + (small ? ' sm' : '') + '" style="background:' + m.bg + ';color:' + m.fg + '"><i class="bos-st-dot" style="background:' + m.color + '" aria-hidden="true"></i>' + esc(m.code) + '</span>';
+  }
+
+  function bosSortStandings(rows, mode) {
+    var list = rows.slice();
+    list.sort(function (a, b) {
+      if (mode === "power") return (b.powerPts - a.powerPts) || (b.gold - a.gold) || (b.podiums - a.podiums) || (b.rankedShooters - a.rankedShooters);
+      if (mode === "teams") return (b.teamTitles - a.teamTitles) || (b.teamQual - a.teamQual) || (b.powerPts - a.powerPts) || (b.gold - a.gold);
+      if (mode === "depth") return (b.rankedShooters - a.rankedShooters) || (b.top10 - a.top10) || (b.powerPts - a.powerPts);
+      return (b.gold - a.gold) || (b.silver - a.silver) || (b.bronze - a.bronze) || (b.powerPts - a.powerPts) || (b.rankedShooters - a.rankedShooters);
+    });
+    return list;
+  }
+
+  function bosActiveSlice() {
+    var SD = window.ATS_STATES;
+    if (!SD || !SD.slices) return null;
+    var dObj = SD.slices[bosState.disc] || SD.slices.all;
+    var sc = (bosState.disc === "all" || bosState.disc === "pistol") ? bosState.scope : "official";
+    return dObj[sc] || dObj.official;
+  }
+
+  function bosRenderView() {
+    if (!$("view-states")) return;
+    document.querySelectorAll("#bos-disc-pills button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.bdisc === bosState.disc));
+    });
+    var showScope = bosState.disc === "all" || bosState.disc === "pistol";
+    if ($("bos-scope-wrap")) $("bos-scope-wrap").hidden = !showScope;
+    document.querySelectorAll("#bos-scope-pills button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.bscope === bosState.scope));
+    });
+    document.querySelectorAll("#bos-sort-pills button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.bsort === bosState.sort));
+    });
+
+    if (!window.ATS_STATES) {
+      if ($("bos-loading")) $("bos-loading").hidden = false;
+      if ($("bos-content")) $("bos-content").hidden = true;
+      ensureStatesLoaded().then(function () {
+        if (state.view === "states") bosRenderView();
+      });
+      return;
+    }
+    if ($("bos-loading")) $("bos-loading").hidden = true;
+    if ($("bos-content")) $("bos-content").hidden = false;
+
+    var sl = bosActiveSlice();
+    if (!sl) return;
+    var sorted = bosSortStandings(sl.standings, bosState.sort);
+
+    // Ensure valid H2H defaults (top 2 states in current slice)
+    var validCodes = window.ATS_STATES.states.map(function (s) { return s.code; });
+    if (!bosState.a || validCodes.indexOf(bosState.a) < 0) bosState.a = sorted[0] ? sorted[0].st : "NSW";
+    if (!bosState.b || validCodes.indexOf(bosState.b) < 0 || bosState.b === bosState.a) {
+      bosState.b = (sorted[1] && sorted[1].st !== bosState.a) ? sorted[1].st : (bosState.a === "NSW" ? "VIC" : "NSW");
+    }
+
+    // 1. Spotlight podium + 8-state Power Bar
+    var podRanks = ["1st Place", "2nd Place", "3rd Place"];
+    var podHtml = '<div class="bos-podium-grid">' + sorted.slice(0, 3).map(function (r, idx) {
+      var m = bosStateMeta(r.st);
+      var stars = (r.topAthletes || []).slice(0, 2).map(function (a) {
+        return '<button type="button" class="bos-link-btn" data-bos-open-sp="' + esc(a.disc) + '" data-bos-open-name="' + esc(a.name) + '">' + esc(a.name) + '</button> <span>(#' + a.rank + ' ' + esc(a.evShort) + ')</span>';
+      }).join(" · ");
+      return '<div class="bos-pod-card rank-' + (idx + 1) + '">' +
+        '<div class="bos-pod-top"><span class="bos-pod-rank">' + podRanks[idx] + '</span>' + bosChip(r.st) + '</div>' +
+        '<h4 class="bos-pod-name">' + esc(m.name) + '</h4>' +
+        '<div class="bos-pod-kpis">' +
+          '<div class="bos-pod-kpi"><strong>' + r.gold + '-' + r.silver + '-' + r.bronze + '</strong><span>G-S-B</span></div>' +
+          '<div class="bos-pod-kpi"><strong>' + r.powerPts + '</strong><span>Power Pts</span></div>' +
+          '<div class="bos-pod-kpi"><strong>' + r.teamTitles + '</strong><span>Team Wins</span></div>' +
+          '<div class="bos-pod-kpi"><strong>' + r.rankedShooters + '</strong><span>Ranked</span></div>' +
+        '</div>' +
+        (stars ? '<div class="bos-pod-stars">' + stars + '</div>' : '') +
+      '</div>';
+    }).join("") + '</div>';
+
+    var byPts = bosSortStandings(sl.standings, "power");
+    var totPts = byPts.reduce(function (s, r) { return s + r.powerPts; }, 0) || 1;
+    var segs = byPts.filter(function (r) { return r.powerPts > 0; }).map(function (r) {
+      var m = bosStateMeta(r.st);
+      var pct = (r.powerPts / totPts) * 100;
+      return '<div class="bos-powerbar-seg" data-bos-pick="' + esc(r.st) + '" style="width:' + pct.toFixed(2) + '%;background:' + m.color + '" title="' + esc(m.name) + ': ' + r.powerPts + ' Power Pts (' + pct.toFixed(1) + '%)">' + (pct >= 7 ? esc(r.st) : '') + '</div>';
+    }).join("");
+    var legend = byPts.map(function (r) {
+      var m = bosStateMeta(r.st);
+      return '<span><i class="bos-st-dot" style="background:' + m.color + '"></i>' + esc(r.st) + ' ' + r.powerPts + ' pts</span>';
+    }).join("");
+    var discTitle = bosState.disc === "all" ? "All Disciplines" : (bosState.disc.charAt(0).toUpperCase() + bosState.disc.slice(1));
+    var scopeTitle = (showScope && bosState.scope === "all_aps") ? "Official + Calculated APS" : "Official SA APS";
+    var barHtml = '<div class="bos-powerbar-card">' +
+      '<div class="bos-powerbar-head"><span>Power Points Share — ' + esc(discTitle) + ' (' + esc(scopeTitle) + ', ' + sl.meta.eventCount + ' events)</span><span>' + totPts + ' total pts awarded</span></div>' +
+      '<div class="bos-powerbar-track">' + segs + '</div>' +
+      '<div class="bos-powerbar-legend">' + legend + '</div>' +
+    '</div>';
+    $("bos-spotlight").innerHTML = podHtml + barHtml;
+
+    // 2. Overall State Standings Table
+    $("bos-standings-body").innerHTML = sorted.map(function (r, idx) {
+      var m = bosStateMeta(r.st);
+      return '<tr data-bos-row="' + esc(r.st) + '" title="Click to compare ' + esc(m.name) + ' in Head-to-Head">' +
+        '<td class="num">' + (idx + 1) + '</td>' +
+        '<td><div class="bos-st-cell">' + bosChip(r.st) + '<span class="bos-st-fullname">' + esc(m.name) + '</span></div></td>' +
+        '<td class="num bos-gold">' + r.gold + '</td>' +
+        '<td class="num">' + r.silver + '</td>' +
+        '<td class="num">' + r.bronze + '</td>' +
+        '<td class="num">' + r.top10 + '</td>' +
+        '<td class="num">' + r.teamTitles + '</td>' +
+        '<td class="num">' + r.rankedShooters + '</td>' +
+        '<td class="num">' + r.natRecords + '</td>' +
+        '<td class="num">' + r.olympians + '</td>' +
+        '<td class="num bos-pts">' + r.powerPts + '</td>' +
+      '</tr>';
+    }).join("");
+
+    // 3. Virtual 3-Person State Team Scoring
+    var teamEvs = sl.events.filter(function (ev) { return ev.teams && ev.teams.length > 0; });
+    var sel = $("bos-team-ev");
+    if (sel) {
+      var opts = ['<option value="all">All qualifying events (' + teamEvs.length + ')</option>'].concat(
+        teamEvs.map(function (ev) {
+          var key = ev.disc + ":" + ev.code;
+          return '<option value="' + esc(key) + '">' + (bosState.disc === "all" ? (ev.disc.toUpperCase() + " · ") : "") + esc(ev.name) + ' (' + ev.teams.length + ' teams)</option>';
+        })
+      );
+      sel.innerHTML = opts.join("");
+      var hasCur = bosState.teamEv === "all" || teamEvs.some(function (ev) { return (ev.disc + ":" + ev.code) === bosState.teamEv; });
+      if (!hasCur) bosState.teamEv = "all";
+      sel.value = bosState.teamEv;
+    }
+    var shownTeamEvs = bosState.teamEv === "all" ? teamEvs : teamEvs.filter(function (ev) { return (ev.disc + ":" + ev.code) === bosState.teamEv; });
+    $("bos-team-grid").innerHTML = shownTeamEvs.length ? shownTeamEvs.map(function (ev) {
+      var rowsHtml = ev.teams.slice(0, 5).map(function (t, ti) {
+        var mems = t.members.map(function (mm) {
+          return '<button type="button" class="bos-link-btn" data-bos-open-sp="' + esc(ev.disc) + '" data-bos-open-name="' + esc(mm.name) + '">' + esc(mm.name) + '</button> <span>' + mm.aps.toFixed(1) + '</span>';
+        }).join(" · ");
+        return '<div class="bos-team-row' + (ti === 0 ? ' is-win' : '') + '">' +
+          '<div class="bos-team-row-top">' +
+            '<div><strong>#' + (ti + 1) + '</strong> ' + bosChip(t.st, true) + (ti === 0 ? ' <span title="Virtual 3-Person Team Winner">🏆</span>' : '') + '</div>' +
+            '<div class="bos-team-score">' + t.total.toFixed(1) + '<small>(avg ' + t.avg.toFixed(1) + ' · ' + t.count + ' ranked)</small></div>' +
+          '</div>' +
+          '<div class="bos-team-members">' + mems + '</div>' +
+        '</div>';
+      }).join("");
+      return '<div class="bos-team-card">' +
+        '<div class="bos-team-card-head">' +
+          '<h4 class="bos-team-card-title">' + (bosState.disc === "all" ? '<span class="bos-disc-tag">' + esc(ev.disc) + '</span>' : '') + esc(ev.name) + (ev.apsType === "calculated" ? '<span class="bos-calc-badge">Calc APS</span>' : '') + '</h4>' +
+          '<span class="bos-team-card-meta">' + ev.teams.length + ' qualifying state' + (ev.teams.length === 1 ? '' : 's') + '</span>' +
+        '</div>' +
+        rowsHtml +
+      '</div>';
+    }).join("") : '<div class="panel-card bos-loading">No events in this filter have a state with ≥3 APS-ranked shooters yet.</div>';
+
+    // 4. Event-by-Event State Dominance Matrix
+    var medals = ["🥇", "🥈", "🥉"];
+    $("bos-matrix-body").innerHTML = sl.events.map(function (ev) {
+      var top1 = ev.podium && ev.podium[0];
+      var indHtml = top1
+        ? '<button type="button" class="bos-link-btn" data-bos-open-sp="' + esc(ev.disc) + '" data-bos-open-name="' + esc(top1.name) + '">' + esc(top1.name) + '</button> ' + (top1.st ? bosChip(top1.st, true) : '') + ' <strong>' + top1.aps.toFixed(1) + '</strong>'
+        : "—";
+      var podChips = (ev.podium || []).map(function (p, pi) {
+        return '<span>' + (medals[pi] || "") + (p.st ? bosChip(p.st, true) : '<span>—</span>') + '</span>';
+      }).join("");
+      var tw = ev.teams && ev.teams[0];
+      var teamHtml = tw
+        ? bosChip(tw.st, true) + ' <strong>' + tw.total.toFixed(1) + '</strong> <small>(' + ev.teams.length + ' qual)</small>'
+        : '<span class="bos-team-empty">&lt;3 per state</span>';
+      return '<tr>' +
+        '<td>' + (bosState.disc === "all" ? '<span class="bos-disc-tag">' + esc(ev.disc) + '</span>' : '') + '<strong>' + esc(ev.name) + '</strong>' + (ev.apsType === "calculated" ? '<span class="bos-calc-badge">Calc APS</span>' : '') + '</td>' +
+        '<td>' + indHtml + '</td>' +
+        '<td><div class="bos-pod-chips">' + podChips + '</div></td>' +
+        '<td>' + teamHtml + '</td>' +
+        '<td class="num"><button type="button" class="bos-jump-btn" data-bos-jump-sp="' + esc(ev.disc) + '" data-bos-jump-ev="' + esc(ev.code) + '">Rankings →</button></td>' +
+      '</tr>';
+    }).join("");
+
+    // 5. Head-to-Head State Showdown
+    bosRenderH2H(sl);
+  }
+
+  function bosRenderH2H(sl) {
+    var SD = window.ATS_STATES;
+    if (!SD || !sl) return;
+    var optsHtml = SD.states.map(function (s) {
+      return '<option value="' + esc(s.code) + '">' + esc(s.code) + ' — ' + esc(s.name) + '</option>';
+    }).join("");
+    if ($("bos-h2h-a")) { $("bos-h2h-a").innerHTML = optsHtml; $("bos-h2h-a").value = bosState.a; }
+    if ($("bos-h2h-b")) { $("bos-h2h-b").innerHTML = optsHtml; $("bos-h2h-b").value = bosState.b; }
+
+    var map = {};
+    sl.standings.forEach(function (r) { map[r.st] = r; });
+    var ra = map[bosState.a], rb = map[bosState.b];
+    if (!ra || !rb) return;
+    var ma = bosStateMeta(ra.st), mb = bosStateMeta(rb.st);
+
+    // Event-by-event H2H scorecard (top individual shooter per event)
+    var evWinsA = 0, evWinsB = 0, evTies = 0;
+    var evRows = sl.events.map(function (ev) {
+      var ba = ev.stateBest && ev.stateBest[ra.st];
+      var bb = ev.stateBest && ev.stateBest[rb.st];
+      var ta = ev.stateTeam && ev.stateTeam[ra.st];
+      var tb = ev.stateTeam && ev.stateTeam[rb.st];
+      if (!ba && !bb) return "";
+      var wA = false, wB = false;
+      if (ba && !bb) { wA = true; evWinsA++; }
+      else if (bb && !ba) { wB = true; evWinsB++; }
+      else if (ba && bb) {
+        if (ba.aps > bb.aps) { wA = true; evWinsA++; }
+        else if (bb.aps > ba.aps) { wB = true; evWinsB++; }
+        else { evTies++; }
+      }
+      var cellA = ba ? '<button type="button" class="bos-link-btn" data-bos-open-sp="' + esc(ev.disc) + '" data-bos-open-name="' + esc(ba.name) + '">' + esc(ba.name) + '</button> (#' + ba.rank + ', ' + ba.aps.toFixed(1) + ')' + (ta ? ' · <small>Team ' + ta.toFixed(1) + '</small>' : '') : '<span class="bos-team-empty">No ranked</span>';
+      var cellB = bb ? '<button type="button" class="bos-link-btn" data-bos-open-sp="' + esc(ev.disc) + '" data-bos-open-name="' + esc(bb.name) + '">' + esc(bb.name) + '</button> (#' + bb.rank + ', ' + bb.aps.toFixed(1) + ')' + (tb ? ' · <small>Team ' + tb.toFixed(1) + '</small>' : '') : '<span class="bos-team-empty">No ranked</span>';
+      return '<tr>' +
+        '<td>' + (bosState.disc === "all" ? '<span class="bos-disc-tag">' + esc(ev.disc) + '</span>' : '') + '<strong>' + esc(ev.short) + '</strong></td>' +
+        '<td class="' + (wA ? 'bos-h2h-win' : '') + '">' + cellA + '</td>' +
+        '<td class="' + (wB ? 'bos-h2h-win' : '') + '">' + cellB + '</td>' +
+      '</tr>';
+    }).filter(Boolean).join("");
+
+    var metrics = [
+      ["Power Points", ra.powerPts, rb.powerPts],
+      ["Gold (#1)", ra.gold, rb.gold],
+      ["Total Podiums", ra.podiums, rb.podiums],
+      ["Top-10 Finishes", ra.top10, rb.top10],
+      ["Virtual Team Titles", ra.teamTitles, rb.teamTitles],
+      ["APS-Ranked Shooters", ra.rankedShooters, rb.rankedShooters],
+      ["Official Nat. Records", ra.natRecords, rb.natRecords],
+      ["Olympians", ra.olympians, rb.olympians]
+    ];
+    var barsHtml = '<div class="bos-h2h-bars">' + metrics.map(function (mm) {
+      var lbl = mm[0], va = mm[1], vb = mm[2];
+      var mx = Math.max(va, vb, 1);
+      var pa = Math.round((va / mx) * 100);
+      var pb = Math.round((vb / mx) * 100);
+      return '<div class="bos-tug-row">' +
+        '<div class="bos-tug-val left' + (va > vb ? ' win' : '') + '">' + va + '</div>' +
+        '<div class="bos-tug-track left"><div class="bos-tug-fill" style="width:' + pa + '%;background:' + ma.color + '"></div></div>' +
+        '<div class="bos-tug-label">' + esc(lbl) + '</div>' +
+        '<div class="bos-tug-track right"><div class="bos-tug-fill" style="width:' + pb + '%;background:' + mb.color + '"></div></div>' +
+        '<div class="bos-tug-val right' + (vb > va ? ' win' : '') + '">' + vb + '</div>' +
+      '</div>';
+    }).join("") + '</div>';
+
+    var banner = '<div class="bos-h2h-banner">' +
+      '<div>' + bosChip(ra.st) + ' <strong>' + esc(ma.name) + '</strong> vs ' + bosChip(rb.st) + ' <strong>' + esc(mb.name) + '</strong></div>' +
+      '<div class="bos-h2h-scoreline">Event Score: ' + esc(ra.st) + ' ' + evWinsA + ' – ' + evWinsB + ' ' + esc(rb.st) + (evTies ? ' (' + evTies + ' tied)' : '') + '</div>' +
+    '</div>';
+
+    var evTbl = evRows
+      ? '<div class="tbl-wrap bos-tbl-wrap"><table class="rank-tbl bos-h2h-evtbl"><thead><tr><th>Event</th><th>' + esc(ra.st) + ' Top Ranked (+ Team)</th><th>' + esc(rb.st) + ' Top Ranked (+ Team)</th></tr></thead><tbody>' + evRows + '</tbody></table></div>'
+      : '<p class="bos-team-empty">No overlapping ranked events for these two states in the selected filter.</p>';
+
+    $("bos-h2h-body").innerHTML = banner + barsHtml + evTbl;
+  }
+
+  function bosBindEvents() {
+    document.querySelectorAll("#bos-disc-pills button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bosState.disc = b.dataset.bdisc;
+        bosState.teamEv = "all";
+        bosState.a = null; bosState.b = null;
+        bosRenderView();
+        setHash(buildViewHash("states"), false);
+      });
+    });
+    document.querySelectorAll("#bos-scope-pills button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bosState.scope = b.dataset.bscope;
+        bosState.teamEv = "all";
+        bosRenderView();
+        setHash(buildViewHash("states"), false);
+      });
+    });
+    document.querySelectorAll("#bos-sort-pills button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bosState.sort = b.dataset.bsort;
+        bosRenderView();
+        setHash(buildViewHash("states"), false);
+      });
+    });
+    if ($("bos-team-ev")) {
+      $("bos-team-ev").addEventListener("change", function () {
+        bosState.teamEv = this.value;
+        bosRenderView();
+      });
+    }
+    if ($("bos-h2h-a")) {
+      $("bos-h2h-a").addEventListener("change", function () {
+        bosState.a = this.value;
+        bosRenderH2H(bosActiveSlice());
+        setHash(buildViewHash("states"), false);
+      });
+    }
+    if ($("bos-h2h-b")) {
+      $("bos-h2h-b").addEventListener("change", function () {
+        bosState.b = this.value;
+        bosRenderH2H(bosActiveSlice());
+        setHash(buildViewHash("states"), false);
+      });
+    }
+    document.querySelectorAll("#bos-h2h-presets button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var parts = (b.dataset.h2h || "").split(",");
+        if (parts.length === 2) {
+          bosState.a = parts[0]; bosState.b = parts[1];
+          bosRenderH2H(bosActiveSlice());
+          setHash(buildViewHash("states"), false);
+        }
+      });
+    });
+    document.addEventListener("click", function (ev) {
+      var openBtn = ev.target.closest && ev.target.closest("button[data-bos-open-name]");
+      if (openBtn) {
+        profFrom = "states";
+        openShooterByName(openBtn.dataset.bosOpenSp, openBtn.dataset.bosOpenName);
+        return;
+      }
+      var jumpBtn = ev.target.closest && ev.target.closest("button[data-bos-jump-ev]");
+      if (jumpBtn) {
+        var sp = jumpBtn.dataset.bosJumpSp;
+        var evCode = jumpBtn.dataset.bosJumpEv;
+        ensureSportLoaded(sp).then(function () {
+          applySportData(sp);
+          state.ev = evCode;
+          state.ranked = true;
+          if ($("ranked")) $("ranked").checked = true;
+          setView("rankings");
+          window.scrollTo(0, 0);
+        });
+        return;
+      }
+      var row = ev.target.closest && (ev.target.closest("tr[data-bos-row]") || ev.target.closest(".bos-powerbar-seg[data-bos-pick]"));
+      if (row) {
+        var st = row.dataset.bosRow || row.dataset.bosPick;
+        if (st && st !== bosState.a) {
+          bosState.b = (st === bosState.b) ? bosState.a : bosState.b;
+          bosState.a = st;
+          bosRenderH2H(bosActiveSlice());
+          setHash(buildViewHash("states"), false);
+          if ($("bos-h2h-section")) $("bos-h2h-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
   hrBindEvents();
+  bosBindEvents();
 
   /* ===================== PUSH 2: Unified Cross-Discipline Header Search (/) ===================== */
   var gsActiveIdx = 0;
