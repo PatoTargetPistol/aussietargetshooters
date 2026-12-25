@@ -55,8 +55,8 @@ button{font-family:inherit}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
 .topbar-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;letter-spacing:.01em}
 .topbar-logo{width:30px;height:30px;flex:none}
-.mainnav{display:flex;align-items:center;gap:26px}
-.mainnav button{appearance:none;border:0;background:none;color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;padding:18px 0;cursor:pointer;opacity:.92}
+.mainnav{display:flex;align-items:center;gap:16px}
+.mainnav button{appearance:none;border:0;background:none;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;padding:18px 0;cursor:pointer;opacity:.92;white-space:nowrap}
 .mainnav button:hover{opacity:1}
 .mainnav .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:inline-block}
 .mainnav button[aria-selected="true"]{opacity:1}
@@ -1142,6 +1142,140 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 .aps-note-calc{display:block;width:100%;font-size:11.5px;color:#3d5866;margin-top:2px}
 
 
+/* ===================== Honours & Records ===================== */
+.hr-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.hr-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.03em;line-height:1.25;white-space:nowrap;border:1px solid transparent}
+.hr-badge.b-oly{background:#004D2C;color:#FFCD00;border-color:#004D2C}
+.hr-badge.b-para{background:#0B3D26;color:#FFE26A;border-color:#0B3D26}
+.hr-badge.b-cwg{background:#EAF5EF;color:#004D2C;border-color:#9ED0B6}
+.hr-badge.b-medal{background:#FFF6D1;color:#6E4F00;border-color:#E7C347}
+.hr-badge.b-natrec{background:#006B3F;color:#fff;border-color:#006B3F}
+.hr-badge.b-strec{background:#F1F6F3;color:#143828;border-color:#B7CEBF}
+
+/* Profile Honours & Records Card */
+.hr-prof-card{background:#fff;border:1px solid #DCE5DF;border-top:3px solid var(--gold-2);border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:0 2px 10px rgba(8,36,22,.04)}
+.hr-prof-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.hr-prof-head h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--green-ink);display:flex;align-items:center;gap:8px}
+.hr-prof-head .hr-prof-link{appearance:none;border:0;background:none;color:var(--green);font-size:.8rem;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.hr-prof-bio{margin:0 0 12px;font-size:.9rem;line-height:1.55;color:#1D2E25}
+.hr-prof-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hr-prof-sub{background:#F7FAF8;border:1px solid #E1EAE4;border-radius:10px;padding:12px 14px}
+.hr-prof-sub h4{margin:0 0 8px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep)}
+.hr-prof-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.hr-prof-list li{font-size:.84rem;line-height:1.4;color:#1A2E24;padding-bottom:6px;border-bottom:1px solid #E7EFEA}
+.hr-prof-list li:last-child{padding-bottom:0;border-bottom:none}
+.hr-prof-list .hr-meta{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
+.hr-medal-chip{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:800;margin-left:5px;vertical-align:middle}
+.hr-medal-chip.m-gold{background:#FFCD00;color:#2B2000}
+.hr-medal-chip.m-silver{background:#D5DCE3;color:#26323D}
+.hr-medal-chip.m-bronze{background:#D79A6B;color:#2D1505}
+.hr-prof-foot{margin:12px 0 0;font-size:.74rem;color:var(--muted)}
+
+/* Dedicated Honours & Records View */
+.hr-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hr-head-row .section-h{margin:14px 0 0;flex:1;min-width:260px}
+.hr-tabs{display:inline-flex;background:#E5EFE9;border:1px solid #C8DDD0;border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.hr-tabs button{appearance:none;border:0;background:transparent;color:var(--green-ink);font-size:.84rem;font-weight:800;padding:9px 16px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s}
+.hr-tabs button[aria-selected="true"]{background:var(--green-deep);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hr-tabs button:hover:not([aria-selected="true"]){background:rgba(0,107,63,.1)}
+
+.hr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.hr-kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 15px}
+.hr-kpi.gold{border-left-color:var(--gold-2)}
+.hr-kpi .kv{font-size:1.55rem;font-weight:800;color:var(--green-ink);line-height:1.1}
+.hr-kpi .kl{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.hr-kpi .ks{font-size:.74rem;color:var(--muted);margin-top:2px}
+
+.hr-filter-card{padding:16px 18px;margin-bottom:14px}
+.hr-filters{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+.hr-fgroup{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hr-flabel{font-size:.71rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hr-pills{display:flex;flex-wrap:wrap;gap:6px}
+.hr-pills button{appearance:none;border:1px solid #C6D6CC;background:#fff;color:#183327;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hr-pills button:hover{border-color:var(--green);background:#F2F8F4}
+.hr-pills button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.hr-fgroup select,.hr-fgroup input[type="search"]{border:1px solid #C6D6CC;border-radius:8px;padding:7px 11px;font-size:.86rem;font-family:inherit;background:#fff;color:var(--ink);min-width:165px}
+.hr-fsearch{flex:1;min-width:200px}
+.hr-fsearch input{width:100%}
+.hr-count-bar{font-size:.83rem;font-weight:700;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+
+/* International Honours Cards Grid */
+.hr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:20px}
+.hr-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 4px rgba(11,61,38,.04)}
+.hr-card.is-historic{background:#FCFDFB;border-color:#D6DFD8}
+.hr-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hr-card-name{margin:0;font-size:1.08rem;font-weight:800;color:var(--green-ink);line-height:1.2}
+.hr-card-disc{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#EAF5EF;color:var(--green-deep);white-space:nowrap;flex:none}
+.hr-card-bio{margin:0;font-size:.85rem;line-height:1.5;color:#26382E}
+.hr-card-games{display:flex;flex-wrap:wrap;gap:6px}
+.hr-game-chip{font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px;background:#F3F7F4;border:1px solid #DCE6DF;color:#1D3529}
+.hr-card-foot{margin-top:auto;padding-top:8px;border-top:1px solid #ECF1ED;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hr-prof-btn{appearance:none;border:1px solid var(--green);background:var(--green);color:#fff;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:7px;cursor:pointer}
+.hr-prof-btn:hover{background:var(--green-deep)}
+.hr-hist-pill{font-size:.74rem;font-weight:700;color:#5D6D64;background:#EFF3F0;border:1px solid #D7E0DA;padding:4px 9px;border-radius:999px}
+
+/* Records Table & Mobile Cards */
+.hr-rec-card{padding:0;overflow:hidden;margin-bottom:16px}
+.hr-rec-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.hr-rec-tbl{width:100%;min-width:0!important;border-collapse:collapse;font-size:.81rem;table-layout:fixed}
+table.hr-rec-tbl th:nth-child(1){width:82px}
+table.hr-rec-tbl th:nth-child(2){width:78px}
+table.hr-rec-tbl th:nth-child(3){width:175px}
+table.hr-rec-tbl th:nth-child(4){width:96px}
+table.hr-rec-tbl th:nth-child(5){width:130px}
+table.hr-rec-tbl th:nth-child(6){width:82px}
+table.hr-rec-tbl th:nth-child(7){width:155px}
+table.hr-rec-tbl th:nth-child(8){width:86px}
+table.hr-rec-tbl td{word-wrap:break-word;overflow-wrap:break-word}
+table.hr-rec-tbl th{background:#F3F7F4;color:var(--green-ink);font-size:.69rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left!important;padding:10px 8px;border-bottom:2px solid #D5E2DA;white-space:nowrap}
+table.hr-rec-tbl td{padding:9px 8px;border-bottom:1px solid #E9F0EB;vertical-align:top;color:#182C22;text-align:left!important}
+table.hr-rec-tbl th:nth-child(6),table.hr-rec-tbl td.hr-score-val{text-align:right!important}
+table.hr-rec-tbl tr:last-child td{border-bottom:none}
+table.hr-rec-tbl tr:hover td{background:#F8FBF9}
+.hr-scope-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.hr-scope-pill.sc-nat{background:#004D2C;color:#FFCD00}
+.hr-scope-pill.sc-st{background:#E8F2EC;color:#0B3D26;border:1px solid #BBD6C6}
+.hr-score-val{font-weight:800;color:var(--green-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hr-holder-link{appearance:none;border:0;background:none;padding:0;color:var(--green);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-align:left}
+.hr-holder-link:hover{color:var(--green-deep)}
+.hr-rec-mobile-list{display:none}
+.hr-rec-mcard{padding:14px 15px;border-bottom:1px solid #E5ECE7;display:flex;flex-direction:column;gap:6px}
+.hr-rec-mcard:last-child{border-bottom:none}
+.hr-rec-mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hr-rec-mev{font-weight:800;font-size:.94rem;color:var(--green-ink)}
+.hr-rec-mmeta{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+
+/* Coverage Note */
+.hr-coverage{padding:16px 18px;margin-bottom:14px}
+.hr-coverage h3{margin:0 0 6px;font-size:.96rem;font-weight:800;color:var(--green-ink)}
+.hr-coverage p.hr-cov-intro{margin:0 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}
+.hr-cov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hr-cov-item{background:#F7FAF8;border:1px solid #E0E9E3;border-radius:9px;padding:10px 12px;font-size:.8rem}
+.hr-cov-item.is-pub{border-left:3px solid var(--green)}
+.hr-cov-item.is-none{border-left:3px solid #B7C4BC;background:#FAFBF9}
+.hr-cov-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.hr-cov-head strong{color:var(--green-ink);font-size:.82rem}
+.hr-cov-stat{font-size:.68rem;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.hr-cov-stat.pub{background:#E3F3EA;color:#005230}
+.hr-cov-stat.none{background:#ECEFED;color:#55645B}
+.hr-cov-note{margin:0;color:#45554C;line-height:1.4}
+.hr-source-note{margin-top:8px}
+
+@media (max-width: 900px){
+  .hr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 720px){
+  .hr-grid{grid-template-columns:1fr}
+  .hr-rec-table-wrap{display:none}
+  .hr-rec-mobile-list{display:block}
+  .hr-tabs{width:100%}
+  .hr-tabs button{flex:1;text-align:center;padding:9px 10px;font-size:.8rem}
+  .hr-fsearch{min-width:100%}
+  .hr-fgroup select,.hr-fgroup input[type="search"]{width:100%;min-width:0}
+  .hr-prof-sections{grid-template-columns:1fr}
+}
+
+
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prof-avatar.st-NSW{background:linear-gradient(145deg,#00529B,#003A70);color:#fff}
@@ -1284,6 +1418,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <button type="button" role="tab" data-view="competitions" aria-selected="false"><span>Results</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="athletes" aria-selected="false"><span>Athletes</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="compare" aria-selected="false"><span>Compare</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="honours" aria-selected="false"><span>Honours &amp; Records</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
     </div>
   </header>
@@ -1716,6 +1851,109 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       </div>
     </section>
 
+    <!-- ============ HONOURS & RECORDS ============ -->
+    <section class="view" id="view-honours" hidden aria-labelledby="honours-h">
+      <div class="wrap">
+        <div class="hr-head-row">
+          <div class="section-h">
+            <h2 id="honours-h">Australian Honours &amp; Records</h2>
+            <p>Celebrating Australia's Olympic, Paralympic, Commonwealth Games &amp; international shooting history alongside verified National and State ISSF records.</p>
+          </div>
+          <div class="hr-tabs" id="hr-subtabs" role="tablist" aria-label="Honours and Records sections">
+            <button type="button" role="tab" data-hrtab="honours" aria-selected="true">International Honours &amp; History</button>
+            <button type="button" role="tab" data-hrtab="records" aria-selected="false">National &amp; State Records</button>
+          </div>
+        </div>
+        <div class="hr-kpis" id="hr-kpis"></div>
+
+        <!-- Sub-view 1: International Honours -->
+        <div id="hr-panel-honours">
+          <div class="panel-card hr-filter-card">
+            <div class="hr-filters">
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Discipline</span>
+                <div class="hr-pills" id="hr-h-disc" role="group" aria-label="Filter honours by discipline">
+                  <button type="button" data-hdisc="all" aria-pressed="true">All</button>
+                  <button type="button" data-hdisc="pistol" aria-pressed="false">Pistol</button>
+                  <button type="button" data-hdisc="rifle" aria-pressed="false">Rifle</button>
+                  <button type="button" data-hdisc="shotgun" aria-pressed="false">Shotgun</button>
+                </div>
+              </div>
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Honour category</span>
+                <div class="hr-pills" id="hr-h-cat" role="group" aria-label="Filter honours by category">
+                  <button type="button" data-hcat="all" aria-pressed="true">All</button>
+                  <button type="button" data-hcat="Olympian" aria-pressed="false">Olympian</button>
+                  <button type="button" data-hcat="Paralympian" aria-pressed="false">Paralympian</button>
+                  <button type="button" data-hcat="Commonwealth Games" aria-pressed="false">Commonwealth Games</button>
+                  <button type="button" data-hcat="International Medallist" aria-pressed="false">International Medallist</button>
+                </div>
+              </div>
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Dataset status</span>
+                <div class="hr-pills" id="hr-h-status" role="group" aria-label="Filter by active or historic">
+                  <button type="button" data-hstatus="all" aria-pressed="true">All</button>
+                  <button type="button" data-hstatus="active" aria-pressed="false">Active 2024+</button>
+                  <button type="button" data-hstatus="historic" aria-pressed="false">Historic Legends</button>
+                </div>
+              </div>
+              <div class="hr-fgroup hr-fsearch">
+                <label class="hr-flabel" for="hr-h-q">Search athlete</label>
+                <input type="search" id="hr-h-q" placeholder="Search name, Games, event…" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="hr-count-bar" id="hr-h-count"></div>
+          <div class="hr-grid" id="hr-h-grid"></div>
+        </div>
+
+        <!-- Sub-view 2: National & State Records -->
+        <div id="hr-panel-records" hidden>
+          <div class="panel-card hr-filter-card">
+            <div class="hr-filters">
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Discipline</span>
+                <div class="hr-pills" id="hr-r-disc" role="group" aria-label="Filter records by discipline">
+                  <button type="button" data-rdisc="all" aria-pressed="true">All</button>
+                  <button type="button" data-rdisc="pistol" aria-pressed="false">Pistol</button>
+                  <button type="button" data-rdisc="rifle" aria-pressed="false">Rifle</button>
+                  <button type="button" data-rdisc="shotgun" aria-pressed="false">Shotgun</button>
+                </div>
+              </div>
+              <div class="hr-fgroup">
+                <span class="hr-flabel">Level</span>
+                <div class="hr-pills" id="hr-r-level" role="group" aria-label="Filter records by level">
+                  <button type="button" data-rlevel="all" aria-pressed="true">All</button>
+                  <button type="button" data-rlevel="national" aria-pressed="false">National</button>
+                  <button type="button" data-rlevel="state" aria-pressed="false">State</button>
+                </div>
+              </div>
+              <div class="hr-fgroup" id="hr-r-state-wrap">
+                <label class="hr-flabel" for="hr-r-state">State</label>
+                <select id="hr-r-state">
+                  <option value="all">All published states</option>
+                  <option value="VIC">VIC</option>
+                  <option value="QLD">QLD</option>
+                </select>
+              </div>
+              <div class="hr-fgroup hr-fsearch">
+                <label class="hr-flabel" for="hr-r-q">Search records</label>
+                <input type="search" id="hr-r-q" placeholder="Search holder, event, venue…" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="hr-count-bar" id="hr-r-count"></div>
+          <div class="panel-card hr-rec-card">
+            <div class="hr-rec-table-wrap" id="hr-r-table"></div>
+            <div class="hr-rec-mobile-list" id="hr-r-mobile"></div>
+          </div>
+          <div class="panel-card hr-coverage" id="hr-r-coverage"></div>
+        </div>
+
+        <p class="fineprint hr-source-note">Compiled from publicly accessible competition records and official Australian sporting archives. Honours &amp; Records are informational only and do not affect APS rankings or domestic averages.</p>
+      </div>
+    </section>
+
     <section class="view" id="view-grades" hidden aria-labelledby="grades-h">
       <div class="wrap">
         <div class="prof-toolbar">
@@ -1760,8 +1998,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=f32de87e98"></script>
-<script src="data-pistol.js?v=895c8c97ac"></script>
+<script src="data-index.js?v=936918057d"></script>
+<script src="data-pistol.js?v=66be3b50a4"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2085,6 +2323,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (state.cat && state.cat !== "all") qs.push("cat=" + encodeURIComponent(state.cat));
       if (state.ast && state.ast !== "all") qs.push("st=" + encodeURIComponent(state.ast));
       if (state.aq && state.aq.trim()) qs.push("q=" + encodeURIComponent(state.aq.trim()));
+    } else if (v === "honours") {
+      base = "#honours";
+      if (hrState.tab && hrState.tab !== "honours") qs.push("tab=" + encodeURIComponent(hrState.tab));
+      if (hrState.tab === "records") {
+        if (hrState.rDisc !== "all") qs.push("disc=" + encodeURIComponent(hrState.rDisc));
+        if (hrState.rLevel !== "all") qs.push("level=" + encodeURIComponent(hrState.rLevel));
+        if (hrState.rState !== "all") qs.push("st=" + encodeURIComponent(hrState.rState));
+        if (hrState.rQ && hrState.rQ.trim()) qs.push("q=" + encodeURIComponent(hrState.rQ.trim()));
+      } else {
+        if (hrState.hDisc !== "all") qs.push("disc=" + encodeURIComponent(hrState.hDisc));
+        if (hrState.hCat !== "all") qs.push("cat=" + encodeURIComponent(hrState.hCat));
+        if (hrState.hStatus !== "all") qs.push("status=" + encodeURIComponent(hrState.hStatus));
+        if (hrState.hQ && hrState.hQ.trim()) qs.push("q=" + encodeURIComponent(hrState.hQ.trim()));
+      }
     }
     return qs.length ? base + "?" + qs.join("&") : base;
   }
@@ -2116,6 +2368,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       competitions: [sl + " events &amp; results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
       athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
       compare: ["Side-by-side comparison", sl + " Compare Shooters", "Compare any two " + sLo + " shooters side-by-side — KPIs, overlaid progression chart, and shared-meet record."],
+      honours: ["Australian shooting history", "Honours &amp; Records", "Olympic, Paralympic &amp; Commonwealth Games representatives alongside verified Australian National and State ISSF records."],
       grades: ["Official grading systems", "Official Grade Tables", "Published national ISSF grading tables for Pistol, Rifle and Shotgun in Australia."]
     };
     var h = HERO[state.view] || HERO.rankings;
@@ -2190,7 +2443,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (empty && state.cat === c) state.cat = "all";
       b.setAttribute("aria-pressed", String(c === state.cat));
     });
-    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades";
+    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades" || state.view === "honours";
   }
 
   /* ---------- overview ---------- */
@@ -2763,11 +3016,11 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var p = profs.filter(function (x) { return x.ei === profEi; })[0] || null;
     var code = profCode;
 
-    $("prof-back-label").textContent = profFrom === "competitions" ? "Back to competitions" : profFrom === "athletes" ? "Back to athletes" : profFrom === "overview" ? "Back to overview" : profFrom === "highscores" ? "Back to high scores" : "Back to rankings";
+    $("prof-back-label").textContent = profFrom === "competitions" ? "Back to competitions" : profFrom === "athletes" ? "Back to athletes" : profFrom === "overview" ? "Back to overview" : profFrom === "highscores" ? "Back to high scores" : profFrom === "honours" ? "Back to honours & records" : "Back to rankings";
     $("prof-evtabs").innerHTML = tabs.length > 1 ? tabs.map(function (x) {
       return '<button type="button" role="tab" data-ei="' + (x.ei == null ? "" : x.ei) + '" data-code="' + esc(x.code) + '" aria-selected="' + (x.code === code) + '">' + esc(codeName(x.code)) + "</button>";
     }).join("") : "";
-    if (!code) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; if ($("pf-host")) $("pf-host").innerHTML = ""; if ($("v2-blurb-host")) $("v2-blurb-host").innerHTML = ""; if ($("v2-top-host")) $("v2-top-host").innerHTML = ""; if ($("v2-bottom-host")) $("v2-bottom-host").innerHTML = ""; return; }
+    if (!code) { $("hero-athlete").innerHTML = "<h1>" + esc(NAMES[ni]) + "</h1>"; $("prof-head").innerHTML = ""; if ($("pf-host")) $("pf-host").innerHTML = ""; if ($("v2-blurb-host")) $("v2-blurb-host").innerHTML = ""; if ($("hr-profile-host")) $("hr-profile-host").innerHTML = ""; if ($("v2-top-host")) $("v2-top-host").innerHTML = ""; if ($("v2-bottom-host")) $("v2-bottom-host").innerHTML = ""; return; }
 
     var endRows = p ? endorsedRowsFor(ni, p.ei) : [];
     var stRows = stateRowsFor(ni, code);
@@ -2824,6 +3077,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       '<div class="prof-avatar ' + v2StCls + '" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" opacity="0.28"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/></g></svg><span class="ini">' + esc(initials(NAMES[ni]).toUpperCase()) + "</span>" + (v2St ? '<span class="st-pill">' + esc(v2St) + "</span>" : "") + "</div>" +
       '<div class="prof-info"><div class="prof-head-top"><div><h2>' + esc(NAMES[ni]) + (stateOnly ? " " + stateOnlyBadge(ni) : "") + '</h2><p class="prof-ev">' + esc(codeFullName(code)) + " · " + summary + "</p></div>" +
       '<div class="prof-actions">' + w2StarBtnHtml(state.sport, NAMES[ni], true) + '<button type="button" class="prof-cmp-btn" id="btn-prof-cmp" title="Compare with another shooter">⇄ Compare with…</button><button type="button" class="share-card-btn" id="btn-share-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share / Save Athlete Card</button></div></div>' +
+      hrProfileBadgesHtml(ni) +
       v2BuildIdentityStrip(ni, code, tabs.length) +
       '<div class="prof-kpis">' + kpis + "</div>" + "</div>";
     var scBtn = $("btn-share-card");
@@ -2831,6 +3085,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var cmpBtn = $("btn-prof-cmp");
     if (cmpBtn) cmpBtn.onclick = function () { w2OpenCompareFor(state.sport, NAMES[ni], code); };
     v2RenderBlurb(ni);
+    hrRenderProfileCard(ni);
     v2RenderHonoursAndMulti(ni, code, scope);
 
     var headEl = $("prof-scope-host");
@@ -3284,7 +3539,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "profile", "grades", "syncing"];
+  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "honours", "profile", "grades", "syncing"];
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
     ensureSportLoaded(sp).then(function () {
@@ -3311,7 +3566,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 
   function setView(v, keepHash) {
     state.view = v;
-    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria";
+    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria" && v !== "honours";
     VIEWS.forEach(function (x) {
       var el = $("view-" + x);
       if (!el) return;
@@ -3336,6 +3591,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (v === "upcoming") renderUpcoming();
       if (v === "criteria") renderCriteria();
       if (v === "compare") w2RenderCompare();
+      if (v === "honours") hrRenderView();
       if (v === "grades") ogRenderGrades();
     }
     renderHero(); renderPills();
@@ -3628,6 +3884,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       } else if (h === "compare") {
         w2CompareParams = { a: params.a || null, b: params.b || null, ev: params.ev || null };
         setView("compare", true);
+      } else if (h === "honours") {
+        hrState.tab = params.tab === "records" ? "records" : "honours";
+        if (hrState.tab === "records") {
+          hrState.rDisc = params.disc || "all";
+          hrState.rLevel = params.level || "all";
+          hrState.rState = params.st || "all";
+          hrState.rQ = params.q || "";
+        } else {
+          hrState.hDisc = params.disc || "all";
+          hrState.hCat = params.cat || "all";
+          hrState.hStatus = params.status || "all";
+          hrState.hQ = params.q || "";
+        }
+        setView("honours", true);
       } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
         if (h === "rankings") { w2LbMode = "rankings"; w2SyncLbModeButtons(); }
         setView(h, true);
@@ -6113,6 +6383,357 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     w2SyncHomePinBtn();
   }
 
+
+  /* =========================================================================
+   * HONOURS & RECORDS (Profile Badges + Lazy-Loaded Directory)
+   * ========================================================================= */
+  var hrState = {
+    tab: "honours",
+    hDisc: "all",
+    hCat: "all",
+    hStatus: "all",
+    hQ: "",
+    rDisc: "all",
+    rLevel: "all",
+    rState: "all",
+    rQ: ""
+  };
+
+  function hrBadgeClass(b) {
+    if (b === "Olympian") return "b-oly";
+    if (b === "Paralympian") return "b-para";
+    if (b === "Commonwealth Games") return "b-cwg";
+    if (b === "International Medallist") return "b-medal";
+    if (b === "National Record Holder") return "b-natrec";
+    return "b-strec";
+  }
+
+  function hrMedalChipHtml(m) {
+    var med = String(m || "");
+    var lo = med.toLowerCase();
+    var cls = lo === "gold" ? "m-gold" : lo === "silver" ? "m-silver" : "m-bronze";
+    return '<span class="hr-medal-chip ' + cls + '">' + esc(med) + "</span>";
+  }
+
+  function hrProfileData(ni) {
+    var map = CUR && CUR.raw && CUR.raw.honours;
+    return (map && map[String(ni)]) || null;
+  }
+
+  function hrProfileBadgesHtml(ni) {
+    var h = hrProfileData(ni);
+    if (!h || !h.badges || !h.badges.length) return "";
+    return '<div class="hr-badge-row" aria-label="Honours and records badges">' +
+      h.badges.map(function (b) {
+        return '<span class="hr-badge ' + hrBadgeClass(b) + '">' + esc(b) + "</span>";
+      }).join("") +
+      "</div>";
+  }
+
+  function hrRenderProfileCard(ni) {
+    var host = $("hr-profile-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "hr-profile-host";
+      var anchor = $("v2-blurb-host") || $("prof-head");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+    }
+    var h = hrProfileData(ni);
+    if (!h) {
+      host.innerHTML = "";
+      return;
+    }
+
+    var blocks = [];
+    // Games & International Appearances
+    var gamesItems = [];
+    (h.olympics || []).forEach(function (g) {
+      var mHtml = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+      var evTxt = (g.events || []).join(" · ");
+      gamesItems.push("<li><strong>" + esc(g.year + " " + g.city + " Olympic Games") + "</strong>" + mHtml + (evTxt ? '<span class="hr-meta">' + esc(evTxt) + "</span>" : "") + "</li>");
+    });
+    (h.paralympics || []).forEach(function (g) {
+      var mHtml = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+      var evTxt = (g.events || []).join(" · ");
+      gamesItems.push("<li><strong>" + esc(g.year + " " + g.city + " Paralympic Games") + "</strong>" + mHtml + (evTxt ? '<span class="hr-meta">' + esc(evTxt) + "</span>" : "") + "</li>");
+    });
+    (h.cwg || []).forEach(function (g) {
+      var mHtml = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+      var evTxt = (g.events || []).join(" · ");
+      gamesItems.push("<li><strong>" + esc(g.year + " " + g.city + " Commonwealth Games") + "</strong>" + mHtml + (evTxt ? '<span class="hr-meta">' + esc(evTxt) + "</span>" : "") + "</li>");
+    });
+    (h.intlMedals || []).forEach(function (m) {
+      gamesItems.push("<li><strong>" + esc((m.year ? m.year + " " : "") + m.competition) + "</strong>" + hrMedalChipHtml(m.medal) +
+        '<span class="hr-meta">' + esc([m.event, m.location].filter(Boolean).join(" · ")) + "</span></li>");
+    });
+    if (gamesItems.length) {
+      blocks.push('<div class="hr-prof-sub"><h4>International Honours</h4><ul class="hr-prof-list">' + gamesItems.join("") + "</ul></div>");
+    }
+
+    // National & State Records
+    if (h.records && h.records.length) {
+      var recItems = h.records.map(function (r) {
+        var lvl = r.scope === "national" ? "National Record" : ((r.state ? r.state + " " : "") + "State Record");
+        var scStr = r.score + (r.innerTens != null && r.innerTens !== "" ? " (" + r.innerTens + "x)" : "");
+        var metaParts = [r.category, r.recordType, r.dateSet, r.venue].filter(Boolean);
+        return "<li><strong>" + esc(r.event) + " — " + esc(scStr) + '</strong> <span class="hr-scope-pill ' + (r.scope === "national" ? "sc-nat" : "sc-st") + '">' + esc(lvl) + "</span>" +
+          (metaParts.length ? '<span class="hr-meta">' + esc(metaParts.join(" · ")) + "</span>" : "") + "</li>";
+      }).join("");
+      blocks.push('<div class="hr-prof-sub"><h4>Australian &amp; State Records (' + h.records.length + ')</h4><ul class="hr-prof-list">' + recItems + "</ul></div>");
+    }
+
+    host.innerHTML =
+      '<div class="hr-prof-card">' +
+      '<div class="hr-prof-head"><h3>Honours &amp; Records</h3><button type="button" class="hr-prof-link" id="hr-open-dir-btn">Browse full Honours &amp; Records →</button></div>' +
+      (h.bio ? '<p class="hr-prof-bio">' + esc(h.bio) + "</p>" : "") +
+      (blocks.length ? '<div class="hr-prof-sections">' + blocks.join("") + "</div>" : "") +
+      '<p class="hr-prof-foot">Compiled from publicly accessible competition records.</p>' +
+      "</div>";
+    var btn = $("hr-open-dir-btn");
+    if (btn) btn.onclick = function () { setView("honours"); window.scrollTo(0, 0); };
+  }
+
+  function ensureHonoursLoaded() {
+    if (window.ATS_HONOURS) return Promise.resolve(window.ATS_HONOURS);
+    var src = IDX && IDX.bundles && IDX.bundles.honours;
+    if (!src) return Promise.resolve(null);
+    return loadScriptOnce(src).then(function () { return window.ATS_HONOURS || null; });
+  }
+
+  function hrSyncControls() {
+    document.querySelectorAll("#hr-subtabs button").forEach(function (b) {
+      b.setAttribute("aria-selected", String(b.dataset.hrtab === hrState.tab));
+    });
+    if ($("hr-panel-honours")) $("hr-panel-honours").hidden = hrState.tab !== "honours";
+    if ($("hr-panel-records")) $("hr-panel-records").hidden = hrState.tab !== "records";
+
+    document.querySelectorAll("#hr-h-disc button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hdisc === hrState.hDisc)); });
+    document.querySelectorAll("#hr-h-cat button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hcat === hrState.hCat)); });
+    document.querySelectorAll("#hr-h-status button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hstatus === hrState.hStatus)); });
+    if ($("hr-h-q") && $("hr-h-q").value !== hrState.hQ) $("hr-h-q").value = hrState.hQ;
+
+    document.querySelectorAll("#hr-r-disc button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rdisc === hrState.rDisc)); });
+    document.querySelectorAll("#hr-r-level button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rlevel === hrState.rLevel)); });
+    if ($("hr-r-state-wrap")) $("hr-r-state-wrap").hidden = hrState.rLevel === "national";
+    if ($("hr-r-state")) $("hr-r-state").value = hrState.rState;
+    if ($("hr-r-q") && $("hr-r-q").value !== hrState.rQ) $("hr-r-q").value = hrState.rQ;
+  }
+
+  function hrRenderView() {
+    hrSyncControls();
+    if (!window.ATS_HONOURS) {
+      if ($("hr-h-grid")) $("hr-h-grid").innerHTML = '<p class="empty">Loading Honours &amp; Records…</p>';
+      if ($("hr-r-table")) $("hr-r-table").innerHTML = '<p class="empty">Loading records…</p>';
+      ensureHonoursLoaded().then(function () {
+        if (state.view === "honours") hrRenderView();
+      });
+      return;
+    }
+    var HD = window.ATS_HONOURS;
+    var m = HD.meta || {};
+    if ($("hr-kpis")) {
+      $("hr-kpis").innerHTML =
+        '<div class="hr-kpi gold"><div class="kv">' + (m.totalAthletes || 0) + '</div><div class="kl">Honoured Athletes</div><div class="ks">' + (m.matchedActiveAthletes || 0) + ' active 2024+ · ' + (m.historicLegends || 0) + ' historic legends</div></div>' +
+        '<div class="hr-kpi"><div class="kv">' + (m.totalRecords || 0) + '</div><div class="kl">Verified ISSF Records</div><div class="ks">' + (m.nationalRecords || 0) + ' National · ' + (m.stateRecords || 0) + ' State</div></div>' +
+        '<div class="hr-kpi"><div class="kv">' + (m.matchedActiveRecords || 0) + '</div><div class="kl">Active-Profile Records</div><div class="ks">Held by ' + (m.matchedActiveRecordHolders || 0) + ' active shooters</div></div>' +
+        '<div class="hr-kpi gold"><div class="kv">3</div><div class="kl">ISSF Disciplines</div><div class="ks">Pistol · Rifle · Shotgun</div></div>';
+    }
+    if (hrState.tab === "records") {
+      hrRenderRecords(HD);
+    } else {
+      hrRenderHonours(HD);
+    }
+  }
+
+  function hrRenderHonours(HD) {
+    var q = normSearch(hrState.hQ);
+    var rows = (HD.athletes || []).filter(function (a) {
+      if (hrState.hDisc !== "all" && a.discipline !== hrState.hDisc) return false;
+      if (hrState.hCat !== "all" && (a.categories || []).indexOf(hrState.hCat) < 0) return false;
+      if (hrState.hStatus === "active" && !a.active) return false;
+      if (hrState.hStatus === "historic" && a.active) return false;
+      if (q) {
+        var hay = normSearch([a.name, a.discipline, a.bio, (a.tags || []).join(" "), (a.olympics || []).map(function (g) { return g.year + " " + g.city + " " + (g.events || []).join(" "); }).join(" "), (a.paralympics || []).map(function (g) { return g.year + " " + g.city; }).join(" "), (a.cwg || []).map(function (g) { return g.year + " " + g.city; }).join(" ")].join(" "));
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    if ($("hr-h-count")) {
+      $("hr-h-count").textContent = "Showing " + rows.length + " of " + (HD.athletes || []).length + " verified Australian international athletes";
+    }
+    if (!rows.length) {
+      $("hr-h-grid").innerHTML = '<p class="empty">No athletes match the current filters.</p>';
+      return;
+    }
+
+    $("hr-h-grid").innerHTML = rows.map(function (a) {
+      var badges = (a.categories || []).map(function (c) {
+        return '<span class="hr-badge ' + hrBadgeClass(c) + '">' + esc(c) + "</span>";
+      }).join("");
+      var chips = [];
+      (a.olympics || []).forEach(function (g) {
+        var mStr = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+        chips.push('<span class="hr-game-chip">Olympics ' + esc(g.year) + " " + esc(g.city) + mStr + "</span>");
+      });
+      (a.paralympics || []).forEach(function (g) {
+        var mStr = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+        chips.push('<span class="hr-game-chip">Paralympics ' + esc(g.year) + " " + esc(g.city) + mStr + "</span>");
+      });
+      (a.cwg || []).forEach(function (g) {
+        var mStr = (g.medals || []).map(function (m) { return hrMedalChipHtml(m.medal); }).join("");
+        chips.push('<span class="hr-game-chip">CWG ' + esc(g.year) + " " + esc(g.city) + mStr + "</span>");
+      });
+      (a.intlMedals || []).slice(0, 3).forEach(function (m) {
+        chips.push('<span class="hr-game-chip">' + esc((m.year ? m.year + " " : "") + m.competition) + hrMedalChipHtml(m.medal) + "</span>");
+      });
+      var foot = a.active && a.profileName
+        ? '<button type="button" class="hr-prof-btn" data-hr-open-sp="' + esc(a.discipline) + '" data-hr-open-name="' + esc(a.profileName) + '">View active profile →</button>'
+        : '<span class="hr-hist-pill">Historic legend · Pre-2024 archive</span>';
+      return '<article class="hr-card' + (a.active ? "" : " is-historic") + '">' +
+        '<div class="hr-card-top"><h3 class="hr-card-name">' + esc(a.name) + '</h3><span class="hr-card-disc">' + esc(SPORT_LABELS[a.discipline] || a.discipline) + "</span></div>" +
+        '<div class="hr-badge-row">' + badges + "</div>" +
+        (a.bio ? '<p class="hr-card-bio">' + esc(a.bio) + "</p>" : "") +
+        (chips.length ? '<div class="hr-card-games">' + chips.join("") + "</div>" : "") +
+        '<div class="hr-card-foot">' + foot + "</div>" +
+        "</article>";
+    }).join("");
+  }
+
+  function hrHolderHtml(r) {
+    if (!r.holders || !r.holders.length) return esc(r.holder || "—");
+    return r.holders.map(function (h) {
+      if (h.active && h.profileName) {
+        return '<button type="button" class="hr-holder-link" data-hr-open-sp="' + esc(r.discipline) + '" data-hr-open-name="' + esc(h.profileName) + '">' + esc(h.name) + "</button>";
+      }
+      return esc(h.name);
+    }).join(" / ");
+  }
+
+  function hrRenderRecords(HD) {
+    var q = normSearch(hrState.rQ);
+    var rows = (HD.records || []).filter(function (r) {
+      if (hrState.rDisc !== "all" && r.discipline !== hrState.rDisc) return false;
+      if (hrState.rLevel !== "all" && r.scope !== hrState.rLevel) return false;
+      if (hrState.rLevel !== "national" && hrState.rState !== "all" && r.state !== hrState.rState) return false;
+      if (q) {
+        var hay = normSearch([r.holder, r.event, r.category, r.recordType, r.body, r.state || "", r.venue, r.dateSet, r.score].join(" "));
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    if ($("hr-r-count")) {
+      $("hr-r-count").textContent = "Showing " + rows.length + " of " + (HD.records || []).length + " verified ISSF records";
+    }
+
+    if (!rows.length) {
+      var emptyMsg = hrState.rDisc === "shotgun"
+        ? "No ISSF Shotgun records are currently published online by national or state clay target bodies (see coverage summary below)."
+        : "No records match the current filters.";
+      $("hr-r-table").innerHTML = '<p class="empty" style="padding:18px">' + esc(emptyMsg) + "</p>";
+      $("hr-r-mobile").innerHTML = '<p class="empty" style="padding:18px">' + esc(emptyMsg) + "</p>";
+    } else {
+      $("hr-r-table").innerHTML =
+        '<table class="hr-rec-tbl"><thead><tr><th>Level</th><th>Discipline</th><th>Event</th><th>Category</th><th>Type</th><th>Score</th><th>Holder</th><th>Date</th><th>Venue / Meet</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          var lvl = r.scope === "national" ? "National" : (r.state || "State");
+          var sc = r.score + (r.innerTens != null && r.innerTens !== "" ? " (" + r.innerTens + "x)" : "");
+          return "<tr>" +
+            '<td><span class="hr-scope-pill ' + (r.scope === "national" ? "sc-nat" : "sc-st") + '">' + esc(lvl) + "</span></td>" +
+            "<td>" + esc(SPORT_LABELS[r.discipline] || r.discipline) + "</td>" +
+            "<td><strong>" + esc(r.event) + "</strong></td>" +
+            "<td>" + esc(r.category || "—") + "</td>" +
+            "<td>" + esc(r.recordType || "—") + "</td>" +
+            '<td class="hr-score-val">' + esc(sc) + "</td>" +
+            "<td>" + hrHolderHtml(r) + "</td>" +
+            "<td>" + esc(r.dateSet || "—") + "</td>" +
+            "<td>" + esc(r.venue || "—") + "</td>" +
+            "</tr>";
+        }).join("") +
+        "</tbody></table>";
+
+      $("hr-r-mobile").innerHTML = rows.map(function (r) {
+        var lvl = r.scope === "national" ? "National Record" : ((r.state ? r.state + " " : "") + "State Record");
+        var sc = r.score + (r.innerTens != null && r.innerTens !== "" ? " (" + r.innerTens + "x)" : "");
+        return '<div class="hr-rec-mcard">' +
+          '<div class="hr-rec-mtop"><span class="hr-scope-pill ' + (r.scope === "national" ? "sc-nat" : "sc-st") + '">' + esc(lvl) + '</span><span class="hr-score-val">' + esc(sc) + "</span></div>" +
+          '<div class="hr-rec-mev">' + esc(r.event) + (r.category ? " · " + esc(r.category) : "") + "</div>" +
+          "<div><strong>Holder:</strong> " + hrHolderHtml(r) + "</div>" +
+          '<div class="hr-rec-mmeta">' +
+            "<span>" + esc(SPORT_LABELS[r.discipline] || r.discipline) + "</span>" +
+            (r.recordType ? "<span>" + esc(r.recordType) + "</span>" : "") +
+            (r.dateSet ? "<span>" + esc(r.dateSet) + "</span>" : "") +
+            (r.venue ? "<span>" + esc(r.venue) + "</span>" : "") +
+          "</div></div>";
+      }).join("");
+    }
+
+    // Coverage Note
+    var cov = HD.coverage || [];
+    if ($("hr-r-coverage") && cov.length) {
+      var pub = cov.filter(function (c) { return c.status === "published"; });
+      var unpub = cov.filter(function (c) { return c.status !== "published"; });
+      $("hr-r-coverage").innerHTML =
+        "<h3>Records coverage &amp; online publication status</h3>" +
+        '<p class="hr-cov-intro">Australian National and State ISSF records are published separately by each national and state shooting organisation. Currently ' + pub.length + " bodies publish ISSF records online (" + (HD.meta && HD.meta.totalRecords || 0) + " records included above), while " + unpub.length + " bodies do not publish a public ISSF records list online.</p>" +
+        '<div class="hr-cov-grid">' +
+        cov.map(function (c) {
+          var isPub = c.status === "published";
+          return '<div class="hr-cov-item ' + (isPub ? "is-pub" : "is-none") + '">' +
+            '<div class="hr-cov-head"><strong>' + esc(c.body) + '</strong><span class="hr-cov-stat ' + (isPub ? "pub" : "none") + '">' + (isPub ? (c.recordsCount + " published") : "Not published online") + "</span></div>" +
+            '<p class="hr-cov-note">' + esc(c.note) + "</p>" +
+            "</div>";
+        }).join("") +
+        "</div>";
+    }
+  }
+
+  function hrBindEvents() {
+    document.querySelectorAll("#hr-subtabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        hrState.tab = b.dataset.hrtab;
+        hrRenderView();
+        setHash(buildViewHash("honours"), false);
+      });
+    });
+    document.querySelectorAll("#hr-h-disc button").forEach(function (b) {
+      b.addEventListener("click", function () { hrState.hDisc = b.dataset.hdisc; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    });
+    document.querySelectorAll("#hr-h-cat button").forEach(function (b) {
+      b.addEventListener("click", function () { hrState.hCat = b.dataset.hcat; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    });
+    document.querySelectorAll("#hr-h-status button").forEach(function (b) {
+      b.addEventListener("click", function () { hrState.hStatus = b.dataset.hstatus; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    });
+    if ($("hr-h-q")) {
+      $("hr-h-q").addEventListener("input", function () { hrState.hQ = this.value; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    }
+    document.querySelectorAll("#hr-r-disc button").forEach(function (b) {
+      b.addEventListener("click", function () { hrState.rDisc = b.dataset.rdisc; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    });
+    document.querySelectorAll("#hr-r-level button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        hrState.rLevel = b.dataset.rlevel;
+        if (hrState.rLevel === "national") hrState.rState = "all";
+        hrRenderView();
+        setHash(buildViewHash("honours"), false);
+      });
+    });
+    if ($("hr-r-state")) {
+      $("hr-r-state").addEventListener("change", function () { hrState.rState = this.value; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    }
+    if ($("hr-r-q")) {
+      $("hr-r-q").addEventListener("input", function () { hrState.rQ = this.value; hrRenderView(); setHash(buildViewHash("honours"), false); });
+    }
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target.closest && ev.target.closest("button[data-hr-open-name]");
+      if (!btn) return;
+      profFrom = "honours";
+      openShooterByName(btn.dataset.hrOpenSp, btn.dataset.hrOpenName);
+    });
+  }
+
   /* ---------- Bootstrap (after all V2 & Wave 2 constants & functions are initialized) ---------- */
   applySportData("pistol");
   renderHsCallout();
@@ -6120,6 +6741,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   renderOverview();
   bind();
   w2BindEvents();
+  hrBindEvents();
   fillCompSelects();
 
   if (location.hash && location.hash.length > 1) {
