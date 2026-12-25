@@ -1312,6 +1312,98 @@ table.hr-rec-tbl tr:hover td{background:#F8FBF9}
 }
 html, body, .frame { overflow-x: clip; }
 
+/* === Push 2 Features (Global Search, Record Chart Lines, Athletes Honours Pills) === */
+.gsearch-trigger {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 8px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08);
+  color: #fff; font: 700 12px/1 inherit; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.gsearch-trigger:hover { background: rgba(255,255,255,.18); border-color: var(--gold); }
+.gsearch-trigger kbd {
+  font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 5px; border-radius: 4px; background: rgba(255,205,0,.22); color: #FFE047;
+}
+@media (max-width: 1180px) {
+  .topbar-inner { gap: 6px; }
+  .gsearch-trigger { padding: 4px 6px; gap: 3px; }
+  .mainnav button { padding: 12px 3.5px; font-size: .66rem; }
+}
+@media (max-width: 900px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .gsearch-trigger { margin-left: auto; min-height: 34px; padding: 6px 10px; }
+}
+.gsearch-bg {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(11, 32, 22, 0.56); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 72px 16px 24px;
+}
+.gsearch-box {
+  width: 100%; max-width: 600px; background: #fff; border-radius: 14px;
+  box-shadow: 0 22px 60px rgba(0, 35, 20, .35); border: 1px solid #d5e2da;
+  overflow: hidden;
+}
+.gsearch-head {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  border-bottom: 1px solid #e3ebe6; color: #004D2C;
+}
+.gsearch-head input {
+  flex: 1; min-width: 0; border: 0; outline: none; font: 600 15px/1.3 inherit;
+  color: #10201A; background: transparent;
+}
+.gsearch-close {
+  border: 1px solid #ccd8d0; background: #f4f7f5; color: #364a40;
+  border-radius: 6px; padding: 4px 8px; font: 700 11px/1 inherit; cursor: pointer;
+}
+.gsearch-results { max-height: 58vh; overflow-y: auto; padding: 6px; }
+.gsearch-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 11px; border: 0; border-radius: 8px; background: transparent;
+  text-align: left; cursor: pointer; color: #10201A; font: 600 14px/1.25 inherit;
+}
+.gsearch-item:hover, .gsearch-item.active { background: #edf6f0; }
+.gsearch-item .gs-name { font-weight: 700; color: #0B3D26; }
+.gsearch-item .gs-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.gs-tag {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: #e6f0ea; color: #004D2C; white-space: nowrap;
+}
+.gs-tag.gs-state { background: #f1f3f5; color: #495057; }
+.gs-tag.gs-hr { background: #fff6d1; color: #6e5000; border: 1px solid #e6c65c; }
+.gs-tag.gs-hist { background: #e8eefc; color: #1d4ed8; }
+.gsearch-empty { padding: 18px 14px; color: #56645C; font-size: 13.5px; text-align: center; }
+.gsearch-foot {
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 14px; background: #f7faf8; border-top: 1px solid #e6ede8;
+  font-size: 11.5px; color: #56645C; font-weight: 600;
+}
+
+/* Record chart benchmark toggles */
+.ctog.ctog-nat[aria-pressed="true"] { background: #fff8db; border-color: #b8860b; color: #6e5000; }
+.ctog.ctog-srec[aria-pressed="true"] { background: #fdecec; border-color: #c0392b; color: #922b21; }
+
+/* Athletes Honours / Record Holder filter pills */
+.ath-hr-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 0 18px 12px;
+}
+.ath-hr-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid #c9d8cf; background: #fff; color: #1c382c;
+  font: 700 12.5px/1.2 inherit; cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.ath-hr-pill:hover { background: #edf6f0; border-color: #006B3F; }
+.ath-hr-pill[aria-pressed="true"] { background: #004D2C; border-color: #004D2C; color: #FFE047; }
+.ath-hr-pill .ahr-cnt { font-weight: 800; opacity: .82; }
+@media (max-width: 720px) {
+  .ath-hr-bar { padding: 0 12px 10px; gap: 6px; }
+  .ath-hr-pill { min-height: 36px; padding: 7px 11px; font-size: 12px; }
+}
+
 
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -1460,6 +1552,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         <button type="button" role="tab" data-view="compare" aria-selected="false"><span>Compare</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="honours" aria-selected="false"><span>Honours &amp; Records</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
+      <button type="button" class="gsearch-trigger" id="gsearch-open" aria-label="Search all disciplines (press /)" title="Search shooters &amp; honours (/)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
     </div>
   </header>
 
@@ -1839,6 +1935,12 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
             <label class="check" id="ath-watch-wrap" hidden><input type="checkbox" id="ath-watch-only"> My Shooters</label>
             <button type="button" class="btn btn-clear" id="ath-clear" hidden>Clear filters</button>
           </div>
+          <div class="ath-hr-bar" id="ath-hr-bar" role="group" aria-label="Filter athletes by honours or records">
+            <button type="button" class="ath-hr-pill" data-ahr="all" aria-pressed="true">All</button>
+            <button type="button" class="ath-hr-pill" data-ahr="olympian" aria-pressed="false">Olympians <span class="ahr-cnt" id="ahr-cnt-olympian"></span></button>
+            <button type="button" class="ath-hr-pill" data-ahr="cwg" aria-pressed="false">CWG <span class="ahr-cnt" id="ahr-cnt-cwg"></span></button>
+            <button type="button" class="ath-hr-pill" data-ahr="record" aria-pressed="false">Record Holders <span class="ahr-cnt" id="ahr-cnt-record"></span></button>
+          </div>
           <div class="result-line"><span id="ath-count"></span></div>
           <div class="ath-grid" id="ath-grid"></div>
           <p class="empty" id="ath-empty" hidden>No athletes match this search.</p>
@@ -2046,8 +2148,20 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 </aside>
 
 
-<script src="data-index.js?v=c4ffed980a"></script>
-<script src="data-pistol.js?v=350942ea11"></script>
+<div id="gsearch-modal" class="gsearch-bg" hidden>
+  <div class="gsearch-box" role="dialog" aria-modal="true" aria-label="Search all disciplines">
+    <div class="gsearch-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="gsearch-input" placeholder="Search Pistol, Rifle, Shotgun shooters &amp; Honours…" autocomplete="off" spellcheck="false">
+      <button type="button" class="gsearch-close" id="gsearch-close" aria-label="Close search">Esc</button>
+    </div>
+    <div class="gsearch-results" id="gsearch-results" role="listbox"></div>
+    <div class="gsearch-foot"><span>↑↓ navigate · Enter open · Esc close</span><span>Pistol · Rifle · Shotgun · Honours</span></div>
+  </div>
+</div>
+
+<script src="data-index.js?v=009986f321"></script>
+<script src="data-pistol.js?v=72d7b5d2c0"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2225,7 +2339,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   var CUR, EV, EVCODE, NAMES, COMPS, PROFILES, ENTRIES, byProfile, byShooter, byComp, shooterProfiles, PRIMARY, REST, HS_YEARS;
   function buildStateLayerSafe(raw, names) { try { return buildStateLayer(raw, names); } catch (e) { return null; } }
   var state = { sport: "pistol", view: "rankings", q: "", ev: "all", cat: "all", year: "all", st: "all", ranked: false, sort: "saAps", dir: "desc", page: 1,
-                comp: null, compEv: null, compCat: "all", aq: "", ast: "all", asort: "name", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
+                comp: null, compEv: null, compCat: "all", aq: "", ast: "all", asort: "name", ahr: "all", athShown: ATH_PAGE, upTier: "all", upState: "all", upOpenOnly: false, crFilter: "all" };
   var profNi = null, profEi = null, profFrom = "rankings";
   var discOpen = false;
   var hsYear = "all";
@@ -2890,7 +3004,17 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
 
   /* ---------- athletes directory ---------- */
-  function athleteList() {
+  function athMatchesHonour(ni, f) {
+    if (!f || f === "all") return true;
+    var h = hrProfileData(ni);
+    if (!h || !h.badges || !h.badges.length) return false;
+    var bs = h.badges;
+    if (f === "olympian") return bs.indexOf("Olympian") >= 0 || bs.indexOf("Paralympian") >= 0;
+    if (f === "cwg") return bs.indexOf("Commonwealth Games") >= 0;
+    if (f === "record") return bs.indexOf("National Record Holder") >= 0 || bs.indexOf("State Record Holder") >= 0;
+    return true;
+  }
+  function athleteList(ignoreAhr) {
     var q = state.aq.trim();
     var stFilter = state.ast || "all";
     var evf = state.ev === "all" ? null : EVCODE.indexOf(state.ev);
@@ -2901,6 +3025,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
       if (q && !fuzzyMatch(NAMES[ni], q)) return;
       if (w2AthWatchOnly && !w2IsWatched(state.sport, NAMES[ni])) return;
+      if (!ignoreAhr && !athMatchesHonour(ni, state.ahr)) return;
       var use = evf != null ? profs.filter(function (p) { return p.ei === evf; }) : profs;
       if (state.cat !== "all") {
         use = use.filter(function (p) {
@@ -2923,6 +3048,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         if (stFilter !== "all" && shooterHomeState(ni) !== stFilter) return;
         if (q && !fuzzyMatch(NAMES[ni], q)) return;
         if (w2AthWatchOnly && !w2IsWatched(state.sport, NAMES[ni])) return;
+        if (!ignoreAhr && !athMatchesHonour(ni, state.ahr)) return;
         var use = state.ev !== "all" ? srows.filter(function (e) { return e.code === state.ev; }) : srows;
         if (state.cat !== "all") {
           use = use.filter(function (e) {
@@ -2950,7 +3076,21 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   }
   function renderAthletes() {
     w2SyncWatchFilters();
-    var list = athleteList(), slice = list.slice(0, state.athShown);
+    var baseList = athleteList(true);
+    var cOly = 0, cCwg = 0, cRec = 0;
+    baseList.forEach(function (a) {
+      if (athMatchesHonour(a.ni, "olympian")) cOly++;
+      if (athMatchesHonour(a.ni, "cwg")) cCwg++;
+      if (athMatchesHonour(a.ni, "record")) cRec++;
+    });
+    if ($("ahr-cnt-olympian")) $("ahr-cnt-olympian").textContent = "(" + cOly + ")";
+    if ($("ahr-cnt-cwg")) $("ahr-cnt-cwg").textContent = "(" + cCwg + ")";
+    if ($("ahr-cnt-record")) $("ahr-cnt-record").textContent = "(" + cRec + ")";
+    document.querySelectorAll("#ath-hr-bar .ath-hr-pill").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.ahr === (state.ahr || "all")));
+    });
+    var list = (state.ahr && state.ahr !== "all") ? baseList.filter(function (a) { return athMatchesHonour(a.ni, state.ahr); }) : baseList;
+    var slice = list.slice(0, state.athShown);
     $("ath-grid").innerHTML = slice.map(function (a) {
       if (a.stateOnly) {
         return '<button type="button" class="ath ath-state" data-ni="' + a.ni + '"><span class="ath-av" aria-hidden="true">' + esc(initials(a.name).toUpperCase()) + '</span>' +
@@ -2962,7 +3102,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
         '<span class="ath-body"><span class="ath-name">' + esc(a.name) + " " + w2StarBtnHtml(state.sport, a.name, false) + '</span><span class="ath-meta">' + a.profs.map(function (p) { return evPill(p.ei); }).join("") + "</span>" +
         '<span class="ath-sub">Best ' + a.best + " · " + a.n + " entr" + (a.n === 1 ? "y" : "ies") + (a.aps != null ? " · APS " + a.aps.toFixed(1) : "") + (stN ? " · +" + stN + " state" : "") + "</span></span></button>";
     }).join("");
-    if ($("ath-clear")) $("ath-clear").hidden = !(state.aq.trim() || state.ast !== "all" || state.ev !== "all" || state.cat !== "all");
+    if ($("ath-clear")) $("ath-clear").hidden = !(state.aq.trim() || state.ast !== "all" || state.ahr !== "all" || state.ev !== "all" || state.cat !== "all");
     if ($("ast-sel")) $("ast-sel").value = state.ast;
     $("ath-empty").hidden = list.length > 0;
     $("ath-count").textContent = list.length ? "Showing " + slice.length + " of " + list.length + " athletes" + (state.ev !== "all" ? " in " + evName(EVCODE.indexOf(state.ev)) : "") + (state.ast !== "all" ? " · " + state.ast : "") : "No matches";
@@ -3596,7 +3736,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     ensureSportLoaded(sp).then(function () {
       if (reqId !== sportSwitchSeq) return;
       state.ev = "all"; state.cat = "all"; state.year = "all"; state.st = "all"; state.q = ""; state.ranked = false; state.page = 1;
-      state.aq = ""; state.ast = "all"; state.athShown = ATH_PAGE; discOpen = false;
+      state.aq = ""; state.ast = "all"; state.ahr = "all"; state.ahr = "all"; state.athShown = ATH_PAGE; discOpen = false;
       state.comp = null; state.compEv = null; state.compCat = "all";
       state.upTier = "all"; state.upState = "all"; state.upOpenOnly = false;
       hsYear = "all";
@@ -3677,6 +3817,16 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if ($("st-sel")) $("st-sel").addEventListener("change", function () { state.st = this.value; state.page = 1; renderHero(); renderLB(); syncFilterHash(); });
     if ($("lb-clear")) $("lb-clear").addEventListener("click", resetLbFilters);
     if ($("ast-sel")) $("ast-sel").addEventListener("change", function () { state.ast = this.value; state.athShown = ATH_PAGE; renderAthletes(); syncFilterHash(); });
+  if ($("ath-hr-bar")) {
+    $("ath-hr-bar").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-ahr]");
+      if (!b) return;
+      var v = b.dataset.ahr;
+      state.ahr = (state.ahr === v && v !== "all") ? "all" : v;
+      state.athShown = ATH_PAGE;
+      renderAthletes();
+    });
+  }
     if ($("ath-clear")) $("ath-clear").addEventListener("click", function () {
       state.aq = ""; state.ast = "all"; state.ev = "all"; state.cat = "all"; state.athShown = ATH_PAGE;
       if ($("aq")) $("aq").value = "";
@@ -5451,7 +5601,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   var w2LbMode = "rankings";
   var w2LbWatchOnly = false;
   var w2AthWatchOnly = false;
-  var w2ChartOpts = { grades: false, mps: false, stateTeam: false };
+  var w2ChartOpts = { grades: false, mps: false, stateTeam: false, natRec: false, stateRec: false };
   var w2CompareParams = null;
 
   function w2LoadWatchlist() {
@@ -5553,6 +5703,7 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     if (ev.key !== "Escape") return;
     if ($("watch-drawer") && !$("watch-drawer").hidden) w2CloseWatchDrawer();
     if ($("ac-modal-bg") && !$("ac-modal-bg").hidden) $("ac-modal-bg").hidden = true;
+    if ($("gsearch-modal") && !$("gsearch-modal").hidden) gsClose();
   });
   function w2CloseWatchDrawer() {
     if ($("watch-backdrop")) $("watch-backdrop").hidden = true;
@@ -5706,7 +5857,11 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     var st = v2HomeState(ni);
     var stCut = st && IDX && IDX.stateTeamCutoffs && IDX.stateTeamCutoffs[disc] && IDX.stateTeamCutoffs[disc][st] && IDX.stateTeamCutoffs[disc][st][code];
     var stLines = stCut ? [{ label: stCut.label + " (" + stCut.v + ")", v: stCut.v, color: "#0b5ed7", dash: "3 3" }] : [];
-    return { grades: gradeLines, mps: mpsLines, stateTeam: stLines };
+    var rb = IDX && IDX.recordBenchmarks && IDX.recordBenchmarks[disc] && IDX.recordBenchmarks[disc][code];
+    var natRecLines = (rb && rb.nat) ? [{ label: "NAT REC " + rb.nat.v, v: rb.nat.v, color: "#b8860b", dash: "6 2" }] : [];
+    var stRecVal = (st && rb && rb.st && rb.st[st]) ? rb.st[st] : null;
+    var stateRecLines = stRecVal ? [{ label: st + " REC " + stRecVal.v, v: stRecVal.v, color: "#c0392b", dash: "4 2" }] : [];
+    return { grades: gradeLines, mps: mpsLines, stateTeam: stLines, natRec: natRecLines, stateRec: stateRecLines, stCode: st };
   }
   function w2RenderChartWithToggles(ni, code, rows, avgLine, bestV, showTier, apsMatch) {
     var togHost = $("prof-chart-toggles");
@@ -5716,6 +5871,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
       if (bm.grades.length) btns.push('<button type="button" class="ctog" data-ctog="grades" aria-pressed="' + w2ChartOpts.grades + '">Grades</button>');
       if (bm.mps.length) btns.push('<button type="button" class="ctog ctog-mps" data-ctog="mps" aria-pressed="' + w2ChartOpts.mps + '">MPS</button>');
       if (bm.stateTeam.length) btns.push('<button type="button" class="ctog ctog-st" data-ctog="stateTeam" aria-pressed="' + w2ChartOpts.stateTeam + '">State Team</button>');
+      if (bm.natRec && bm.natRec.length) btns.push('<button type="button" class="ctog ctog-nat" data-ctog="natRec" aria-pressed="' + w2ChartOpts.natRec + '">Nat Record</button>');
+      if (bm.stateRec && bm.stateRec.length) btns.push('<button type="button" class="ctog ctog-srec" data-ctog="stateRec" aria-pressed="' + w2ChartOpts.stateRec + '">' + esc(bm.stCode || "State") + ' Record</button>');
       togHost.innerHTML = btns.join("");
       togHost.querySelectorAll("button[data-ctog]").forEach(function (b) {
         b.onclick = function () {
@@ -5736,6 +5893,8 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     }
     if (w2ChartOpts.mps && bm.mps.length) refLines = refLines.concat(bm.mps);
     if (w2ChartOpts.stateTeam && bm.stateTeam.length) refLines = refLines.concat(bm.stateTeam);
+    if (w2ChartOpts.natRec && bm.natRec && bm.natRec.length) refLines = refLines.concat(bm.natRec);
+    if (w2ChartOpts.stateRec && bm.stateRec && bm.stateRec.length) refLines = refLines.concat(bm.stateRec);
 
     $("prof-chart").innerHTML = w2TrendSvg(rows, avgLine, bestV, showTier, apsMatch, refLines, code) +
       (showTier ? '<p class="fineprint chart-note">' + esc(STATE_NOTE) + "</p>" : "");
@@ -5769,7 +5928,9 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
     (refLines || []).forEach(function (rl) {
       var yr = Y(rl.v);
       var lblY = yr - 4;
-      usedY.forEach(function (py) { if (Math.abs(lblY - py) < 11) lblY = yr + 11; });
+      if (lblY < T + 10) lblY = yr + 11;
+      usedY.forEach(function (py) { if (Math.abs(lblY - py) < 11) lblY = (yr + 11 <= T + ph - 4) ? yr + 11 : yr - 11; });
+      lblY = Math.max(T + 10, Math.min(T + ph - 4, lblY));
       usedY.push(lblY);
       s += '<line class="ref-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + yr.toFixed(1) + '" y2="' + yr.toFixed(1) + '" stroke="' + rl.color + '" stroke-dasharray="' + rl.dash + '" stroke-width="1.5" opacity="0.85"/>' +
         '<text x="' + (L + 4) + '" y="' + lblY.toFixed(1) + '" text-anchor="start" font-size="10" font-weight="700" fill="' + rl.color + '">' + esc(rl.label) + "</text>";
@@ -6901,6 +7062,171 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
   bind();
   w2BindEvents();
   hrBindEvents();
+
+  /* ===================== PUSH 2: Unified Cross-Discipline Header Search (/) ===================== */
+  var gsActiveIdx = 0;
+  var gsLastHits = [];
+  function gsOpen() {
+    var m = $("gsearch-modal"), inp = $("gsearch-input");
+    if (!m || !inp) return;
+    m.hidden = false;
+    inp.value = "";
+    gsActiveIdx = 0;
+    gsRender("");
+    setTimeout(function () { inp.focus(); }, 10);
+  }
+  function gsClose() {
+    var m = $("gsearch-modal");
+    if (m) m.hidden = true;
+  }
+  function gsSearch(rawQ) {
+    var q = normSearch(rawQ || "");
+    if (!q) return [];
+    var hits = [];
+    var discLbl = { pistol: "Pistol", rifle: "Rifle", shotgun: "Shotgun" };
+    var si = (IDX && IDX.searchIndex) || {};
+    var hb = (IDX && IDX.honoursBadges) || {};
+    ["pistol", "rifle", "shotgun"].forEach(function (d) {
+      var rows = si[d] || [];
+      var dhb = hb[d] || {};
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var ni = r[0], nm = r[1], isSt = !!r[2];
+        var nl = normSearch(nm);
+        var tier = -1;
+        if (nl === q) tier = 0;
+        else if (nl.indexOf(q) === 0) tier = 1;
+        else if (nl.indexOf(" " + q) >= 0) tier = 2;
+        else if (nl.indexOf(q) >= 0) tier = 3;
+        if (tier < 0) continue;
+        var badges = dhb[String(ni)] || [];
+        hits.push({ kind: "athlete", disc: d, discLbl: discLbl[d], ni: ni, name: nm, isSt: isSt, badges: badges, tier: tier });
+      }
+    });
+    var legs = (IDX && IDX.historicLegends) || [];
+    for (var j = 0; j < legs.length; j++) {
+      var lg = legs[j];
+      var lnm = lg[0], ldisc = lg[1] || "pistol", lcats = lg[2] || [];
+      var lnl = normSearch(lnm);
+      var ltier = -1;
+      if (lnl === q) ltier = 0;
+      else if (lnl.indexOf(q) === 0) ltier = 1;
+      else if (lnl.indexOf(" " + q) >= 0) ltier = 2;
+      else if (lnl.indexOf(q) >= 0) ltier = 3;
+      if (ltier < 0) continue;
+      hits.push({ kind: "historic", disc: ldisc, discLbl: discLbl[ldisc] || ldisc, ni: null, name: lnm, isSt: false, badges: lcats, tier: ltier });
+    }
+    hits.sort(function (a, b) {
+      return (a.tier - b.tier) || ((b.badges.length > 0 ? 1 : 0) - (a.badges.length > 0 ? 1 : 0)) || ((a.isSt ? 1 : 0) - (b.isSt ? 1 : 0)) || a.name.localeCompare(b.name);
+    });
+    return hits.slice(0, 14);
+  }
+  function gsRender(rawQ) {
+    var box = $("gsearch-results");
+    if (!box) return;
+    if (!(rawQ || "").trim()) {
+      gsLastHits = [];
+      box.innerHTML = '<div class="gsearch-empty">Type a shooter name to search across Pistol, Rifle, Shotgun (Endorsed &amp; State) and Australian Honours legends.</div>';
+      return;
+    }
+    gsLastHits = gsSearch(rawQ);
+    if (!gsLastHits.length) {
+      box.innerHTML = '<div class="gsearch-empty">No shooters or historic legends match "' + esc(rawQ) + '".</div>';
+      return;
+    }
+    if (gsActiveIdx >= gsLastHits.length) gsActiveIdx = 0;
+    box.innerHTML = gsLastHits.map(function (h, idx) {
+      var tags = '<span class="gs-tag">' + esc(h.discLbl) + '</span>';
+      if (h.kind === "historic") tags += '<span class="gs-tag gs-hist">Historic</span>';
+      else if (h.isSt) tags += '<span class="gs-tag gs-state">State</span>';
+      (h.badges || []).slice(0, 2).forEach(function (b) {
+        var shortB = b === "Commonwealth Games" ? "CWG" : (b === "National Record Holder" ? "Nat Record" : (b === "State Record Holder" ? "State Record" : b));
+        tags += '<span class="gs-tag gs-hr">' + esc(shortB) + '</span>';
+      });
+      return '<button type="button" role="option" class="gsearch-item' + (idx === gsActiveIdx ? ' active' : '') + '" data-gs-idx="' + idx + '"><span class="gs-name">' + esc(h.name) + '</span><span class="gs-tags">' + tags + '</span></button>';
+    }).join("");
+  }
+  function gsActivate(idx) {
+    var h = gsLastHits[idx];
+    if (!h) return;
+    gsClose();
+    if (h.kind === "historic") {
+      hrState.tab = "honours";
+      hrState.hQ = h.name;
+      hrState.hDisc = "all";
+      hrState.hCat = "all";
+      hrState.hStatus = "all";
+      setView("honours");
+      if ($("hr-h-q")) $("hr-h-q").value = h.name;
+      return;
+    }
+    var targetDisc = h.disc, targetNi = h.ni, isSt = h.isSt;
+    var goOpen = function () {
+      if (isSt && typeof ensureStateLoaded === "function") {
+        ensureStateLoaded(targetDisc).then(function () { openShooter(targetNi); });
+      } else {
+        openShooter(targetNi);
+      }
+    };
+    if (state.sport === targetDisc) {
+      goOpen();
+    } else {
+      var reqId = ++sportSwitchSeq;
+      ensureSportLoaded(targetDisc).then(function () {
+        if (reqId !== sportSwitchSeq) return;
+        applySportData(targetDisc);
+        w2SyncHomePinBtn();
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        goOpen();
+      });
+    }
+  }
+  (function gsBind() {
+    if ($("gsearch-open")) $("gsearch-open").addEventListener("click", gsOpen);
+    if ($("gsearch-close")) $("gsearch-close").addEventListener("click", gsClose);
+    if ($("gsearch-modal")) {
+      $("gsearch-modal").addEventListener("click", function (ev) {
+        if (ev.target === $("gsearch-modal")) gsClose();
+      });
+    }
+    if ($("gsearch-input")) {
+      $("gsearch-input").addEventListener("input", function () {
+        gsActiveIdx = 0;
+        gsRender(this.value);
+      });
+      $("gsearch-input").addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowDown" && gsLastHits.length) {
+          ev.preventDefault();
+          gsActiveIdx = (gsActiveIdx + 1) % gsLastHits.length;
+          gsRender(this.value);
+        } else if (ev.key === "ArrowUp" && gsLastHits.length) {
+          ev.preventDefault();
+          gsActiveIdx = (gsActiveIdx - 1 + gsLastHits.length) % gsLastHits.length;
+          gsRender(this.value);
+        } else if (ev.key === "Enter" && gsLastHits.length) {
+          ev.preventDefault();
+          gsActivate(gsActiveIdx);
+        }
+      });
+    }
+    if ($("gsearch-results")) {
+      $("gsearch-results").addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-gs-idx]");
+        if (!btn) return;
+        gsActivate(+btn.dataset.gsIdx);
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return;
+      ev.preventDefault();
+      gsOpen();
+    });
+  })();
+
   fillCompSelects();
 
   if (location.hash && location.hash.length > 1) {
