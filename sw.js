@@ -1,6 +1,6 @@
 /* Aussie Target Shooters Service Worker — safe network-first HTML + cache-first versioned bundles */
-const CACHE_NAME = "ats-v-47dacbcc82-e55ebf6457";
-const PRECACHE_URLS = ["/", "/index.html", "/data-index.js?v=47dacbcc82", "/data-pistol.js?v=0e073087e0", "/manrope.woff2", "/logo-256.png?v=e55ebf6457", "/favicon.svg?v=e55ebf6457", "/manifest.webmanifest"];
+const CACHE_NAME = "ats-v-0bd35df5f8-e55ebf6457-3b0e9558";
+const PRECACHE_URLS = ["/", "/index.html", "/data-index.js?v=0bd35df5f8", "/manrope.woff2", "/logo-256.png?v=e55ebf6457", "/favicon.svg?v=e55ebf6457", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

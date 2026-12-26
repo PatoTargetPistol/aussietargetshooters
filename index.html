@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aussie Target Shooters — Australian ISSF &amp; Para Results</title>
-<meta name="description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
+<title>Aussie Target Shooters — Australian Pistol, Rifle &amp; Shotgun Rankings &amp; Results</title>
+<meta name="description" content="Australian domestic ISSF &amp; Para Pistol, Rifle &amp; Shotgun rankings, results, national &amp; state records, and 2027 entry forms — 1,277 shooters, 9,767 scores, 110 meets.">
 <meta name="theme-color" content="#004D2C">
 <link rel="canonical" href="https://aussietargetshooters.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aussie Target Shooters">
-<meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta property="og:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
+<meta property="og:title" content="Aussie Target Shooters — Australian Pistol, Rifle &amp; Shotgun Rankings &amp; Results">
+<meta property="og:description" content="Australian domestic ISSF &amp; Para Pistol, Rifle &amp; Shotgun rankings, results, national &amp; state records, and 2027 entry forms — 1,277 shooters, 9,767 scores, 110 meets.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
 <meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png?v=e55ebf6457">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
+<meta property="og:image:alt" content="Aussie Target Shooters — Australian Pistol, Rifle &amp; Shotgun Rankings &amp; Results">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
-<meta name="twitter:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
+<meta name="twitter:title" content="Aussie Target Shooters — Australian Pistol, Rifle &amp; Shotgun Rankings &amp; Results">
+<meta name="twitter:description" content="Australian domestic ISSF &amp; Para Pistol, Rifle &amp; Shotgun rankings, results, national &amp; state records, and 2027 entry forms — 1,277 shooters, 9,767 scores, 110 meets.">
 <meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png?v=e55ebf6457">
 <link rel="icon" href="favicon.svg?v=e55ebf6457" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=e55ebf6457" type="image/png" sizes="32x32">
@@ -73,7 +73,7 @@ button{font-family:inherit}
 .hero-wordmark strong{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
 .hero-wordmark span{margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .hero-kicker{margin:0 0 6px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.hero h1{margin:0;font-size:3.6rem;line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero h1,.hero .hero-title{margin:0;font-size:3.6rem;line-height:1.02;font-weight:800;letter-spacing:-.025em}
 .hero-sub{margin:12px 0 0;font-size:1rem;color:rgba(255,255,255,.85);max-width:720px}
 
 /* athlete hero */
@@ -290,7 +290,7 @@ td.pos,th.pos{width:64px;text-align:center;padding-left:14px;padding-right:6px}
   .hero-inner{min-height:0;padding-top:22px;padding-bottom:26px;gap:22px}
   .hero-logo{width:56px;height:56px}
   .hero-wordmark strong{font-size:1rem}
-  .hero h1{font-size:2.4rem}
+  .hero h1,.hero .hero-title{font-size:2.4rem}
   .ah-main h1{font-size:2.1rem}
   .hero-art{opacity:.55}
   .athlete-hero{gap:16px;align-items:center}
@@ -949,7 +949,7 @@ table.hs-tbl td.hs-yr.is-best{font-weight:800;color:var(--green-deep);background
 @media (max-width: 640px) {
   /* Slimmer mobile hero & WIP banner so Rankings rows appear higher */
   .hero { padding: 14px 0 16px; min-height: 0; }
-  .hero h1 { font-size: 1.5rem; margin: 2px 0 4px; }
+  .hero h1, .hero .hero-title { font-size: 1.5rem; margin: 2px 0 4px; }
   .hero-kicker { font-size: .7rem; margin-bottom: 2px; }
   .hero-sub { font-size: .84rem; }
   .wip-bar { padding: 6px 0; font-size: .78rem; }
@@ -1681,7 +1681,7 @@ html, body, .frame { overflow-x: clip; }
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
 }
 .home-disc-card {
-  appearance: none; text-align: left; cursor: pointer;
+  appearance: none; text-align: left; text-decoration: none; cursor: pointer;
   background: rgba(255, 255, 255, .97); color: #10201A;
   border: 1px solid rgba(255, 255, 255, .35); border-top: 3px solid var(--gold);
   border-radius: 11px; padding: 12px 14px;
@@ -1715,7 +1715,7 @@ html, body, .frame { overflow-x: clip; }
   margin-bottom: 12px;
 }
 .pulse-card {
-  appearance: none; text-align: left; cursor: pointer;
+  appearance: none; text-align: left; text-decoration: none; color: #10201A; cursor: pointer;
   background: #fff; border: 1px solid #d5e2da; border-left: 4px solid #006B3F;
   border-radius: 10px; padding: 11px 13px;
   display: flex; flex-direction: column; gap: 3px;
@@ -1832,6 +1832,14 @@ main.content.is-home { padding-top: 0 !important; }
   .home-status { font-size: .655rem; padding: 6px 8px; gap: 5px; letter-spacing: -.01em; }
   .home-search-box input { font-size: .84rem; }
 }
+
+/* Wave 1 SEO: anchor parity & noscript notice */
+a.link-arrow { text-decoration: none; }
+a.name-btn { text-decoration: none; display: inline; }
+a.name-btn:hover { text-decoration: underline; }
+.noscript-note { margin: 14px auto; padding: 12px 16px; background: #fff9e6; border: 1px solid #e6cf7a; border-radius: 10px; font-size: .86rem; color: #2b3a32; line-height: 1.45; }
+.noscript-note p { margin: 0; }
+.noscript-note a { color: #005832; font-weight: 700; text-decoration: underline; }
 
 
 /* ===================== Profile Personalisation V2 ===================== */
@@ -1956,7 +1964,10 @@ table.v2-tbl tr.v2-active{background:#EAF5EF}
 .v2-tbl-wrap{max-width:100%;overflow-x:auto}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Aussie Target Shooters","url":"https://aussietargetshooters.com.au/","description":"Australian domestic ISSF & Para target shooting results across Pistol, Rifle and Shotgun.","potentialAction":{"@type":"SearchAction","target":"https://aussietargetshooters.com.au/#rankings?q={search_term_string}","query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"Aussie Target Shooters","url":"https://aussietargetshooters.com.au/","description":"Australian domestic ISSF & Para Pistol, Rifle & Shotgun rankings, results, national & state records, and 2027 entry forms.","potentialAction":{"@type":"SearchAction","target":"https://aussietargetshooters.com.au/#rankings?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Aussie Target Shooters","url":"https://aussietargetshooters.com.au/","logo":"https://aussietargetshooters.com.au/logo.png","sameAs":["https://www.facebook.com/profile.php?id=61586141936855"],"description":"Independent Australian target shooting community resource compiling publicly available domestic ISSF and Para Pistol, Rifle, and Shotgun rankings, results, records, and 2027 entry forms."}
 </script>
 <meta name="facebook-domain-verification" content="21rkv2supv734w015podqxagxzm4xm" />
 <!-- Meta Pixel Code -->
@@ -2023,7 +2034,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="topbar-brand" href="#home" data-view="home" aria-label="Aussie Target Shooters home">
-        <img class="topbar-logo" src="logo-256.png?v=e55ebf6457" width="30" height="30" alt="" decoding="async">
+        <img class="topbar-logo" src="logo-256.png?v=e55ebf6457" width="30" height="30" alt="Aussie Target Shooters logo" decoding="async">
         <span>Aussie Target Shooters</span>
       </a>
       <nav class="mainnav" role="tablist" aria-label="Main navigation">
@@ -2047,7 +2058,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </header>
 
   <!-- top-level discipline switcher: Pistol | Rifle | Shotgun -->
-  <div class="sportbar" id="sportbar">
+  <div class="sportbar" id="sportbar" hidden>
     <div class="wrap sportbar-inner">
       <span class="sportbar-label">Discipline</span>
       <div class="sport-tabs" id="sport-tabs" role="tablist" aria-label="Shooting discipline">
@@ -2064,7 +2075,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </div>
 
   <!-- hero -->
-  <section class="hero" id="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero" aria-labelledby="hero-title" hidden>
     <svg class="hero-art" viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFCD00" stop-opacity=".30"/><stop offset="1" stop-color="#FFCD00" stop-opacity=".12"/></linearGradient>
@@ -2099,7 +2110,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       </div>
       <div class="hero-title-block" id="hero-default">
         <p class="hero-kicker" id="hero-kicker">Domestic rankings</p>
-        <h1 id="hero-title">Rankings</h1>
+        <h2 class="hero-title" id="hero-title">Rankings</h2>
         <p class="hero-sub" id="hero-sub"></p>
       </div>
       <div class="hero-title-block athlete-hero" id="hero-athlete" hidden></div>
@@ -2107,7 +2118,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </section>
 
   <!-- discipline selector -->
-  <div class="discbar" id="discbar">
+  <div class="discbar" id="discbar" hidden>
     <div class="wrap discbar-inner">
       <div class="discbar-row">
         <span class="discbar-label">Event</span>
@@ -2135,12 +2146,12 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <main id="app-main" class="content">
+  <main id="app-main" class="content is-home">
 
     <!-- ============ HOME (SPORTS HUB) ============ -->
-    <section class="view" id="view-home" hidden aria-labelledby="home-title">
+    <section class="view" id="view-home" aria-labelledby="home-title">
       <div class="home-band">
-        <img class="home-band-wm" src="hero-watermark.png" width="320" height="289" alt="" aria-hidden="true" decoding="async">
+        <img class="home-band-wm" src="hero-watermark.png?v=e55ebf6457" width="320" height="289" alt="" aria-hidden="true" decoding="async">
         <div class="wrap home-band-inner">
           <div class="home-head">
             <img class="home-crest" src="logo-256.png?v=e55ebf6457" width="44" height="44" alt="" decoding="async">
@@ -2158,19 +2169,19 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
             </div>
             <div class="home-search-results" id="home-search-results" role="listbox" hidden></div>
           </div>
-          <div class="home-discs" id="home-discs" aria-label="Browse by discipline"></div>
+          <div class="home-discs" id="home-discs" aria-label="Browse by discipline"><a class="home-disc-card" href="#pistol/rankings" data-home-sport="pistol"><div class="hd-top"><span class="hd-name">Pistol</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>738</strong> <span>shooters</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">Benjamin Paulino</span><span class="hd-sc">575.0</span></div></a><a class="home-disc-card" href="#rifle/rankings" data-home-sport="rifle"><div class="hd-top"><span class="hd-name">Rifle</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>236</strong> <span>shooters</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">Jack Rossiter</span><span class="hd-sc">632.0</span></div></a><a class="home-disc-card" href="#shotgun/rankings" data-home-sport="shotgun"><div class="hd-top"><span class="hd-name">Shotgun</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>303</strong> <span>shooters</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">James Willett</span><span class="hd-sc">122.7</span></div></a></div>
         </div>
       </div>
 
       <div class="wrap home-body">
-        <div class="home-pulse" id="home-pulse" aria-label="Live pulse"></div>
+        <div class="home-pulse" id="home-pulse" aria-label="Live pulse"><a class="pulse-card" href="#shotgun/competitions" data-pulse="meet" data-disc="shotgun" data-ci="42"><span class="pulse-kicker">Latest Meet</span><strong class="pulse-val">WA State Titles</strong><span class="pulse-sub">24 Oct 2026 · Shotgun · 6 scores</span></a><a class="pulse-card" href="#pistol/shooter=Suzi%20Bowes" data-pulse="mover" data-disc="pistol" data-ni="674" data-ei="3"><span class="pulse-kicker">Biggest Mover</span><strong class="pulse-val">Suzi Bowes <em class="pulse-gain">+90.5</em></strong><span class="pulse-sub">W25P · 332.0 → 422.5 avg</span></a><a class="pulse-card" href="#states" data-pulse="states"><span class="pulse-kicker">Battle of the States #1</span><strong class="pulse-val">VIC <em class="pulse-medals">6G · 5S · 5B</em></strong><span class="pulse-sub">16 podiums · 458 power pts</span></a></div>
 
         <div class="home-actions" aria-label="Quick links">
-          <button type="button" class="home-act-btn primary" data-view="upcoming">
+          <a class="home-act-btn primary" href="#upcoming" data-view="upcoming">
             <span class="home-act-ico" aria-hidden="true">📅</span>
             <span class="home-act-txt"><strong>2027 Upcoming &amp; Entry Forms</strong><small>Endorsed events &amp; host portals</small></span>
             <span class="home-act-arr" aria-hidden="true">→</span>
-          </button>
+          </a>
           <a class="home-act-btn fb" href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">
             <span class="home-act-ico fb-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.8 8.43-4.94 8.43-9.93z"/></svg></span>
             <span class="home-act-txt"><strong>Aussie Target Shooters Facebook</strong><small>Results updates, corrections &amp; community</small></span>
@@ -2178,18 +2189,24 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
           </a>
         </div>
 
-        <div class="home-status" id="home-status" role="status"></div>
+        <div class="home-status" id="home-status" role="status"><span class="hs-dot" aria-hidden="true"></span><span>Updated <strong>23 Dec 2026</strong> · 1,277 shooters · 9,767 scores · 110 meets</span></div>
 
         <div class="home-leaders-head">
           <div>
             <h2>Top-3 APS Leaders</h2>
             <p>Current #1–#3 leaders across flagship Olympic Pistol, Rifle &amp; Shotgun events.</p>
           </div>
-          <button type="button" class="link-arrow" data-view="rankings">View full rankings <span aria-hidden="true">→</span></button>
+          <a class="link-arrow" href="#rankings" data-view="rankings">View full rankings <span aria-hidden="true">→</span></a>
         </div>
-        <div class="home-leaders" id="home-leaders"></div>
+        <div class="home-leaders" id="home-leaders"><div class="leader-card home-leader-card"><h3><span>Men&#x27;s 10m Air Pistol</span><span class="hl-disc">Pistol</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Benjamin%20Paulino" data-hl-disc="pistol" data-hl-ni="75" data-hl-ev="M10AP">Benjamin Paulino</a></span><span class="aps">575.0</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Ravi%20Kumar" data-hl-disc="pistol" data-hl-ni="567" data-hl-ev="M10AP">Ravi Kumar</a></span><span class="aps">568.7</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Steven%20Ramirez" data-hl-disc="pistol" data-hl-ni="660" data-hl-ev="M10AP">Steven Ramirez</a></span><span class="aps">566.7</span></li></ol><div class="foot"><a class="link-arrow" href="#pistol/rankings?ev=M10AP" data-hl-rank-disc="pistol" data-hl-rank-ev="M10AP">Full ranking <span aria-hidden="true">→</span></a></div></div><div class="leader-card home-leader-card"><h3><span>Women&#x27;s 10m Air Pistol</span><span class="hl-disc">Pistol</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Katie%20Nicholls" data-hl-disc="pistol" data-hl-ni="369" data-hl-ev="W10AP">Katie Nicholls</a></span><span class="aps">566.3</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Alison%20Heinrich" data-hl-disc="pistol" data-hl-ni="22" data-hl-ev="W10AP">Alison Heinrich</a></span><span class="aps">566.0</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#pistol/shooter=Dina%20Aspandiyarova" data-hl-disc="pistol" data-hl-ni="196" data-hl-ev="W10AP">Dina Aspandiyarova</a></span><span class="aps">565.3</span></li></ol><div class="foot"><a class="link-arrow" href="#pistol/rankings?ev=W10AP" data-hl-rank-disc="pistol" data-hl-rank-ev="W10AP">Full ranking <span aria-hidden="true">→</span></a></div></div><div class="leader-card home-leader-card"><h3><span>Men&#x27;s 10m Air Rifle</span><span class="hl-disc">Rifle</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#rifle/shooter=Jack%20Rossiter" data-hl-disc="rifle" data-hl-ni="88" data-hl-ev="M10AR">Jack Rossiter</a></span><span class="aps">632.0</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#rifle/shooter=James%20Cane" data-hl-disc="rifle" data-hl-ni="94" data-hl-ev="M10AR">James Cane</a></span><span class="aps">626.6</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#rifle/shooter=Ze%20Chao%20Li" data-hl-disc="rifle" data-hl-ni="232" data-hl-ev="M10AR">Ze Chao Li</a></span><span class="aps">616.4</span></li></ol><div class="foot"><a class="link-arrow" href="#rifle/rankings?ev=M10AR" data-hl-rank-disc="rifle" data-hl-rank-ev="M10AR">Full ranking <span aria-hidden="true">→</span></a></div></div><div class="leader-card home-leader-card"><h3><span>Women&#x27;s 10m Air Rifle</span><span class="hl-disc">Rifle</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#rifle/shooter=Charlotte%20Bland" data-hl-disc="rifle" data-hl-ni="39" data-hl-ev="W10AR">Charlotte Bland</a></span><span class="aps">628.2</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#rifle/shooter=Rachael%20Saitz" data-hl-disc="rifle" data-hl-ni="174" data-hl-ev="W10AR">Rachael Saitz</a></span><span class="aps">627.4</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#rifle/shooter=Olivia%20Cartwright" data-hl-disc="rifle" data-hl-ni="162" data-hl-ev="W10AR">Olivia Cartwright</a></span><span class="aps">627.1</span></li></ol><div class="foot"><a class="link-arrow" href="#rifle/rankings?ev=W10AR" data-hl-rank-disc="rifle" data-hl-rank-ev="W10AR">Full ranking <span aria-hidden="true">→</span></a></div></div><div class="leader-card home-leader-card"><h3><span>Men&#x27;s Trap</span><span class="hl-disc">Shotgun</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=James%20Willett" data-hl-disc="shotgun" data-hl-ni="130" data-hl-ev="MTR">James Willett</a></span><span class="aps">122.7</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=Nathan%20Argiro" data-hl-disc="shotgun" data-hl-ni="214" data-hl-ev="MTR">Nathan Argiro</a></span><span class="aps">122.3</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=Mitchell%20Iles" data-hl-disc="shotgun" data-hl-ni="208" data-hl-ev="MTR">Mitchell Iles</a></span><span class="aps">121.3</span></li></ol><div class="foot"><a class="link-arrow" href="#shotgun/rankings?ev=MTR" data-hl-rank-disc="shotgun" data-hl-rank-ev="MTR">Full ranking <span aria-hidden="true">→</span></a></div></div><div class="leader-card home-leader-card"><h3><span>Women&#x27;s Trap</span><span class="hl-disc">Shotgun</span></h3><ol><li><span class="rk m1">1</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=Penny%20Smith" data-hl-disc="shotgun" data-hl-ni="231" data-hl-ev="WTR">Penny Smith</a></span><span class="aps">119.7</span></li><li><span class="rk m2">2</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=Catherine%20Skinner" data-hl-disc="shotgun" data-hl-ni="37" data-hl-ev="WTR">Catherine Skinner</a></span><span class="aps">117.7</span></li><li><span class="rk m3">3</span><span class="nm"><a class="name-btn" href="#shotgun/shooter=Laetisha%20Scanlan" data-hl-disc="shotgun" data-hl-ni="160" data-hl-ev="WTR">Laetisha Scanlan</a></span><span class="aps">116.7</span></li></ol><div class="foot"><a class="link-arrow" href="#shotgun/rankings?ev=WTR" data-hl-rank-disc="shotgun" data-hl-rank-ev="WTR">Full ranking <span aria-hidden="true">→</span></a></div></div></div>
       </div>
     </section>
+
+    <noscript>
+      <section class="wrap noscript-note" aria-label="Interactive features notice">
+        <p><strong>Aussie Target Shooters</strong> compiles Australian domestic ISSF &amp; Para Pistol, Rifle and Shotgun rankings, competition results, national &amp; state records, and 2027 entry forms. Enable JavaScript for interactive search and filtering, or browse <a href="#rankings">Rankings</a> · <a href="#states">Battle of the States</a> · <a href="#honours">Honours &amp; Records</a> · <a href="#upcoming">2027 Upcoming &amp; Entry Forms</a> · <a href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">Facebook page</a>.</p>
+      </section>
+    </noscript>
 
     <!-- ============ DISCIPLINE SYNCING STATE ============ -->
     <section class="view" id="view-syncing" hidden aria-labelledby="sync-h">
@@ -2225,7 +2242,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     </section>
 
     <!-- ============ RANKINGS ============ -->
-    <section class="view" id="view-rankings" aria-labelledby="lb-h">
+    <section class="view" id="view-rankings" hidden aria-labelledby="lb-h">
       <div class="wrap">
         <div class="aps-info-bar" id="aps-window-bar"></div>
         <div class="lb-mode-row">
@@ -2821,7 +2838,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
           <div><strong>Aussie Target Shooters</strong><span>Australian Domestic ISSF &amp; Para Results · Pistol · Rifle · Shotgun</span></div>
         </div>
         <div class="footer-text">
-          <p id="foot-src"></p>
+          <p id="foot-src">Compiled from publicly accessible information online · Unofficial community reference. Updated 23 Dec 2026.</p>
           <p>Aussie Target Shooters is an independent, unofficial community resource compiled from publicly accessible information online. It is not affiliated with any national, state, or international shooting body. This site is a work in progress — corrections, entry forms and community suggestions are welcome via the <a href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Aussie Target Shooters Facebook page</a>.</p>
           <p class="footer-privacy"><strong>Privacy &amp; Cookies:</strong> This site uses privacy-friendly analytics and third-party pixels/cookies (Meta Pixel) to understand site usage and show relevant Aussie Target Shooters Facebook updates. You can opt out via your browser&#8217;s cookie settings or <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Meta Ad Preferences</a>.</p>
         </div>
@@ -2852,8 +2869,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </div>
 </div>
 
-<script src="data-index.js?v=47dacbcc82"></script>
-<script src="data-pistol.js?v=0e073087e0"></script>
+<script src="data-index.js?v=0bd35df5f8"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2890,12 +2906,17 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     return _LOAD_PROMISES[src];
   }
 
+  function isSportLoaded(sp) {
+    return !!(DISCS[sp] || (D.disciplines && D.disciplines[sp]));
+  }
+
   function ensureSportLoaded(sp) {
-    if (DISCS[sp] || (D.disciplines && D.disciplines[sp])) return Promise.resolve();
+    if (isSportLoaded(sp)) return Promise.resolve();
     var b = IDX && IDX.bundles && IDX.bundles[sp];
     if (!b || !b.core) return Promise.resolve();
     return loadScriptOnce(b.core).then(function () {
       if (D.disciplines && DISCS[sp]) D.disciplines[sp] = DISCS[sp];
+      delete SPORT_CACHE[sp];
     });
   }
 
@@ -4456,7 +4477,21 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     });
   }
 
+  var NEEDS_SPORT_VIEWS = { overview: 1, rankings: 1, highscores: 1, competitions: 1, athletes: 1, compare: 1, profile: 1 };
   function setView(v, keepHash) {
+    if (NEEDS_SPORT_VIEWS[v] && !isSportLoaded(state.sport)) {
+      var reqId = ++sportSwitchSeq;
+      ensureSportLoaded(state.sport).then(function () {
+        if (reqId !== sportSwitchSeq) return;
+        applySportData(state.sport);
+        w2SyncHomePinBtn();
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        setView(v, keepHash);
+      });
+      return;
+    }
     state.view = v;
     var isHome = v === "home";
     if ($("sportbar")) $("sportbar").hidden = isHome;
@@ -4729,8 +4764,9 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     var sp = hit.sp;
     var loader = hit.stateOnly ? ensureStateLoaded(sp) : ensureSportLoaded(sp);
     loader.then(function () {
-      if (sp !== state.sport) {
+      if (sp !== state.sport || !CUR || !CUR.EV || !CUR.EV.length) {
         applySportData(sp);
+        w2SyncHomePinBtn();
         fillCompSelects();
         renderHsCallout();
         renderUpCallout();
@@ -4831,7 +4867,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         setView(profFrom === "profile" ? "rankings" : profFrom, true);
       }
     }
-    if (explicitSport && explicitSport !== state.sport) {
+    if (explicitSport && (explicitSport !== state.sport || !isSportLoaded(explicitSport))) {
       ensureSportLoaded(explicitSport).then(function () {
         state.ev = "all"; state.cat = "all"; state.st = "all"; state.q = "";
         applySportData(explicitSport);
@@ -7776,9 +7812,11 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
 
   /* ---------- Bootstrap (after all V2 & Wave 2 constants & functions are initialized) ---------- */
   applySportData("pistol");
-  renderHsCallout();
-  renderUpCallout();
-  renderOverview();
+  if (isSportLoaded("pistol")) {
+    renderHsCallout();
+    renderUpCallout();
+    renderOverview();
+  }
   bind();
   w2BindEvents();
   /* ---------- Battle of the States (lazy-loaded data-states.js) ---------- */
@@ -8254,7 +8292,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         openShooter(targetNi);
       }
     };
-    if (state.sport === targetDisc) {
+    if (state.sport === targetDisc && isSportLoaded(targetDisc)) {
       goOpen();
     } else {
       var reqId = ++sportSwitchSeq;
@@ -8329,7 +8367,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         openShooter(targetNi, targetEi);
       }
     };
-    if (state.sport === targetDisc) {
+    if (state.sport === targetDisc && isSportLoaded(targetDisc)) {
       goOpen();
     } else {
       var reqId = ++sportSwitchSeq;
@@ -8357,7 +8395,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       setView("rankings");
       window.scrollTo(0, 0);
     };
-    if (state.sport === targetDisc) {
+    if (state.sport === targetDisc && isSportLoaded(targetDisc)) {
       go();
     } else {
       var reqId = ++sportSwitchSeq;
@@ -8379,7 +8417,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       setView("competitions");
       window.scrollTo(0, 0);
     };
-    if (state.sport === targetDisc) {
+    if (state.sport === targetDisc && isSportLoaded(targetDisc)) {
       go();
     } else {
       var reqId = ++sportSwitchSeq;
@@ -8449,7 +8487,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     var hp = IDX && IDX.homePulse;
     var ov = IDX && IDX.overall;
     if (!hp) return;
-    if ($("foot-src") && !$("foot-src").textContent) {
+    if ($("foot-src")) {
       var upd0 = (ov && ov.updatedLabel) || hp.updatedLabel || "";
       $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference." + (upd0 ? " Updated " + upd0 + "." : "");
     }
@@ -8457,6 +8495,9 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     homeRendered = true;
 
     var discEl = $("home-discs");
+    if (discEl && discEl.children.length > 0 && $("home-pulse") && $("home-pulse").children.length > 0 && $("home-leaders") && $("home-leaders").children.length > 0) {
+      return;
+    }
     if (discEl && hp.disciplines) {
       discEl.innerHTML = hp.disciplines.map(function (d) {
         var t1 = d.top1;
@@ -8572,17 +8613,20 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         res.hidden = true;
       }
     });
+    function isPlainClick(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && ev.button === 0; }
     if ($("home-discs")) {
       $("home-discs").addEventListener("click", function (ev) {
-        var b = ev.target.closest("button[data-home-sport]");
-        if (!b) return;
+        var b = ev.target.closest("[data-home-sport]");
+        if (!b || !isPlainClick(ev)) return;
+        ev.preventDefault();
         openSportEventRankings(b.dataset.homeSport, "all");
       });
     }
     if ($("home-pulse")) {
       $("home-pulse").addEventListener("click", function (ev) {
-        var b = ev.target.closest("button[data-pulse]");
-        if (!b) return;
+        var b = ev.target.closest("[data-pulse]");
+        if (!b || !isPlainClick(ev)) return;
+        ev.preventDefault();
         var kind = b.dataset.pulse;
         if (kind === "meet") openSportComp(b.dataset.disc, +b.dataset.ci);
         else if (kind === "mover") openAthleteAcrossSport(b.dataset.disc, +b.dataset.ni, +b.dataset.ei, false);
@@ -8591,13 +8635,17 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     }
     if ($("home-leaders")) {
       $("home-leaders").addEventListener("click", function (ev) {
-        var nb = ev.target.closest("button[data-hl-ni]");
+        var nb = ev.target.closest("[data-hl-ni]");
         if (nb) {
+          if (!isPlainClick(ev)) return;
+          ev.preventDefault();
           openAthleteAcrossSport(nb.dataset.hlDisc, +nb.dataset.hlNi, null, false);
           return;
         }
-        var rb = ev.target.closest("button[data-hl-rank-disc]");
+        var rb = ev.target.closest("[data-hl-rank-disc]");
         if (rb) {
+          if (!isPlainClick(ev)) return;
+          ev.preventDefault();
           openSportEventRankings(rb.dataset.hlRankDisc, rb.dataset.hlRankEv);
         }
       });
