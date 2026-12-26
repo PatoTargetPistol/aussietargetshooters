@@ -1841,6 +1841,131 @@ a.name-btn:hover { text-decoration: underline; }
 .noscript-note p { margin: 0; }
 .noscript-note a { color: #005832; font-weight: 700; text-decoration: underline; }
 
+/* ==================== UPGRADED CALENDAR & EVENT CARDS ==================== */
+.cal-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cal-submit-cta{white-space:nowrap;flex-shrink:0}
+
+.cal-view-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-mode-seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.cal-search-wrap{display:flex;align-items:center;gap:8px;flex:1 1 280px;max-width:460px;min-width:0}
+.cal-search{flex:1 1 auto;min-width:0;width:100%;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.88rem;color:var(--navy)}
+.cal-search:focus{outline:2px solid var(--green-deep);outline-offset:1px;border-color:var(--green-deep)}
+
+.cal-filter-toggle{display:none;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cal-filter-toggle[aria-expanded="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.cal-filter-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#14241b;font-size:.72rem;font-weight:800;line-height:1}
+.cal-filter-caret{font-size:.75rem;transition:transform .15s}
+.cal-filter-toggle[aria-expanded="true"] .cal-filter-caret{transform:rotate(180deg)}
+
+.cal-controls-card{padding:16px 18px;margin-bottom:16px}
+.cal-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.cal-field-wide{grid-column:1 / -1}
+.cal-seg-wrap{display:flex;flex-wrap:wrap;gap:5px;background:transparent;padding:0;border:0}
+.cal-seg-wrap button{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#2c3a32;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .12s,color .12s,border-color .12s;line-height:1.25}
+.cal-seg-wrap button:hover{border-color:var(--green-deep);color:var(--green-deep)}
+.cal-seg-wrap button[aria-pressed="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+
+.cal-count-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-clear-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:inherit;font-size:.76rem;font-weight:700;color:#8a2c17;background:#fff5f2;border-color:#f2c6bc;cursor:pointer}
+.cal-clear-btn:hover{background:#fde8e2}
+
+/* Sanction badges & card upgrades */
+.up-card.sanction-endorsed{border-left-color:var(--gold)}
+.up-card.sanction-state_sanctioned{border-left-color:#1d5fa7}
+.up-card.sanction-club_open{border-left-color:#64748b}
+.up-card.sanction-state_sanctioned .up-datebox{background:linear-gradient(155deg,#123e73,#1d5fa7)}
+.up-card.sanction-club_open .up-datebox{background:linear-gradient(155deg,#334155,#475569)}
+
+.sanction-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.sanction-pill.endorsed{background:#eaf5ef;color:#004d2c;border:1px solid #b8dec8}
+.sanction-pill.endorsed.t1{background:#fff7db;color:#6c4b00;border:1px solid #f0cf65}
+.sanction-pill.state_sanctioned{background:#eaf2fc;color:#134b8a;border:1px solid #bdd6f4}
+.sanction-pill.club_open{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+
+.disc-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;background:#f4f6f5;color:#2e3d35;border:1px solid #d9e2dd;text-transform:capitalize}
+.etype-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.etype-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700;background:#f6f8f7;color:#33453b;border:1px solid #dde5e0}
+
+.entry-pill.closing_soon{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+.entry-pill.form_available{background:#eff8ff;color:#175cd3;border:1px solid #b2ddff}
+.entry-pill.completed{background:#f2f4f7;color:#344054;border:1px solid #d0d5dd}
+
+.cal-venue-row{margin-top:8px;font-size:.86rem;color:#2c3a32;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.cal-addr{color:var(--muted);font-size:.82rem}
+.cal-maps-link{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;color:var(--green-deep);text-decoration:none;padding:2px 8px;border-radius:6px;background:#eef7f1;border:1px solid #cce6d5}
+.cal-maps-link:hover{background:#dff1e5;text-decoration:underline}
+
+.cal-contacts{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.8rem;color:#39463e;padding:7px 10px;background:#f8faf9;border:1px solid #e4ebe7;border-radius:8px}
+.cal-contact-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.cal-contact-role{font-weight:800;color:var(--navy)}
+.cal-contact-link{color:var(--green-deep);font-weight:700;text-decoration:none}
+.cal-contact-link:hover{text-decoration:underline}
+
+.cal-closing-line{font-size:.78rem;font-weight:700;color:#39463e;text-align:right}
+.cal-closing-line.urgent{color:#b42318}
+.cal-ics-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.cal-ics-btn:hover{border-color:var(--green-deep);color:var(--green-deep);background:#f4faf6}
+
+.cal-results-btns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:4px}
+.cal-res-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:7px;border:1px solid var(--green-deep);background:var(--green-deep);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.cal-res-btn:hover{background:#006338}
+
+.cal-empty{text-align:center;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cal-empty[hidden]{display:none}
+
+/* Interactive Month Calendar */
+.cal-month-card{padding:16px;margin-bottom:16px}
+.cal-month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.cal-month-title{margin:0;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.cal-month-nav-r{display:flex;align-items:center;gap:6px}
+.cal-m-btn{padding:6px 11px;font-size:.8rem}
+.cal-month-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.76rem;color:var(--muted);margin-bottom:10px}
+.cal-month-legend span{display:inline-flex;align-items:center;gap:5px}
+.cal-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.cal-dot.endorsed{background:var(--green-deep);box-shadow:0 0 0 2px var(--gold) inset}
+.cal-dot.state_sanctioned{background:#1d5fa7}
+.cal-dot.club_open{background:#64748b}
+
+.cal-month-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px;text-align:center;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cal-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-cell{min-height:84px;padding:6px;border:1px solid #e3e9e5;border-radius:8px;background:#fff;display:flex;flex-direction:column;gap:3px;min-width:0;cursor:default;text-align:left;font:inherit}
+.cal-cell.outside{background:#f7f9f8;color:#9aa7a0}
+.cal-cell.has-ev{cursor:pointer}
+.cal-cell.has-ev:hover{border-color:var(--green-deep);background:#f6fbf8}
+.cal-cell.selected{border-color:var(--green-deep);box-shadow:0 0 0 2px rgba(0,77,44,.22);background:#f2f9f5}
+.cal-cell.today .cal-daynum{background:var(--gold);color:#14241b;border-radius:999px;padding:1px 6px}
+.cal-daynum{font-size:.76rem;font-weight:800;color:var(--navy);align-self:flex-start}
+.cal-cell.outside .cal-daynum{color:#9aa7a0;font-weight:600}
+.cal-pill{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;font-weight:700;padding:2px 5px;border-radius:4px;line-height:1.25}
+.cal-pill.endorsed{background:#e7f4ec;color:#004d2c;border-left:2px solid var(--gold)}
+.cal-pill.state_sanctioned{background:#e8f1fb;color:#134b8a;border-left:2px solid #1d5fa7}
+.cal-pill.club_open{background:#f1f5f9;color:#334155;border-left:2px solid #64748b}
+.cal-more{font-size:.66rem;font-weight:700;color:var(--muted)}
+.cal-dots-mob{display:none;gap:3px;flex-wrap:wrap;margin-top:2px}
+.cal-month-detail-h{margin:0 0 10px;font-size:.95rem;font-weight:800;color:var(--navy)}
+
+@media (max-width:760px){
+  .cal-filter-toggle{display:inline-flex}
+  .cal-filter-panel{display:none;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .cal-filter-panel.is-open{display:block}
+  .cal-controls-card{padding:12px 14px}
+  .cal-filter-grid{grid-template-columns:1fr;gap:10px}
+  .cal-view-bar{gap:8px}
+  .cal-mode-seg{width:100%}
+  .cal-mode-seg button{flex:1 1 auto;text-align:center;font-size:.78rem;padding:7px 8px}
+  .cal-search-wrap{max-width:none;width:100%}
+  .cal-head-row{align-items:flex-start}
+  .cal-submit-cta{width:100%;text-align:center;justify-content:center}
+  .cal-closing-line{text-align:left}
+  .cal-results-btns{justify-content:flex-start}
+  .cal-cell{min-height:52px;padding:4px}
+  .cal-pill,.cal-more{display:none}
+  .cal-dots-mob{display:flex}
+  .cal-month-card{padding:12px 10px}
+  .cal-month-nav{gap:6px}
+  .cal-month-title{font-size:1rem}
+}
+
 
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -2346,18 +2471,147 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     <!-- ============ UPCOMING EVENTS ============ -->
     <section class="view" id="view-upcoming" hidden aria-labelledby="up-h">
       <div class="wrap">
-        <div class="panel-card entry-hub" id="entry-hub">
+        <div class="cal-head-row">
+          <div class="section-h" style="margin:0">
+            <h2 id="up-h">Australian Target Shooting Calendar</h2>
+            <p id="up-sub">Endorsed, state-sanctioned and club open events across Australia. Filter by sanction level, discipline, state, entry status or match type.</p>
+          </div>
+          <a class="btn-au ghost cal-submit-cta" href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">Submit a missing shoot or correction ↗</a>
+        </div>
+
+        <div class="cal-view-bar">
+          <div class="seg cal-mode-seg" id="cal-mode-seg" role="tablist" aria-label="Calendar view mode">
+            <button type="button" role="tab" data-mode="upcoming" aria-selected="true" aria-pressed="true">Upcoming List</button>
+            <button type="button" role="tab" data-mode="month" aria-selected="false" aria-pressed="false">Month Calendar</button>
+            <button type="button" role="tab" data-mode="past" aria-selected="false" aria-pressed="false">Past / Results Linked</button>
+          </div>
+          <div class="cal-search-wrap">
+            <label for="cal-search" class="sr-only">Search events</label>
+            <input type="search" id="cal-search" class="cal-search" placeholder="Search club, town, venue, or event name…" autocomplete="off">
+            <button type="button" class="cal-filter-toggle" id="cal-filter-toggle" aria-expanded="false" aria-controls="cal-filter-panel">
+              <span>Filters</span>
+              <span class="cal-filter-badge" id="cal-filter-badge" hidden>0</span>
+              <span class="cal-filter-caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-card cal-controls-card">
+          <div class="cal-filter-panel" id="cal-filter-panel">
+            <div class="cal-filter-grid">
+              <div class="field">
+                <span class="lbl" id="cal-sanction-lbl">Sanction level</span>
+                <div class="seg cal-seg-wrap" id="cal-sanction-seg" role="group" aria-labelledby="cal-sanction-lbl">
+                  <button type="button" data-sanction="all" aria-pressed="true">All</button>
+                  <button type="button" data-sanction="endorsed" aria-pressed="false">Endorsed (Tier 1/2)</button>
+                  <button type="button" data-sanction="state_sanctioned" aria-pressed="false">State-Sanctioned</button>
+                  <button type="button" data-sanction="club_open" aria-pressed="false">Club Open</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="lbl" id="cal-disc-lbl">Discipline</span>
+                <div class="seg cal-seg-wrap" id="cal-disc-seg" role="group" aria-labelledby="cal-disc-lbl">
+                  <button type="button" data-cal-disc="all" aria-pressed="true">All</button>
+                  <button type="button" data-cal-disc="pistol" aria-pressed="false">Pistol</button>
+                  <button type="button" data-cal-disc="rifle" aria-pressed="false">Rifle</button>
+                  <button type="button" data-cal-disc="shotgun" aria-pressed="false">Shotgun</button>
+                  <button type="button" data-cal-disc="multi" aria-pressed="false">Multi-Discipline</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="lbl" id="cal-state-lbl">State / Territory</span>
+                <div class="seg cal-seg-wrap" id="cal-state-seg" role="group" aria-labelledby="cal-state-lbl">
+                  <button type="button" data-state="all" aria-pressed="true">All</button>
+                  <button type="button" data-state="NSW" aria-pressed="false">NSW</button>
+                  <button type="button" data-state="VIC" aria-pressed="false">VIC</button>
+                  <button type="button" data-state="QLD" aria-pressed="false">QLD</button>
+                  <button type="button" data-state="SA" aria-pressed="false">SA</button>
+                  <button type="button" data-state="WA" aria-pressed="false">WA</button>
+                  <button type="button" data-state="TAS" aria-pressed="false">TAS</button>
+                  <button type="button" data-state="ACT" aria-pressed="false">ACT</button>
+                  <button type="button" data-state="NT" aria-pressed="false">NT</button>
+                </div>
+              </div>
+
+              <div class="field" id="cal-status-field">
+                <span class="lbl" id="cal-status-lbl">Entry status</span>
+                <div class="seg cal-seg-wrap" id="cal-status-seg" role="group" aria-labelledby="cal-status-lbl">
+                  <button type="button" data-status="all" aria-pressed="true">All</button>
+                  <button type="button" data-status="open" aria-pressed="false">Entries Open</button>
+                  <button type="button" data-status="closing_14" aria-pressed="false">Closing Within 14 Days</button>
+                  <button type="button" data-status="form_available" aria-pressed="false">Entry Form Available</button>
+                  <button type="button" data-status="upcoming" aria-pressed="false">Upcoming</button>
+                </div>
+              </div>
+
+              <div class="field cal-field-wide">
+                <span class="lbl" id="cal-type-lbl">Match / Event type</span>
+                <div class="seg cal-seg-wrap" id="cal-type-seg" role="group" aria-labelledby="cal-type-lbl">
+                  <button type="button" data-etype="all" aria-pressed="true">All</button>
+                  <button type="button" data-etype="10m Air" aria-pressed="false">10m Air</button>
+                  <button type="button" data-etype="25m Pistol" aria-pressed="false">25m Pistol</button>
+                  <button type="button" data-etype="50m Rifle/Pistol" aria-pressed="false">50m Rifle/Pistol</button>
+                  <button type="button" data-etype="Trap" aria-pressed="false">Trap</button>
+                  <button type="button" data-etype="Skeet" aria-pressed="false">Skeet</button>
+                  <button type="button" data-etype="Para" aria-pressed="false">Para</button>
+                  <button type="button" data-etype="Junior" aria-pressed="false">Junior</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="up-count-bar">
+            <div class="cal-count-left">
+              <span id="up-count">Loading calendar…</span>
+              <button type="button" class="cal-clear-btn" id="cal-clear-btn" hidden>Clear all filters</button>
+            </div>
+            <button type="button" class="link-arrow" data-view="criteria">Shooting Australia Selection Criteria <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="cal-month-wrap" id="cal-month-wrap" hidden>
+          <div class="panel-card cal-month-card">
+            <div class="cal-month-nav">
+              <button type="button" class="btn-au ghost cal-m-btn" id="cal-m-prev" aria-label="Previous month">‹ Prev</button>
+              <h3 class="cal-month-title" id="cal-m-title">January 2027</h3>
+              <div class="cal-month-nav-r">
+                <button type="button" class="btn-au ghost cal-m-btn" id="cal-m-jump">Next Event</button>
+                <button type="button" class="btn-au ghost cal-m-btn" id="cal-m-next" aria-label="Next month">Next ›</button>
+              </div>
+            </div>
+            <div class="cal-month-legend">
+              <span><i class="cal-dot endorsed"></i> Endorsed (Tier 1/2)</span>
+              <span><i class="cal-dot state_sanctioned"></i> State-Sanctioned</span>
+              <span><i class="cal-dot club_open"></i> Club Open</span>
+            </div>
+            <div class="cal-month-dow" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="cal-month-grid" id="cal-month-grid" role="grid" aria-label="Monthly events calendar"></div>
+          </div>
+          <div class="cal-month-detail" id="cal-month-detail"></div>
+        </div>
+
+        <div class="up-list" id="up-list"></div>
+        <div class="empty cal-empty" id="up-empty" hidden>
+          <p id="up-empty-msg">No events match those filters.</p>
+          <button type="button" class="btn-au ghost" id="cal-empty-reset">Reset all filters</button>
+        </div>
+
+        <div class="panel-card entry-hub" id="entry-hub" style="margin-top:22px">
           <div class="entry-hub-head">
             <div>
-              <span class="eh-kicker">All Entry Forms in One Place</span>
+              <span class="eh-kicker">Quick Reference Directory</span>
               <h2 id="eh-h">2027 Entry Forms &amp; Host Portals</h2>
             </div>
             <div class="eh-head-right">
               <span class="eh-summary" id="eh-summary"></span>
-              <button type="button" class="eh-toggle" id="eh-toggle" aria-expanded="true">Hide directory ▴</button>
+              <button type="button" class="eh-toggle" id="eh-toggle" aria-expanded="false">Show directory ▾</button>
             </div>
           </div>
-          <div class="eh-body" id="eh-body">
+          <div class="eh-body" id="eh-body" hidden>
             <div class="tbl-wrap">
               <table class="eh-tbl" aria-label="2027 Entry Forms Directory">
                 <thead>
@@ -2374,40 +2628,6 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
             </div>
           </div>
         </div>
-
-        <div class="section-h">
-          <h2 id="up-h">2027 Endorsed Events</h2>
-          <p id="up-sub">Shooting Australia's confirmed 2027 Domestic Endorsed Event Series. Select any qualifying pathway badge to view Shooting Australia's selection criteria.</p>
-        </div>
-
-        <div class="panel-card up-controls-card">
-          <div class="up-controls">
-            <div class="field">
-              <span class="lbl" id="up-tier-lbl">Tier</span>
-              <div class="seg" id="up-tier-seg" role="group" aria-labelledby="up-tier-lbl">
-                <button type="button" data-tier="all" aria-pressed="true">All tiers (8)</button>
-                <button type="button" data-tier="1" aria-pressed="false">Tier 1 (4)</button>
-                <button type="button" data-tier="2" aria-pressed="false">Tier 2 (4)</button>
-              </div>
-            </div>
-            <div class="field">
-              <span class="lbl" id="up-state-lbl">State</span>
-              <div class="seg" id="up-state-seg" role="group" aria-labelledby="up-state-lbl">
-                <button type="button" data-state="all" aria-pressed="true">All</button>
-                <button type="button" data-state="NSW" aria-pressed="false">NSW</button>
-                <button type="button" data-state="QLD" aria-pressed="false">QLD</button>
-                <button type="button" data-state="SA" aria-pressed="false">SA</button>
-                <button type="button" data-state="VIC" aria-pressed="false">VIC</button>
-                <button type="button" data-state="WA" aria-pressed="false">WA</button>
-              </div>
-            </div>
-            <label class="check up-open-check"><input type="checkbox" id="up-open-only"> Entries open only</label>
-          </div>
-          <div class="up-count-bar"><span id="up-count"></span><button type="button" class="link-arrow" data-view="criteria">Shooting Australia Selection Criteria <span aria-hidden="true">→</span></button></div>
-        </div>
-
-        <div class="up-list" id="up-list"></div>
-        <p class="empty" id="up-empty" hidden>No 2027 endorsed events match those filters.</p>
 
         <div class="up-footnote" id="up-footnote"></div>
       </div>
@@ -2869,7 +3089,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </div>
 </div>
 
-<script src="data-index.js?v=fc544fdf9a"></script>
+<script src="data-index.js?v=5be85bf2b6"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -3246,7 +3466,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       overview: ["Australian domestic ISSF & Para " + sLo, sl + " Overview", ""],
       rankings: ["Domestic " + sLo + " rankings", sl + " Rankings", ""],
       highscores: ["Domestic " + sLo + " high scores", sl + " High Scores", ""],
-      upcoming: ["2027 Shooting Australia Endorsed Series", "2027 " + sl + " Events", "Confirmed 2027 domestic endorsed " + sLo + " events, host entry forms & qualifying pathways."],
+      upcoming: ["Australian Target Shooting Calendar", "Calendar & Upcoming Events", "Endorsed, state-sanctioned & club open target shooting events across Australia — filter by sanction, discipline, state, entry status & match type."],
       criteria: ["Shooting Australia Pathways", "Selection Criteria", "National Teams, World Cups, World Championships, Oceania & Olympic/Paralympic pathways — Shooting Australia policies only."],
       competitions: [sl + " events & results", sl + " Competitions", "Every domestic " + sLo + " competition in the dataset, with ranked qualification results."],
       athletes: [sl + " athlete database", sl + " Athletes", "Search every shooter in the Australian domestic " + sLo + " dataset."],
@@ -4286,106 +4506,539 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       '</div>';
   }
 
-  function renderEntryHub() {
-    var evs = sportUpcomingEvents();
-    if ($("eh-h")) $("eh-h").textContent = "2027 " + sportLabel() + " Entry Forms & Host Portals";
-    var openN = evs.filter(function (e) { return e.entryStatus === "open"; }).length;
-    $("eh-summary").textContent = openN + " of " + evs.length + " open · " + (evs.length - openN) + " TBC";
-    $("eh-tbody").innerHTML = evs.map(function (ev) {
-      var isOpen = ev.entryStatus === "open";
-      var linksHtml = (ev.entryLinks || []).map(function (lk, idx) {
-        var cls = isOpen ? (idx === 0 ? "eh-link gold" : "eh-link primary") : "eh-link";
-        var dlAttr = lk.download ? ' download' : '';
-        return '<a class="' + cls + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener"' + dlAttr + '>' + esc(lk.label) + (lk.download ? ' ↓' : ' ↗') + '</a>';
-      }).join("");
-      return '<tr class="' + (isOpen ? "is-open" : "") + '">' +
-        '<td data-label="Dates"><strong>' + esc(ev.dates) + '</strong></td>' +
-        '<td data-label="Event"><strong>' + esc(ev.name) + '</strong> <span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + '</span></td>' +
-        '<td data-label="Host" class="eh-host">' + esc(ev.host) + '</td>' +
-        '<td data-label="Status"><span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' + (ev.closingDate ? '<div style="font-size:.72rem;color:#526158;margin-top:2px">Closes ' + esc(ev.closingDate) + '</div>' : '') + '</td>' +
-        '<td data-label="Entry"><div class="eh-links">' + linksHtml + '</div></td>' +
-      '</tr>';
+  function ensureCalendarLoaded() {
+    if (window.ATS_CALENDAR) return Promise.resolve(window.ATS_CALENDAR);
+    var src = IDX && IDX.bundles && IDX.bundles.calendar;
+    if (!src) return Promise.resolve(null);
+    return loadScriptOnce(src).then(function () { return window.ATS_CALENDAR || null; });
+  }
+
+  var CAL_STATE = {
+    mode: "upcoming",
+    sanction: "all",
+    disc: "all",
+    state: "all",
+    status: "all",
+    etype: "all",
+    q: "",
+    year: null,
+    month: null,
+    selDate: null,
+    mobileFiltersOpen: false
+  };
+
+  var CAL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var CAL_MON_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+  function calTodayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function calDaysUntil(iso) {
+    if (!iso) return null;
+    var p = iso.split("-");
+    if (p.length !== 3) return null;
+    var target = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target - todayUtc) / 86400000);
+  }
+
+  function calFmtShortDate(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    if (p.length !== 3) return iso;
+    var m = +p[1] - 1;
+    return (+p[2]) + " " + (CAL_MONTHS[m] ? CAL_MONTHS[m].slice(0, 3) : p[1]) + " " + p[0];
+  }
+
+  function calFmtRange(s, e) {
+    if (!s) return "";
+    var ps = s.split("-");
+    if (ps.length !== 3) return s;
+    if (!e || e === s) return (+ps[2]) + " " + CAL_MONTHS[+ps[1] - 1] + " " + ps[0];
+    var pe = e.split("-");
+    if (pe.length !== 3) return calFmtShortDate(s);
+    if (ps[0] === pe[0] && ps[1] === pe[1]) {
+      return (+ps[2]) + "–" + (+pe[2]) + " " + CAL_MONTHS[+ps[1] - 1] + " " + ps[0];
+    }
+    if (ps[0] === pe[0]) {
+      return (+ps[2]) + " " + CAL_MONTHS[+ps[1] - 1].slice(0, 3) + " – " + (+pe[2]) + " " + CAL_MONTHS[+pe[1] - 1].slice(0, 3) + " " + ps[0];
+    }
+    return calFmtShortDate(s) + " – " + calFmtShortDate(e);
+  }
+
+  function calDateBoxParts(s, e) {
+    var ps = (s || "").split("-");
+    if (ps.length !== 3) return { mon: "", day: "", yr: "" };
+    var pe = (e || s).split("-");
+    var dayStr = (+ps[2]) + "";
+    if (pe.length === 3 && e && e !== s) {
+      if (ps[1] === pe[1]) dayStr = (+ps[2]) + "–" + (+pe[2]);
+      else dayStr = (+ps[2]) + "–" + (+pe[2]) + " " + (CAL_MON_SHORT[+pe[1] - 1] || "");
+    }
+    return { mon: CAL_MON_SHORT[+ps[1] - 1] || "", day: dayStr, yr: ps[0] };
+  }
+
+  function calActiveFilterCount() {
+    var n = 0;
+    if (CAL_STATE.sanction !== "all") n++;
+    if (CAL_STATE.disc !== "all") n++;
+    if (CAL_STATE.state !== "all") n++;
+    if (CAL_STATE.mode !== "past" && CAL_STATE.status !== "all") n++;
+    if (CAL_STATE.etype !== "all") n++;
+    if ((CAL_STATE.q || "").trim()) n++;
+    return n;
+  }
+
+  function calResetFilters() {
+    CAL_STATE.sanction = "all";
+    CAL_STATE.disc = "all";
+    CAL_STATE.state = "all";
+    CAL_STATE.status = "all";
+    CAL_STATE.etype = "all";
+    CAL_STATE.q = "";
+    CAL_STATE.selDate = null;
+    if ($("cal-search")) $("cal-search").value = "";
+    renderUpcoming();
+  }
+
+  function calEventById(id) {
+    var list = (window.ATS_CALENDAR && window.ATS_CALENDAR.events) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function calDownloadIcs(ev) {
+    if (!ev || !ev.start_date) return;
+    function icsEsc(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    }
+    function ymd(iso) { return iso.replace(/-/g, ""); }
+    function nextDayYmd(iso) {
+      var p = iso.split("-");
+      var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
+      return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0");
+    }
+    var locParts = [];
+    if (ev.venue_name) locParts.push(ev.venue_name);
+    if (ev.street_address) locParts.push(ev.street_address);
+    else if (ev.state) locParts.push(ev.state + ", Australia");
+    var descParts = [];
+    if (ev.host) descParts.push("Host: " + ev.host);
+    if (ev.disciplines && ev.disciplines.length) descParts.push("Disciplines: " + ev.disciplines.join(", "));
+    if (ev.event_types && ev.event_types.length) descParts.push("Events: " + ev.event_types.join(", "));
+    if (ev.entry_closing_date) descParts.push("Entries close: " + calFmtShortDate(ev.entry_closing_date));
+    if (ev.entry_form_url) descParts.push("Entry form: " + ev.entry_form_url);
+    descParts.push("Aussie Target Shooters Calendar: https://aussietargetshooters.com.au/#upcoming");
+    var now = new Date();
+    var stamp = now.getUTCFullYear() + String(now.getUTCMonth() + 1).padStart(2, "0") + String(now.getUTCDate()).padStart(2, "0") + "T" +
+      String(now.getUTCHours()).padStart(2, "0") + String(now.getUTCMinutes()).padStart(2, "0") + String(now.getUTCSeconds()).padStart(2, "0") + "Z";
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Aussie Target Shooters//Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + (ev.id || "ats-event") + "@aussietargetshooters.com.au",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + ymd(ev.start_date),
+      "DTEND;VALUE=DATE:" + nextDayYmd(ev.end_date || ev.start_date),
+      "SUMMARY:" + icsEsc(ev.name),
+      locParts.length ? "LOCATION:" + icsEsc(locParts.join(", ")) : "",
+      "DESCRIPTION:" + icsEsc(descParts.join("\n")),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].filter(Boolean).join("\r\n") + "\r\n";
+    var blob = new Blob([lines], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = (ev.id || "event").replace(/[^a-z0-9_-]/gi, "-") + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function openCalendarResults(disc, compIdx, evIdx) {
+    var targetDisc = SPORTS.indexOf(disc) >= 0 ? disc : "pistol";
+    ensureSportLoaded(targetDisc).then(function () {
+      applySportData(targetDisc);
+      w2SyncHomePinBtn();
+      state.comp = compIdx;
+      state.compEv = evIdx;
+      fillCompSelects();
+      if ($("comp-sel")) $("comp-sel").value = String(compIdx);
+      fillCompEvents();
+      if (evIdx != null && $("comp-ev")) {
+        state.compEv = evIdx;
+        $("comp-ev").value = String(evIdx);
+      }
+      setView("competitions");
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function calFilterEvents(allEvs, mode) {
+    var q = (CAL_STATE.q || "").trim().toLowerCase();
+    var qToks = q ? q.split(/\s+/).filter(Boolean) : [];
+    return allEvs.filter(function (ev) {
+      if (mode === "upcoming" && ev.is_past) return false;
+      if (mode === "past" && (!ev.is_past || !ev.results_links || !ev.results_links.length)) return false;
+      if (CAL_STATE.sanction !== "all" && ev.sanction_level !== CAL_STATE.sanction) return false;
+      if (CAL_STATE.disc !== "all") {
+        var ds = ev.disciplines || [];
+        if (CAL_STATE.disc === "multi") {
+          if (ds.length < 2) return false;
+        } else if (ds.indexOf(CAL_STATE.disc) < 0) {
+          return false;
+        }
+      }
+      if (CAL_STATE.state !== "all" && ev.state !== CAL_STATE.state) return false;
+      if (mode !== "past" && CAL_STATE.status !== "all") {
+        var daysClose = calDaysUntil(ev.entry_closing_date);
+        var isClosing14 = daysClose !== null && daysClose >= 0 && daysClose <= 14;
+        if (CAL_STATE.status === "open" && ev.entry_status !== "open" && ev.entry_status !== "closing_soon") return false;
+        if (CAL_STATE.status === "closing_14" && !isClosing14) return false;
+        if (CAL_STATE.status === "form_available" && !ev.entry_form_url) return false;
+        if (CAL_STATE.status === "upcoming" && (ev.is_past || (ev.entry_status !== "upcoming" && ev.entry_status !== "tbc"))) return false;
+      }
+      if (CAL_STATE.etype !== "all") {
+        if ((ev.event_types || []).indexOf(CAL_STATE.etype) < 0) return false;
+      }
+      if (qToks.length) {
+        var hay = [
+          ev.name, ev.venue_name, ev.street_address, ev.host, ev.state,
+          (ev.disciplines || []).join(" "),
+          (ev.event_types || []).join(" "),
+          ev.organising_secretary && ev.organising_secretary.name,
+          ev.club_secretary && ev.club_secretary.name
+        ].filter(Boolean).join(" ").toLowerCase();
+        for (var i = 0; i < qToks.length; i++) {
+          if (hay.indexOf(qToks[i]) < 0) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function renderCalContact(roleLabel, contact) {
+    if (!contact) return "";
+    var parts = [];
+    if (contact.name) parts.push('<span>' + esc(contact.name) + '</span>');
+    if (contact.phone) {
+      var telClean = contact.phone.replace(/[^\d+]/g, "");
+      parts.push('<a class="cal-contact-link" href="tel:' + esc(telClean) + '">' + esc(contact.phone) + '</a>');
+    }
+    if (contact.email) {
+      parts.push('<a class="cal-contact-link" href="mailto:' + esc(contact.email) + '">' + esc(contact.email) + '</a>');
+    }
+    if (!parts.length) return "";
+    return '<div class="cal-contact-item"><span class="cal-contact-role">' + esc(roleLabel) + ':</span> ' + parts.join(' · ') + '</div>';
+  }
+
+  function renderCalCard(ev) {
+    var db = calDateBoxParts(ev.start_date, ev.end_date);
+    var sl = ev.sanction_level || "endorsed";
+    var sanctionLbl = sl === "endorsed"
+      ? (ev.tier === 1 ? "Endorsed · Tier 1" : (ev.tier === 2 ? "Endorsed · Tier 2" : "Endorsed (Tier 1/2)"))
+      : (sl === "state_sanctioned" ? "State-Sanctioned" : "Club Open");
+    var sanctionCls = "sanction-pill " + sl + (ev.tier === 1 ? " t1" : "");
+
+    var daysClose = calDaysUntil(ev.entry_closing_date);
+    var isClosingSoon = !ev.is_past && daysClose !== null && daysClose >= 0 && daysClose <= 14;
+    var statusPill = "";
+    if (ev.is_past) {
+      statusPill = '<span class="entry-pill completed">Results Linked</span>';
+    } else if (isClosingSoon) {
+      statusPill = '<span class="entry-pill closing_soon">Closing Soon</span>';
+    } else if (ev.entry_status === "open") {
+      statusPill = '<span class="entry-pill open">Entries Open</span>';
+    } else if (ev.entry_form_url) {
+      statusPill = '<span class="entry-pill form_available">Entry Form Available</span>';
+    } else {
+      statusPill = '<span class="entry-pill tbc">Upcoming</span>';
+    }
+
+    var discPills = (ev.disciplines || []).map(function (d) {
+      return '<span class="disc-pill">' + esc(d) + '</span>';
     }).join("");
+
+    var etypeChips = (ev.event_types && ev.event_types.length)
+      ? '<div class="etype-chips">' + ev.event_types.map(function (t) { return '<span class="etype-chip">' + esc(t) + '</span>'; }).join("") + '</div>'
+      : "";
+
+    var venueHtml = "";
+    if (ev.venue_name || ev.street_address) {
+      venueHtml = '<div class="cal-venue-row">' +
+        (ev.venue_name ? '<span><strong>Venue:</strong> ' + esc(ev.venue_name) + (ev.state && ev.venue_name.indexOf(ev.state) < 0 ? ', ' + esc(ev.state) : '') + '</span>' : '') +
+        (ev.street_address ? '<span class="cal-addr">' + esc(ev.street_address) + '</span>' : '') +
+        (ev.google_maps_url ? '<a class="cal-maps-link" href="' + esc(ev.google_maps_url) + '" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>' : '') +
+      '</div>';
+    }
+
+    var contactsInner = renderCalContact("Organising Secretary", ev.organising_secretary) + renderCalContact("Club Secretary", ev.club_secretary);
+    var contactsHtml = contactsInner ? '<div class="cal-contacts">' + contactsInner + '</div>' : "";
+
+    var pwHtml = "";
+    if (ev.pathways && ev.pathways.length) {
+      pwHtml = '<div class="up-pathways"><span class="up-pw-lbl">Pathways:</span>' +
+        ev.pathways.map(function (pid) {
+          var pw = PW_MAP[pid];
+          if (!pw) return "";
+          return '<button type="button" class="pw-chip" data-jump-criteria="' + esc(pid) + '">' + esc(pw.shortTitle) + ' →</button>';
+        }).join("") + '</div>';
+    }
+
+    // Actions column
+    var actions = [];
+    if (!ev.is_past) {
+      if (ev.entry_form_url) {
+        var isPdf = /\.pdf(\?|$)/i.test(ev.entry_form_url);
+        var isLocal = ev.entry_form_url.indexOf("http") !== 0;
+        actions.push('<a class="btn-au gold" href="' + esc(ev.entry_form_url) + '" target="_blank" rel="noopener noreferrer"' + (isLocal ? ' download' : '') + '>' + (isPdf ? 'Entry Form (PDF)' : 'Enter / Entry Info') + (isLocal ? ' ↓' : ' ↗') + '</a>');
+      } else if (ev.entry_links && ev.entry_links.length) {
+        var lk0 = ev.entry_links[0];
+        actions.push('<a class="btn-au ghost" href="' + esc(lk0.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lk0.label) + ' ↗</a>');
+      }
+
+      if (ev.entry_closing_date) {
+        var closeTxt = "";
+        if (daysClose === 0) closeTxt = "Closes today (" + calFmtShortDate(ev.entry_closing_date) + ")";
+        else if (daysClose === 1) closeTxt = "Closes tomorrow (" + calFmtShortDate(ev.entry_closing_date) + ")";
+        else if (daysClose !== null && daysClose > 1 && daysClose <= 14) closeTxt = "Closes in " + daysClose + " days (" + calFmtShortDate(ev.entry_closing_date) + ")";
+        else if (daysClose !== null && daysClose > 14) closeTxt = "Closes " + calFmtShortDate(ev.entry_closing_date) + " (" + daysClose + " days)";
+        else closeTxt = "Closed " + calFmtShortDate(ev.entry_closing_date);
+        actions.push('<span class="cal-closing-line' + (isClosingSoon ? ' urgent' : '') + '">' + esc(closeTxt) + '</span>');
+      }
+
+      actions.push('<button type="button" class="cal-ics-btn" data-cal-ics="' + esc(ev.id) + '">+ Add to Calendar (.ics)</button>');
+
+      if (ev.past_edition_links && ev.past_edition_links.length) {
+        var pl = ev.past_edition_links[0];
+        actions.push('<button type="button" class="link-arrow up-past" data-cal-results-disc="' + esc(pl.disc) + '" data-cal-results-comp="' + pl.comp_idx + '" data-cal-results-ev="' + pl.ev_idx + '">Past results (' + esc(pl.comp_name) + ') <span aria-hidden="true">→</span></button>');
+      }
+    } else if (ev.results_links && ev.results_links.length) {
+      var rBtns = ev.results_links.map(function (rl) {
+        var dLbl = SPORT_LABELS[rl.disc] || rl.disc;
+        return '<button type="button" class="cal-res-btn" data-cal-results-disc="' + esc(rl.disc) + '" data-cal-results-comp="' + rl.comp_idx + '" data-cal-results-ev="' + rl.ev_idx + '">View ' + (ev.results_links.length > 1 ? esc(dLbl) + ' ' : '') + 'Results (' + rl.entries + ') →</button>';
+      }).join("");
+      actions.push('<div class="cal-results-btns">' + rBtns + '</div>');
+    }
+
+    return '<article class="up-card sanction-' + esc(sl) + (ev.tier === 1 ? ' tier-1' : '') + '">' +
+      '<div class="up-datebox" aria-label="' + esc(calFmtRange(ev.start_date, ev.end_date)) + '">' +
+        '<span class="up-month">' + esc(db.mon) + '</span>' +
+        '<span class="up-day">' + esc(db.day) + '</span>' +
+        '<span class="up-yr">' + esc(db.yr) + '</span>' +
+      '</div>' +
+      '<div class="up-main">' +
+        '<div class="up-toprow">' +
+          '<span class="' + sanctionCls + '">' + esc(sanctionLbl) + '</span>' +
+          (ev.state ? '<span class="state-pill">' + esc(ev.state) + '</span>' : '') +
+          discPills +
+          statusPill +
+        '</div>' +
+        '<h3 class="up-title">' + esc(ev.name) + '</h3>' +
+        '<div class="up-meta">' +
+          '<span><strong>Dates:</strong> ' + esc(calFmtRange(ev.start_date, ev.end_date)) + '</span>' +
+          (ev.host ? '<span><strong>Host:</strong> ' + esc(ev.host) + '</span>' : '') +
+          (ev.is_past && ev.total_entries ? '<span><strong>Entries:</strong> ' + ev.total_entries + '</span>' : '') +
+        '</div>' +
+        venueHtml +
+        etypeChips +
+        contactsHtml +
+        (ev.selection_note ? '<p class="up-selnote">' + esc(ev.selection_note) + '</p>' : '') +
+        pwHtml +
+      '</div>' +
+      '<div class="up-actions">' + actions.join("") + '</div>' +
+    '</article>';
+  }
+
+  function renderMonthCalendar(evs) {
+    // Initialize month to the first upcoming event if not set
+    if (CAL_STATE.year === null || CAL_STATE.month === null) {
+      var firstUp = evs.find(function (e) { return !e.is_past; }) || evs[0];
+      if (firstUp && firstUp.start_date) {
+        var fp = firstUp.start_date.split("-");
+        CAL_STATE.year = +fp[0];
+        CAL_STATE.month = +fp[1] - 1;
+      } else {
+        CAL_STATE.year = 2027;
+        CAL_STATE.month = 0;
+      }
+    }
+    var yr = CAL_STATE.year, mo = CAL_STATE.month;
+    if ($("cal-m-title")) $("cal-m-title").textContent = CAL_MONTHS[mo] + " " + yr;
+
+    var firstDay = new Date(Date.UTC(yr, mo, 1));
+    var dow = (firstDay.getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+    var daysInMonth = new Date(Date.UTC(yr, mo + 1, 0)).getUTCDate();
+    var totalCells = Math.ceil((dow + daysInMonth) / 7) * 7;
+    var todayIso = calTodayIso();
+
+    var monthStartIso = yr + "-" + String(mo + 1).padStart(2, "0") + "-01";
+    var monthEndIso = yr + "-" + String(mo + 1).padStart(2, "0") + "-" + String(daysInMonth).padStart(2, "0");
+    var monthEvs = evs.filter(function (e) {
+      var end = e.end_date || e.start_date;
+      return e.start_date <= monthEndIso && end >= monthStartIso;
+    });
+
+    var cellsHtml = [];
+    for (var idx = 0; idx < totalCells; idx++) {
+      var cellDate = new Date(Date.UTC(yr, mo, 1 - dow + idx));
+      var cY = cellDate.getUTCFullYear();
+      var cM = cellDate.getUTCMonth();
+      var cD = cellDate.getUTCDate();
+      var iso = cY + "-" + String(cM + 1).padStart(2, "0") + "-" + String(cD).padStart(2, "0");
+      var outside = cM !== mo;
+      var dayEvs = evs.filter(function (e) {
+        return e.start_date <= iso && (e.end_date || e.start_date) >= iso;
+      });
+      var cls = "cal-cell" + (outside ? " outside" : "") + (dayEvs.length ? " has-ev" : "") + (iso === todayIso ? " today" : "") + (CAL_STATE.selDate === iso ? " selected" : "");
+      var pills = dayEvs.slice(0, 3).map(function (e) {
+        return '<span class="cal-pill ' + esc(e.sanction_level || "endorsed") + '" title="' + esc(e.name) + '">' + esc(e.name) + '</span>';
+      }).join("");
+      var more = dayEvs.length > 3 ? '<span class="cal-more">+' + (dayEvs.length - 3) + ' more</span>' : "";
+      var dots = dayEvs.length ? '<div class="cal-dots-mob">' + dayEvs.slice(0, 4).map(function (e) {
+        return '<i class="cal-dot ' + esc(e.sanction_level || "endorsed") + '"></i>';
+      }).join("") + '</div>' : "";
+      cellsHtml.push(
+        '<button type="button" class="' + cls + '" data-cal-day="' + iso + '"' + (dayEvs.length ? '' : ' tabindex="-1"') + ' aria-label="' + calFmtShortDate(iso) + (dayEvs.length ? ', ' + dayEvs.length + ' event' + (dayEvs.length > 1 ? 's' : '') : '') + '">' +
+          '<span class="cal-daynum">' + cD + '</span>' +
+          pills + more + dots +
+        '</button>'
+      );
+    }
+    if ($("cal-month-grid")) $("cal-month-grid").innerHTML = cellsHtml.join("");
+
+    // Render detail cards below the calendar grid
+    var detailEvs = CAL_STATE.selDate
+      ? evs.filter(function (e) { return e.start_date <= CAL_STATE.selDate && (e.end_date || e.start_date) >= CAL_STATE.selDate; })
+      : monthEvs;
+    var detailTitle = CAL_STATE.selDate
+      ? "Events on " + calFmtShortDate(CAL_STATE.selDate) + " (" + detailEvs.length + ")"
+      : "Events in " + CAL_MONTHS[mo] + " " + yr + " (" + detailEvs.length + ")";
+    if ($("cal-month-detail")) {
+      $("cal-month-detail").innerHTML =
+        '<h3 class="cal-month-detail-h">' + esc(detailTitle) + (CAL_STATE.selDate ? ' · <button type="button" class="cal-clear-btn" data-cal-clear-day="1">Show full month</button>' : '') + '</h3>' +
+        (detailEvs.length
+          ? '<div class="up-list">' + detailEvs.map(renderCalCard).join("") + '</div>'
+          : '<p class="empty">No matching events in ' + esc(CAL_MONTHS[mo] + " " + yr) + '. Use Prev / Next or "Next Event" to browse other months.</p>');
+    }
+  }
+
+  function renderEntryHub() {
+    var calEvs = (window.ATS_CALENDAR && window.ATS_CALENDAR.events) ? window.ATS_CALENDAR.events.filter(function (e) { return !e.is_past; }) : [];
+    var withForms = calEvs.filter(function (e) { return e.entry_form_url || (e.entry_links && e.entry_links.length); });
+    if ($("eh-h")) $("eh-h").textContent = "2027 Entry Forms & Host Portals";
+    var openN = withForms.filter(function (e) { return e.entry_status === "open" || e.entry_status === "closing_soon"; }).length;
+    if ($("eh-summary")) $("eh-summary").textContent = openN + " open · " + withForms.length + " with entry links";
+    if ($("eh-tbody")) {
+      $("eh-tbody").innerHTML = withForms.map(function (ev) {
+        var isOpen = ev.entry_status === "open" || ev.entry_status === "closing_soon";
+        var linkHtml = "";
+        if (ev.entry_form_url) {
+          var isLocal = ev.entry_form_url.indexOf("http") !== 0;
+          linkHtml = '<a class="eh-link ' + (isOpen ? "gold" : "primary") + '" href="' + esc(ev.entry_form_url) + '" target="_blank" rel="noopener noreferrer"' + (isLocal ? ' download' : '') + '>' + (/\.pdf(\?|$)/i.test(ev.entry_form_url) ? 'Entry Form PDF' : 'Entry Portal') + (isLocal ? ' ↓' : ' ↗') + '</a>';
+        } else if (ev.entry_links && ev.entry_links.length) {
+          linkHtml = '<a class="eh-link" href="' + esc(ev.entry_links[0].url) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.entry_links[0].label) + ' ↗</a>';
+        }
+        return '<tr class="' + (isOpen ? "is-open" : "") + '">' +
+          '<td data-label="Dates"><strong>' + esc(calFmtRange(ev.start_date, ev.end_date)) + '</strong></td>' +
+          '<td data-label="Event"><strong>' + esc(ev.name) + '</strong>' + (ev.state ? ' <span class="state-pill">' + esc(ev.state) + '</span>' : '') + '</td>' +
+          '<td data-label="Host" class="eh-host">' + esc(ev.host || ev.venue_name || "—") + '</td>' +
+          '<td data-label="Status"><span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Upcoming") + '</span>' + (ev.entry_closing_date ? '<div style="font-size:.72rem;color:#526158;margin-top:2px">Closes ' + esc(calFmtShortDate(ev.entry_closing_date)) + '</div>' : '') + '</td>' +
+          '<td data-label="Entry"><div class="eh-links">' + linkHtml + '</div></td>' +
+        '</tr>';
+      }).join("");
+    }
   }
 
   function renderUpcoming() {
+    if (!window.ATS_CALENDAR) {
+      if ($("up-count")) $("up-count").textContent = "Loading calendar…";
+      if ($("up-list")) $("up-list").innerHTML = '<p class="empty">Loading Australian target shooting calendar…</p>';
+      ensureCalendarLoaded().then(function () {
+        if (state.view === "upcoming") renderUpcoming();
+      });
+      return;
+    }
+
+    var allEvs = window.ATS_CALENDAR.events || [];
+    var calMeta = window.ATS_CALENDAR.meta || {};
     renderEntryHub();
-    document.querySelectorAll("#up-tier-seg button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.tier === state.upTier));
-    });
-    document.querySelectorAll("#up-state-seg button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.state === state.upState));
-    });
-    $("up-open-only").checked = state.upOpenOnly;
 
-    var allSportEvs = sportUpcomingEvents();
-    var t1All = allSportEvs.filter(function (e) { return e.tier === 1; }).length;
-    var t2All = allSportEvs.length - t1All;
-    document.querySelectorAll("#up-tier-seg button").forEach(function (b) {
-      if (b.dataset.tier === "all") b.textContent = "All tiers (" + allSportEvs.length + ")";
-      if (b.dataset.tier === "1") b.textContent = "Tier 1 (" + t1All + ")";
-      if (b.dataset.tier === "2") b.textContent = "Tier 2 (" + t2All + ")";
+    // Sync button pressed states
+    document.querySelectorAll("#cal-mode-seg button").forEach(function (b) {
+      var on = b.dataset.mode === CAL_STATE.mode;
+      b.setAttribute("aria-selected", String(on));
+      b.setAttribute("aria-pressed", String(on));
     });
-    if ($("up-h")) $("up-h").textContent = "2027 Endorsed " + sportLabel() + " Events";
-    if ($("up-sub")) $("up-sub").textContent = "Shooting Australia's confirmed 2027 Domestic Endorsed Event Series for " + sportLabel() + ". Select any qualifying pathway badge to view Shooting Australia's selection criteria.";
-    var evs = allSportEvs.filter(function (ev) {
-      if (state.upTier !== "all" && String(ev.tier) !== state.upTier) return false;
-      if (state.upState !== "all" && ev.state !== state.upState) return false;
-      if (state.upOpenOnly && ev.entryStatus !== "open") return false;
+    document.querySelectorAll("#cal-sanction-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.sanction === CAL_STATE.sanction));
+    });
+    document.querySelectorAll("#cal-disc-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.calDisc === CAL_STATE.disc));
+    });
+    document.querySelectorAll("#cal-state-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.state === CAL_STATE.state));
+    });
+    document.querySelectorAll("#cal-status-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.status === CAL_STATE.status));
+    });
+    document.querySelectorAll("#cal-type-seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.etype === CAL_STATE.etype));
+    });
+    if ($("cal-status-field")) $("cal-status-field").hidden = CAL_STATE.mode === "past";
+
+    // Active filter badge & clear button
+    var activeN = calActiveFilterCount();
+    if ($("cal-filter-badge")) {
+      $("cal-filter-badge").textContent = String(activeN);
+      $("cal-filter-badge").hidden = activeN === 0;
+    }
+    if ($("cal-clear-btn")) $("cal-clear-btn").hidden = activeN === 0;
+
+    var filtered = calFilterEvents(allEvs, CAL_STATE.mode);
+    var totalPool = allEvs.filter(function (e) {
+      if (CAL_STATE.mode === "upcoming") return !e.is_past;
+      if (CAL_STATE.mode === "past") return e.is_past && e.results_links && e.results_links.length;
       return true;
-    });
+    }).length;
 
-    $("up-count").textContent = "Showing " + evs.length + " of " + allSportEvs.length + " endorsed 2027 " + sportLabel().toLowerCase() + " events";
-    $("up-empty").hidden = evs.length > 0;
+    var modeNoun = CAL_STATE.mode === "past" ? "past results-linked meets" : (CAL_STATE.mode === "month" ? "calendar events" : "upcoming events");
+    if ($("up-count")) {
+      $("up-count").textContent = "Showing " + filtered.length + " of " + totalPool + " " + modeNoun;
+    }
 
-    $("up-list").innerHTML = evs.map(function (ev) {
-      var isOpen = ev.entryStatus === "open";
-      var past = findPastComp(ev.pastKeywords);
-      var pwHtml = (ev.pathways || []).map(function (pid) {
-        var pw = PW_MAP[pid];
-        if (!pw) return "";
-        return '<button type="button" class="pw-chip" data-jump-criteria="' + esc(pid) + '">' + esc(pw.shortTitle) + ' →</button>';
-      }).join("");
-      var linksHtml = (ev.entryLinks || []).map(function (lk, idx) {
-        var cls = isOpen ? (idx === 0 ? "btn-au gold" : "btn-au") : "btn-au ghost";
-        var dlAttr = lk.download ? ' download' : '';
-        return '<a class="' + cls + '" href="' + esc(lk.url) + '" target="_blank" rel="noopener"' + dlAttr + '>' + esc(lk.label) + (lk.download ? ' ↓' : ' ↗') + '</a>';
-      }).join("");
+    if (CAL_STATE.mode === "month") {
+      if ($("cal-month-wrap")) $("cal-month-wrap").hidden = false;
+      if ($("up-list")) $("up-list").hidden = true;
+      if ($("up-empty")) $("up-empty").hidden = true;
+      renderMonthCalendar(filtered);
+    } else {
+      if ($("cal-month-wrap")) $("cal-month-wrap").hidden = true;
+      if ($("up-list")) {
+        $("up-list").hidden = filtered.length === 0;
+        $("up-list").innerHTML = filtered.map(renderCalCard).join("");
+      }
+      if ($("up-empty")) $("up-empty").hidden = filtered.length > 0;
+    }
 
-      return '<article class="up-card tier-' + ev.tier + '">' +
-        '<div class="up-datebox" aria-label="' + esc(ev.dates) + '">' +
-          '<span class="up-month">' + esc(ev.monthShort) + '</span>' +
-          '<span class="up-day">' + esc(ev.dayBadge) + '</span>' +
-          '<span class="up-yr">2027</span>' +
-        '</div>' +
-        '<div class="up-main">' +
-          '<div class="up-toprow">' +
-            '<span class="tier-pill ' + (ev.tier === 1 ? "t1" : "t2") + '">Tier ' + ev.tier + (ev.tier === 1 ? " · National Team Selection" : " · Performance / APS") + '</span>' +
-            '<span class="state-pill">' + esc(ev.state) + '</span>' +
-            '<span class="entry-pill ' + (isOpen ? "open" : "tbc") + '">' + (isOpen ? "Entries Open" : "Entries TBC") + '</span>' +
-          '</div>' +
-          '<h3 class="up-title">' + esc(ev.name) + '</h3>' +
-          '<div class="up-meta">' +
-            '<span><strong>Dates:</strong> ' + esc(ev.dates) + '</span>' +
-            '<span><strong>Venue:</strong> ' + esc(ev.venue) + ', ' + esc(ev.state) + '</span>' +
-            '<span><strong>Host:</strong> ' + esc(ev.host) + '</span>' +
-          '</div>' +
-          (ev.selectionNote ? '<p class="up-selnote">' + esc(ev.selectionNote) + '</p>' : '') +
-          '<div class="up-pathways"><span class="up-pw-lbl">Pathways:</span>' + pwHtml + '</div>' +
-        '</div>' +
-        '<div class="up-actions">' +
-          linksHtml +
-          '<span class="up-entrynote">' + esc(ev.entryNote) + '</span>' +
-          (past ? '<button type="button" class="link-arrow up-past" data-comp="' + past.i + '" data-ei="' + firstEventForComp(past.i) + '">Past results (' + esc(past.name) + ') <span aria-hidden="true">→</span></button>' : '') +
-        '</div>' +
-      '</article>';
-    }).join("");
-
-    var meta = P.meta || {};
-    $("up-footnote").innerHTML =
-      '<div><strong>' + esc(meta.octoberFootnote || "*October Endorsed Events to be confirmed early in 2027.") + '</strong><br>' +
-      '<span>Calendar verified ' + esc(meta.lastVerified || "20 Dec 2026") + '</span></div>' +
-      '<div><a href="' + esc(meta.handbookUrl || "#") + '" target="_blank" rel="noopener">2027 Endorsed Event Handbook (PDF) ↗</a></div>';
+    if ($("up-footnote")) {
+      $("up-footnote").innerHTML =
+        '<div><strong>' + esc(calMeta.octoberFootnote || "*October Endorsed Events to be confirmed early in 2027.") + '</strong><br>' +
+        '<span>Calendar verified ' + esc(calMeta.lastVerified || "26 Dec 2026") + ' · Missing an event or spot a correction? <a href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">Submit a missing shoot or correction ↗</a></span></div>' +
+        (calMeta.handbookUrl ? '<div><a href="' + esc(calMeta.handbookUrl) + '" target="_blank" rel="noopener noreferrer">2027 Endorsed Event Handbook (PDF) ↗</a></div>' : '');
+    }
   }
 
   function renderCriteria(focusId) {
@@ -4663,16 +5316,62 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       this.setAttribute("aria-expanded", String(!open));
       this.textContent = open ? "Show directory ▾" : "Hide directory ▴";
     });
-    $("up-tier-seg").addEventListener("click", function (ev) {
-      var b = ev.target.closest("button[data-tier]"); if (!b) return;
-      state.upTier = b.dataset.tier; renderUpcoming();
+    if ($("cal-mode-seg")) $("cal-mode-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-mode]"); if (!b) return;
+      CAL_STATE.mode = b.dataset.mode;
+      CAL_STATE.selDate = null;
+      renderUpcoming();
     });
-    $("up-state-seg").addEventListener("click", function (ev) {
+    if ($("cal-sanction-seg")) $("cal-sanction-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-sanction]"); if (!b) return;
+      CAL_STATE.sanction = b.dataset.sanction; renderUpcoming();
+    });
+    if ($("cal-disc-seg")) $("cal-disc-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-cal-disc]"); if (!b) return;
+      CAL_STATE.disc = b.dataset.calDisc; renderUpcoming();
+    });
+    if ($("cal-state-seg")) $("cal-state-seg").addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-state]"); if (!b) return;
-      state.upState = b.dataset.state; renderUpcoming();
+      CAL_STATE.state = b.dataset.state; renderUpcoming();
     });
-    $("up-open-only").addEventListener("change", function () {
-      state.upOpenOnly = this.checked; renderUpcoming();
+    if ($("cal-status-seg")) $("cal-status-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-status]"); if (!b) return;
+      CAL_STATE.status = b.dataset.status; renderUpcoming();
+    });
+    if ($("cal-type-seg")) $("cal-type-seg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-etype]"); if (!b) return;
+      CAL_STATE.etype = b.dataset.etype; renderUpcoming();
+    });
+    if ($("cal-search")) $("cal-search").addEventListener("input", function () {
+      CAL_STATE.q = this.value || ""; renderUpcoming();
+    });
+    if ($("cal-clear-btn")) $("cal-clear-btn").addEventListener("click", calResetFilters);
+    if ($("cal-empty-reset")) $("cal-empty-reset").addEventListener("click", calResetFilters);
+    if ($("cal-filter-toggle")) $("cal-filter-toggle").addEventListener("click", function () {
+      CAL_STATE.mobileFiltersOpen = !CAL_STATE.mobileFiltersOpen;
+      this.setAttribute("aria-expanded", String(CAL_STATE.mobileFiltersOpen));
+      if ($("cal-filter-panel")) $("cal-filter-panel").classList.toggle("is-open", CAL_STATE.mobileFiltersOpen);
+    });
+    if ($("cal-m-prev")) $("cal-m-prev").addEventListener("click", function () {
+      CAL_STATE.selDate = null;
+      if (CAL_STATE.month === 0) { CAL_STATE.month = 11; CAL_STATE.year--; } else { CAL_STATE.month--; }
+      renderUpcoming();
+    });
+    if ($("cal-m-next")) $("cal-m-next").addEventListener("click", function () {
+      CAL_STATE.selDate = null;
+      if (CAL_STATE.month === 11) { CAL_STATE.month = 0; CAL_STATE.year++; } else { CAL_STATE.month++; }
+      renderUpcoming();
+    });
+    if ($("cal-m-jump")) $("cal-m-jump").addEventListener("click", function () {
+      var allEvs = (window.ATS_CALENDAR && window.ATS_CALENDAR.events) || [];
+      var filtered = calFilterEvents(allEvs, "upcoming");
+      var today = calTodayIso();
+      var nextEv = filtered.find(function (e) { return e.start_date >= today; }) || filtered[0];
+      if (nextEv && nextEv.start_date) {
+        var p = nextEv.start_date.split("-");
+        CAL_STATE.year = +p[0]; CAL_STATE.month = +p[1] - 1; CAL_STATE.selDate = null;
+        renderUpcoming();
+      }
     });
     $("cr-pills").addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-cr]"); if (!b) return;
@@ -4693,8 +5392,15 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       if (c) { state.comp = +c.dataset.comp; state.compEv = +c.dataset.ei; $("comp-sel").value = String(state.comp); fillCompEvents(); setView("competitions"); window.scrollTo(0, 0); return; }
       var jc = ev.target.closest("[data-jump-criteria]");
       if (jc) { state.crFilter = "all"; setView("criteria"); renderCriteria(jc.dataset.jumpCriteria); return; }
+      var icsBtn = ev.target.closest("[data-cal-ics]");
+      if (icsBtn) { var icsEv = calEventById(icsBtn.dataset.calIcs); if (icsEv) calDownloadIcs(icsEv); return; }
+      var calDay = ev.target.closest("[data-cal-day]");
+      if (calDay && calDay.classList.contains("has-ev")) { CAL_STATE.selDate = calDay.dataset.calDay; renderUpcoming(); return; }
+      if (ev.target.closest("[data-cal-clear-day]")) { CAL_STATE.selDate = null; renderUpcoming(); return; }
+      var calRes = ev.target.closest("[data-cal-results-disc]");
+      if (calRes) { openCalendarResults(calRes.dataset.calResultsDisc, +calRes.dataset.calResultsComp, +calRes.dataset.calResultsEv); return; }
       var ju = ev.target.closest("[data-jump-upcoming]");
-      if (ju) { state.upTier = ju.dataset.jumpUpcoming || "all"; state.upState = "all"; state.upOpenOnly = false; setView("upcoming"); window.scrollTo(0, 0); return; }
+      if (ju) { CAL_STATE.mode = "upcoming"; CAL_STATE.sanction = "endorsed"; CAL_STATE.state = "all"; CAL_STATE.status = "all"; CAL_STATE.disc = "all"; CAL_STATE.etype = "all"; CAL_STATE.q = ""; setView("upcoming"); window.scrollTo(0, 0); return; }
       var sw = ev.target.closest("[data-switch-sport]");
       if (sw) { setSport(sw.dataset.switchSport, false); window.scrollTo(0, 0); return; }
       var dv = ev.target.closest("#up-callout [data-view], #sync-card [data-view]");
