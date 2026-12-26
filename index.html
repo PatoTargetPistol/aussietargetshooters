@@ -2008,6 +2008,43 @@ a.name-btn:hover { text-decoration: underline; }
   .hl-grid { grid-template-columns: 1fr; gap: 8px; }
 }
 
+/* Rolling #1 hero discipline cards (Published APS events) */
+.hd-lead.hd-roll {
+  position: relative; display: block; overflow: hidden;
+  height: 42px; min-height: 42px; padding-top: 6px;
+}
+.hd-roll-layer {
+  position: absolute; left: 0; right: 0; top: 6px; bottom: 0;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 1px;
+  min-width: 0; opacity: 0; transform: translate3d(0, 7px, 0);
+  transition: opacity .45s ease, transform .45s ease;
+  pointer-events: none; will-change: opacity, transform;
+}
+.hd-roll-layer.is-active { opacity: 1; transform: translate3d(0, 0, 0); }
+.hd-roll-layer.is-leaving { opacity: 0; transform: translate3d(0, -7px, 0); }
+.hd-roll-ev { display: flex; align-items: center; gap: 5px; min-width: 0; line-height: 1.2; }
+.hd-roll-ath { display: flex; align-items: baseline; gap: 5px; min-width: 0; line-height: 1.25; }
+.hd-roll .hd-ev-code {
+  flex: none; font-weight: 800; font-size: .68rem; letter-spacing: .02em; color: #005832;
+  white-space: nowrap;
+}
+.hd-roll .hd-ev-lbl {
+  font-weight: 700; font-size: .72rem; color: #3c5146; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.hd-roll .hd-ev-lbl::before { content: "·"; margin-right: 4px; color: #8aa397; font-weight: 700; }
+.hd-roll .hd-nm { flex: 1 1 auto; }
+@media (max-width: 760px) {
+  .hd-lead.hd-roll { height: 34px; min-height: 34px; padding-top: 4px; }
+  .hd-roll-layer { top: 4px; gap: 0; }
+  .hd-roll-ev { gap: 3px; }
+  .hd-roll .hd-ev-code { font-size: .6rem; }
+  .hd-roll .hd-ev-lbl { display: none; }
+  .hd-roll .hd-nm { font-size: .625rem; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd-roll-layer { transition: none; }
+}
+
 
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -2413,7 +2450,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
             </div>
             <div class="home-search-results" id="home-search-results" role="listbox" hidden></div>
           </div>
-          <div class="home-discs" id="home-discs" aria-label="Browse by discipline"><a class="home-disc-card" href="#pistol/rankings" data-home-sport="pistol"><div class="hd-top"><span class="hd-name">Pistol</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>738</strong> <span>athletes</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">Benjamin Paulino</span><span class="hd-sc">575.0</span></div></a><a class="home-disc-card" href="#rifle/rankings" data-home-sport="rifle"><div class="hd-top"><span class="hd-name">Rifle</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>236</strong> <span>athletes</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">Jack Rossiter</span><span class="hd-sc">632.0</span></div></a><a class="home-disc-card" href="#shotgun/rankings" data-home-sport="shotgun"><div class="hd-top"><span class="hd-name">Shotgun</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>303</strong> <span>athletes</span></div><div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">James Willett</span><span class="hd-sc">122.7</span></div></a></div>
+          <div class="home-discs" id="home-discs" aria-label="Browse by discipline"><a class="home-disc-card" href="#pistol/rankings" data-home-sport="pistol"><div class="hd-top"><span class="hd-name">Pistol</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>738</strong> <span>athletes</span></div><span class="hd-lead hd-roll" data-hero-roll="pistol"><span class="hd-roll-layer is-active" data-hero-ev="M10AP"><span class="hd-roll-ev"><span class="hd-r1">#1</span><span class="hd-ev-code">M10AP</span><span class="hd-ev-lbl">Men&#x27;s 10m Air Pistol</span></span><span class="hd-roll-ath"><span class="hd-nm">Benjamin Paulino</span><span class="hd-sc">575.0</span></span></span><span class="hd-roll-layer" aria-hidden="true"></span></span></a><a class="home-disc-card" href="#rifle/rankings" data-home-sport="rifle"><div class="hd-top"><span class="hd-name">Rifle</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>236</strong> <span>athletes</span></div><span class="hd-lead hd-roll" data-hero-roll="rifle"><span class="hd-roll-layer is-active" data-hero-ev="M10AR"><span class="hd-roll-ev"><span class="hd-r1">#1</span><span class="hd-ev-code">M10AR</span><span class="hd-ev-lbl">Men&#x27;s 10m Air Rifle</span></span><span class="hd-roll-ath"><span class="hd-nm">Jack Rossiter</span><span class="hd-sc">632.0</span></span></span><span class="hd-roll-layer" aria-hidden="true"></span></span></a><a class="home-disc-card" href="#shotgun/rankings" data-home-sport="shotgun"><div class="hd-top"><span class="hd-name">Shotgun</span><span class="hd-arr" aria-hidden="true">→</span></div><div class="hd-cnt"><strong>303</strong> <span>athletes</span></div><span class="hd-lead hd-roll" data-hero-roll="shotgun"><span class="hd-roll-layer is-active" data-hero-ev="MTR"><span class="hd-roll-ev"><span class="hd-r1">#1</span><span class="hd-ev-code">MTR</span><span class="hd-ev-lbl">Men&#x27;s Trap</span></span><span class="hd-roll-ath"><span class="hd-nm">James Willett</span><span class="hd-sc">122.7</span></span></span><span class="hd-roll-layer" aria-hidden="true"></span></span></a></div>
         </div>
       </div>
 
@@ -3208,7 +3245,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </div>
 </div>
 
-<script src="data-index.js?v=1478a7105d"></script>
+<script src="data-index.js?v=8aecc43291"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -5285,6 +5322,8 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     }
     state.view = v;
     var isHome = v === "home";
+    if (isHome) heroRollSync();
+    else heroRollStop();
     if ($("sportbar")) $("sportbar").hidden = isHome;
     if ($("hero")) $("hero").hidden = isHome;
     if ($("app-main")) $("app-main").classList.toggle("is-home", isHome);
@@ -9417,20 +9456,28 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       var upd0 = (ov && ov.updatedLabel) || hp.updatedLabel || "";
       $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference." + (upd0 ? " Updated " + upd0 + "." : "");
     }
-    if (homeRendered) return;
+    if (homeRendered) { heroRollSync(); return; }
     homeRendered = true;
 
     var discEl = $("home-discs");
     if (discEl && discEl.children.length > 0 && $("home-pulse") && $("home-pulse").children.length > 0 && $("home-leaders") && $("home-leaders").children.length > 0) {
+      heroRollSync();
       return;
     }
     if (discEl && hp.disciplines) {
       discEl.innerHTML = hp.disciplines.map(function (d) {
         var t1 = d.top1;
+        var roll = (hp.heroRoll && hp.heroRoll[d.id]) || [];
+        var leadHtml = t1 ? '<div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">' + esc(t1.name) + '</span><span class="hd-sc">' + fmt1(t1.score) + '</span></div>' : '';
+        if (roll.length) {
+          leadHtml = '<span class="hd-lead hd-roll" data-hero-roll="' + esc(d.id) + '">' +
+            '<span class="hd-roll-layer is-active" data-hero-ev="' + esc(roll[0].event_code) + '">' + heroRollLayerHtml(roll[0]) + '</span>' +
+            '<span class="hd-roll-layer" aria-hidden="true"></span></span>';
+        }
         return '<button type="button" class="home-disc-card" data-home-sport="' + esc(d.id) + '">' +
           '<div class="hd-top"><span class="hd-name">' + esc(d.label) + '</span><span class="hd-arr" aria-hidden="true">→</span></div>' +
           '<div class="hd-cnt"><strong>' + d.shooters.toLocaleString("en-AU") + '</strong> <span>athletes</span></div>' +
-          (t1 ? '<div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">' + esc(t1.name) + '</span><span class="hd-sc">' + fmt1(t1.score) + '</span></div>' : '') +
+          leadHtml +
           '</button>';
       }).join("");
     }
@@ -9504,9 +9551,103 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
           '<div class="hl-group-head"><h3 class="hl-group-title">' + esc(grp.label) + '</h3>' +
           '<span class="hl-count">' + nEv + ' event' + (nEv !== 1 ? 's' : '') + '</span></div>' +
           '<div class="hl-grid">' + cards + '</div>' +
-        '</section>';
+          '</section>';
       }).join("");
     }
+    heroRollSync();
+  }
+
+  function heroRollLayerHtml(it) {
+    return '<span class="hd-roll-ev"><span class="hd-r1">#1</span>' +
+      '<span class="hd-ev-code">' + esc(it.event_code) + '</span>' +
+      '<span class="hd-ev-lbl">' + esc(it.label) + '</span></span>' +
+      '<span class="hd-roll-ath"><span class="hd-nm">' + esc(it.name) + '</span>' +
+      '<span class="hd-sc">' + fmt1(it.aps) + '</span></span>';
+  }
+
+  var heroRoll = { timer: null, bound: false, hover: false, focus: false, idx: {}, busy: false };
+  var HERO_ROLL_MS = 3800;
+  function heroRollReduced() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (_) { return false; }
+  }
+  function heroRollStop() {
+    if (heroRoll.timer) { clearInterval(heroRoll.timer); heroRoll.timer = null; }
+  }
+  function heroRollAdvance() {
+    var wrapF = $("home-discs");
+    var focusWithin = !!(wrapF && document.activeElement && document.activeElement !== document.body && wrapF.contains(document.activeElement));
+    if (heroRoll.hover || heroRoll.focus || focusWithin || heroRoll.busy || document.hidden) return;
+    if (state.view !== "home") { heroRollStop(); return; }
+    var hp = IDX && IDX.homePulse;
+    var lists = (hp && hp.heroRoll) || null;
+    var wrap = $("home-discs");
+    if (!lists || !wrap) return;
+    var slots = wrap.querySelectorAll(".hd-roll[data-hero-roll]");
+    if (!slots.length) return;
+    var reduce = heroRollReduced();
+    heroRoll.busy = !reduce;
+    slots.forEach(function (slot) {
+      var list = lists[slot.dataset.heroRoll] || [];
+      if (list.length < 2) return;
+      var d = slot.dataset.heroRoll;
+      var next = ((heroRoll.idx[d] || 0) + 1) % list.length;
+      heroRoll.idx[d] = next;
+      var layers = slot.querySelectorAll(".hd-roll-layer");
+      if (layers.length < 2) return;
+      var cur = slot.querySelector(".hd-roll-layer.is-active") || layers[0];
+      var nxt = cur === layers[0] ? layers[1] : layers[0];
+      var it = list[next];
+      nxt.innerHTML = heroRollLayerHtml(it);
+      nxt.setAttribute("data-hero-ev", it.event_code);
+      nxt.removeAttribute("aria-hidden");
+      nxt.classList.remove("is-leaving");
+      if (reduce) {
+        cur.classList.remove("is-active", "is-leaving");
+        cur.setAttribute("aria-hidden", "true");
+        nxt.classList.add("is-active");
+        return;
+      }
+      // reset the incoming layer below the slot without animating (it may be parked above from its last exit)
+      nxt.classList.remove("is-active");
+      nxt.style.transition = "none";
+      nxt.style.opacity = "0";
+      nxt.style.transform = "translate3d(0, 7px, 0)";
+      void nxt.offsetWidth;
+      nxt.style.transition = "";
+      nxt.style.opacity = "";
+      nxt.style.transform = "";
+      void nxt.offsetWidth;
+      cur.classList.add("is-leaving");
+      cur.classList.remove("is-active");
+      nxt.classList.add("is-active");
+      cur.setAttribute("aria-hidden", "true");
+    });
+    if (!reduce) setTimeout(function () { heroRoll.busy = false; }, 500);
+  }
+  function heroRollStart() {
+    if (heroRoll.timer || heroRollReduced()) return;
+    if (state.view !== "home" || heroRoll.hover || heroRoll.focus) return;
+    heroRoll.timer = setInterval(heroRollAdvance, HERO_ROLL_MS);
+  }
+  function heroRollSync() {
+    var wrap = $("home-discs");
+    if (!wrap) return;
+    if (!heroRoll.bound) {
+      heroRoll.bound = true;
+      wrap.addEventListener("mouseenter", function () { heroRoll.hover = true; heroRollStop(); });
+      wrap.addEventListener("mouseleave", function () { heroRoll.hover = false; heroRollStart(); });
+      wrap.addEventListener("focusin", function () { heroRoll.focus = true; heroRollStop(); });
+      wrap.addEventListener("focusout", function (ev) {
+        if (ev.relatedTarget && wrap.contains(ev.relatedTarget)) return;
+        heroRoll.focus = false; heroRollStart();
+      });
+      try {
+        var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (mq && mq.addEventListener) mq.addEventListener("change", function () { heroRollStop(); heroRollSync(); });
+      } catch (_) {}
+    }
+    if (state.view === "home") heroRollStart();
+    else heroRollStop();
   }
 
   (function bindHome() {
