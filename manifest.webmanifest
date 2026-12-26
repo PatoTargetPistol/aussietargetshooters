@@ -10,29 +10,29 @@
   "background_color": "#F4F6F3",
   "icons": [
     {
-      "src": "icon-512.png?v=f5f817ee48",
+      "src": "icon-512.png?v=e55ebf6457",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "logo-256.png?v=f5f817ee48",
+      "src": "logo-256.png?v=e55ebf6457",
       "sizes": "256x256",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "apple-touch-icon.png?v=f5f817ee48",
+      "src": "apple-touch-icon.png?v=e55ebf6457",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "favicon-64.png?v=f5f817ee48",
+      "src": "favicon-64.png?v=e55ebf6457",
       "sizes": "64x64",
       "type": "image/png"
     },
     {
-      "src": "favicon.svg?v=f5f817ee48",
+      "src": "favicon.svg?v=e55ebf6457",
       "sizes": "any",
       "type": "image/svg+xml"
     }

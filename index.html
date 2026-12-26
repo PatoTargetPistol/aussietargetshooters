@@ -12,7 +12,7 @@
 <meta property="og:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
 <meta property="og:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
 <meta property="og:url" content="https://aussietargetshooters.com.au/">
-<meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png?v=f5f817ee48">
+<meta property="og:image" content="https://aussietargetshooters.com.au/og-card.png?v=e55ebf6457">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
@@ -20,12 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aussie Target Shooters — Australian Domestic ISSF &amp; Para Results (Pistol · Rifle · Shotgun)">
 <meta name="twitter:description" content="Australian domestic ISSF &amp; Para results across Pistol, Rifle &amp; Shotgun: 1,277 shooters, 9,767 scores, 110 meets, APS rankings &amp; records.">
-<meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png?v=f5f817ee48">
-<link rel="icon" href="favicon.svg?v=f5f817ee48" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=f5f817ee48" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon-64.png?v=f5f817ee48" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f5f817ee48">
-<link rel="manifest" href="manifest.webmanifest?v=f5f817ee48">
+<meta name="twitter:image" content="https://aussietargetshooters.com.au/og-card.png?v=e55ebf6457">
+<link rel="icon" href="favicon.svg?v=e55ebf6457" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=e55ebf6457" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-64.png?v=e55ebf6457" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=e55ebf6457">
+<link rel="manifest" href="manifest.webmanifest?v=e55ebf6457">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Aussie Target Shooters — Aussie green & gold results site, own kangaroo/target branding */
@@ -1623,6 +1623,217 @@ html, body, .frame { overflow-x: clip; }
 }
 
 
+/* ===================== Option A: Lean Sports-Hub Home ===================== */
+.gsearch-trigger .gs-lbl { display: none; }
+@media (max-width: 900px) {
+  .topbar-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; padding-bottom: 4px; }
+  .topbar-brand { justify-content: flex-start; padding: 0; font-size: .88rem; }
+  .gsearch-trigger { order: 2; margin-left: auto; min-height: 34px; padding: 6px 11px; gap: 5px; font-size: 12.5px; }
+  .gsearch-trigger .gs-lbl { display: inline; }
+  .gsearch-trigger kbd { display: none; }
+  .mainnav { order: 3; flex: 1 0 100%; width: 100%; margin-top: 2px; padding-bottom: 2px; }
+}
+
+.home-band {
+  position: relative; overflow: visible;
+  background: linear-gradient(135deg, #003D23 0%, #005832 58%, #004326 100%);
+  border-bottom: 3px solid var(--gold);
+  color: #fff;
+  padding: 20px 0 22px;
+}
+.home-band-wm {
+  position: absolute; right: max(12px, calc(50% - 620px)); top: 50%; transform: translateY(-50%);
+  width: 240px; height: auto; opacity: .13; pointer-events: none; user-select: none;
+}
+.home-band-inner { position: relative; z-index: 2; }
+.home-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.home-crest { width: 44px; height: 44px; flex: none; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.home-kicker { margin: 0 0 2px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.home-head-txt h1 { margin: 0; font-size: 1.65rem; line-height: 1.12; font-weight: 900; letter-spacing: -.015em; color: #fff; }
+
+.home-search-wrap { position: relative; max-width: 680px; margin-bottom: 14px; z-index: 20; }
+.home-search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 2px solid rgba(255,205,0,.65); border-radius: 12px;
+  padding: 4px 10px 4px 14px; min-height: 46px;
+  box-shadow: 0 8px 24px rgba(0, 26, 14, .28);
+  transition: border-color .15s, box-shadow .15s;
+}
+.home-search-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,205,0,.28), 0 8px 24px rgba(0,26,14,.32); }
+.home-search-ico { flex: none; color: #005832; }
+.home-search-box input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  font: 600 .95rem/1.3 inherit; color: #10201A; padding: 8px 0;
+}
+.home-search-box input::placeholder { color: #5b6e64; font-weight: 500; }
+.home-search-clear {
+  flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: #ebf2ee; color: #244033; font: 800 16px/1 inherit; cursor: pointer;
+}
+.home-search-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+  background: #fff; border: 1px solid #cad8d0; border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(0, 32, 18, .32);
+  padding: 6px; max-height: 320px; overflow-y: auto; z-index: 30;
+}
+
+.home-discs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.home-disc-card {
+  appearance: none; text-align: left; cursor: pointer;
+  background: rgba(255, 255, 255, .97); color: #10201A;
+  border: 1px solid rgba(255, 255, 255, .35); border-top: 3px solid var(--gold);
+  border-radius: 11px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 5px;
+  box-shadow: 0 6px 18px rgba(0, 26, 14, .18);
+  transition: transform .14s, box-shadow .14s, border-color .14s;
+}
+.home-disc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 26, 14, .26); border-color: var(--gold); }
+.home-disc-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.hd-name { font-size: 1.02rem; font-weight: 900; color: #004D2C; letter-spacing: -.01em; }
+.hd-arr { color: #006B3F; font-weight: 800; font-size: .95rem; }
+.hd-cnt { font-size: .8rem; color: #475b51; font-weight: 600; line-height: 1.2; }
+.hd-cnt strong { color: #10201A; font-weight: 800; }
+.hd-lead {
+  display: flex; align-items: center; gap: 5px; margin-top: 2px;
+  padding-top: 6px; border-top: 1px solid #e4ece7;
+  font-size: .78rem; min-width: 0;
+}
+.hd-r1 {
+  flex: none; background: #fff3b8; color: #664a00; font-weight: 900; font-size: .68rem;
+  padding: 2px 5px; border-radius: 4px;
+}
+.hd-nm { font-weight: 700; color: #152b20; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.hd-sc { flex: none; font-weight: 800; color: #005832; font-variant-numeric: tabular-nums; }
+
+.home-body { padding-top: 16px; padding-bottom: 12px; }
+
+.home-pulse {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin-bottom: 12px;
+}
+.pulse-card {
+  appearance: none; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid #d5e2da; border-left: 4px solid #006B3F;
+  border-radius: 10px; padding: 11px 13px;
+  display: flex; flex-direction: column; gap: 3px;
+  box-shadow: 0 2px 6px rgba(0, 35, 20, .04);
+  transition: border-color .14s, background .14s, transform .14s;
+}
+.pulse-card:hover { border-color: #004D2C; background: #f8fbf9; transform: translateY(-1px); }
+.pulse-kicker { font-size: .67rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #006B3F; }
+.pulse-val { font-size: .92rem; font-weight: 800; color: #10201A; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pulse-gain { font-style: normal; color: #0b6e3c; background: #e6f6ec; padding: 1px 6px; border-radius: 999px; font-size: .78rem; font-weight: 800; margin-left: 3px; }
+.pulse-medals { font-style: normal; color: #664a00; background: #fff5c2; padding: 1px 6px; border-radius: 999px; font-size: .76rem; font-weight: 800; margin-left: 3px; }
+.pulse-sub { font-size: .76rem; color: #506359; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.home-actions {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 10px;
+}
+.home-act-btn {
+  appearance: none; text-decoration: none; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  border: 1px solid #cddad2; background: #fff; color: #10201A;
+  transition: border-color .14s, background .14s;
+}
+.home-act-btn:hover { border-color: #005832; background: #f4faf6; }
+.home-act-btn.primary { border-color: #b7d3c2; background: #f3faf5; }
+.home-act-btn.fb { border-color: #c7d7ef; background: #f4f8ff; }
+.home-act-btn.fb:hover { border-color: #1877F2; background: #eaf2ff; }
+.home-act-ico {
+  flex: none; width: 32px; height: 32px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #e2f1e8; font-size: 15px;
+}
+.home-act-ico.fb-ico { background: #1877F2; color: #fff; }
+.home-act-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.home-act-txt strong { font-size: .86rem; font-weight: 800; color: #0B3D26; line-height: 1.2; }
+.home-act-btn.fb .home-act-txt strong { color: #114c9c; }
+.home-act-txt small { font-size: .74rem; color: #52665c; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-act-arr { flex: none; font-weight: 800; color: #006B3F; font-size: .95rem; }
+.home-act-btn.fb .home-act-arr { color: #1877F2; }
+
+.home-status {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; margin-bottom: 18px;
+  border-radius: 8px; background: #f3f7f4; border: 1px solid #dde7e1;
+  font-size: .77rem; color: #3c5146; font-weight: 600; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.home-status strong { color: #004D2C; font-weight: 800; }
+.hs-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #159947; }
+
+.home-leaders-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.home-leaders-head h2 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 900; color: #0B3D26; }
+.home-leaders-head p { margin: 0; font-size: .82rem; color: #506359; }
+.home-leaders {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.home-leader-card .hl-head { margin-bottom: 8px; }
+.home-leader-card .hl-disc {
+  display: inline-block; font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #005832; background: #e6f2eb; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;
+}
+.home-leader-card h3 { margin: 0; font-size: .92rem; }
+
+@media (max-width: 760px) {
+  .home-band { padding: 12px 0 14px; }
+  .home-band-wm { width: 145px; right: 6px; opacity: .10; }
+  .home-head { gap: 9px; margin-bottom: 10px; }
+  .home-crest { width: 34px; height: 34px; }
+  .home-kicker { font-size: .64rem; letter-spacing: .07em; }
+  .home-head-txt h1 { font-size: 1.24rem; }
+  .home-search-wrap { margin-bottom: 10px; }
+  .home-search-box { min-height: 42px; padding: 2px 8px 2px 11px; border-radius: 10px; }
+  .home-search-box input { font-size: .88rem; padding: 6px 0; }
+  .home-discs { gap: 7px; }
+  .home-disc-card { padding: 8px 8px 9px; border-radius: 9px; gap: 3px; }
+  .hd-name { font-size: .84rem; }
+  .hd-arr { font-size: .8rem; }
+  .hd-cnt { font-size: .7rem; }
+  .hd-lead { padding-top: 4px; gap: 3px; font-size: .67rem; flex-wrap: nowrap; }
+  .hd-r1 { font-size: .6rem; padding: 1px 3px; }
+  .hd-sc { display: none; }
+  .home-body { padding-top: 10px; }
+  .home-pulse { grid-template-columns: 1fr; gap: 7px; margin-bottom: 9px; }
+  .pulse-card { padding: 8px 11px; gap: 2px; border-left-width: 3px; }
+  .pulse-kicker { font-size: .62rem; }
+  .pulse-val { font-size: .85rem; }
+  .pulse-sub { font-size: .72rem; }
+  .home-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+  .home-act-btn { padding: 8px 9px; gap: 7px; }
+  .home-act-ico { width: 26px; height: 26px; font-size: 13px; border-radius: 6px; }
+  .home-act-txt strong { font-size: .74rem; }
+  .home-act-txt small { display: none; }
+  .home-act-arr { font-size: .82rem; }
+  .home-status { padding: 6px 10px; margin-bottom: 12px; font-size: .7rem; }
+  .home-leaders-head { margin-bottom: 9px; }
+  .home-leaders-head h2 { font-size: 1.02rem; }
+  .home-leaders-head p { font-size: .74rem; }
+  .home-leaders { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Option A Visual Polish */
+main.content.is-home { padding-top: 0 !important; }
+.home-leader-card h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.home-leader-card h3 .hl-disc {
+  flex: none; margin: 0; font-size: .62rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--gold); background: rgba(255, 205, 0, .16); border: 1px solid rgba(255, 205, 0, .35);
+  padding: 2px 6px; border-radius: 4px;
+}
+@media (max-width: 760px) {
+  .home-status { font-size: .655rem; padding: 6px 8px; gap: 5px; letter-spacing: -.01em; }
+  .home-search-box input { font-size: .84rem; }
+}
+
+
 /* ===================== Profile Personalisation V2 ===================== */
 .prof-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prof-avatar.st-NSW{background:linear-gradient(145deg,#00529B,#003A70);color:#fff}
@@ -1811,13 +2022,13 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   <!-- top navigation bar -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="topbar-brand" href="#overview" aria-label="Aussie Target Shooters home">
-        <img class="topbar-logo" src="logo-256.png?v=f5f817ee48" width="30" height="30" alt="" decoding="async">
+      <a class="topbar-brand" href="#home" data-view="home" aria-label="Aussie Target Shooters home">
+        <img class="topbar-logo" src="logo-256.png?v=e55ebf6457" width="30" height="30" alt="" decoding="async">
         <span>Aussie Target Shooters</span>
       </a>
       <nav class="mainnav" role="tablist" aria-label="Main navigation">
-        <button type="button" role="tab" data-view="overview" aria-selected="false"><span>Overview</span><i class="dot" aria-hidden="true"></i></button>
-        <button type="button" role="tab" data-view="rankings" aria-selected="true"><span>Rankings</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="home" aria-selected="true"><span>Home</span><i class="dot" aria-hidden="true"></i></button>
+        <button type="button" role="tab" data-view="rankings" aria-selected="false"><span>Rankings</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="highscores" aria-selected="false"><span>High Scores</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="upcoming" aria-selected="false"><span>Upcoming</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="criteria" aria-selected="false"><span>Criteria</span><i class="dot" aria-hidden="true"></i></button>
@@ -1827,8 +2038,9 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         <button type="button" role="tab" data-view="states" aria-selected="false"><span>States</span><i class="dot" aria-hidden="true"></i></button>
         <button type="button" role="tab" data-view="honours" aria-selected="false"><span>Honours &amp; Records</span><i class="dot" aria-hidden="true"></i></button>
       </nav>
-      <button type="button" class="gsearch-trigger" id="gsearch-open" aria-label="Search all disciplines (press /)" title="Search shooters &amp; honours (/)">
+      <button type="button" class="gsearch-trigger" id="gsearch-open" aria-label="Search all disciplines" title="Search shooters &amp; honours (/)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="gs-lbl">Search</span>
         <kbd aria-hidden="true">/</kbd>
       </button>
     </div>
@@ -1869,7 +2081,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
         <g stroke="#FFCD00" stroke-opacity=".24" stroke-width="3" stroke-linecap="round">
           <line x1="640" y1="372" x2="760" y2="350"/><line x1="612" y1="404" x2="712" y2="386"/><line x1="660" y1="334" x2="742" y2="320"/>
         </g>
-        <image href="hero-watermark.png?v=f5f817ee48" x="770" y="62" width="400" height="361" opacity=".20" preserveAspectRatio="xMidYMid meet"/>
+        <image href="hero-watermark.png?v=e55ebf6457" x="770" y="62" width="400" height="361" opacity=".20" preserveAspectRatio="xMidYMid meet"/>
         <g fill="#FFCD00">
           <polygon points="905.00,45.00 908.25,55.26 918.29,51.40 912.29,60.34 921.57,65.78 910.85,66.66 912.38,77.32 905.00,69.48 897.62,77.32 899.15,66.66 888.43,65.78 897.71,60.34 891.71,51.40 901.75,55.26" fill-opacity=".85"/>
           <polygon points="846.00,106.00 848.29,113.24 855.38,110.52 851.15,116.83 857.70,120.67 850.13,121.29 851.21,128.81 846.00,123.28 840.79,128.81 841.87,121.29 834.30,120.67 840.85,116.83 836.62,110.52 843.71,113.24" fill-opacity=".7"/>
@@ -1882,7 +2094,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     </svg>
     <div class="wrap hero-inner">
       <div class="hero-brand">
-        <img class="hero-logo" src="logo-256.png?v=f5f817ee48" width="78" height="78" alt="" decoding="async">
+        <img class="hero-logo" src="logo-256.png?v=e55ebf6457" width="78" height="78" alt="" decoding="async">
         <div class="hero-wordmark"><strong>Aussie Target<br>Shooters</strong><span>Australian Domestic<br>ISSF &amp; Para Results</span></div>
       </div>
       <div class="hero-title-block" id="hero-default">
@@ -1915,15 +2127,69 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <div class="wip-bar" id="wip-bar" role="note" aria-label="Site status">
+  <div class="wip-bar" id="wip-bar" role="note" aria-label="Site status" hidden>
     <div class="wrap wip-bar-inner">
       <span class="wip-badge">Work in progress</span>
-      <span class="wip-text">Independent community resource compiled from publicly accessible information online. Corrections, 2027 entry forms, and suggestions welcome via our Facebook page.</span>
+      <span class="wip-text">Independent community resource compiled from publicly accessible information online. Corrections, 2027 entry forms, and suggestions welcome via our <a href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">Facebook page</a>.</span>
       <button type="button" class="wip-dismiss" id="wip-dismiss" aria-label="Dismiss notice" title="Dismiss notice">×</button>
     </div>
   </div>
 
   <main id="app-main" class="content">
+
+    <!-- ============ HOME (SPORTS HUB) ============ -->
+    <section class="view" id="view-home" hidden aria-labelledby="home-title">
+      <div class="home-band">
+        <img class="home-band-wm" src="hero-watermark.png" width="320" height="289" alt="" aria-hidden="true" decoding="async">
+        <div class="wrap home-band-inner">
+          <div class="home-head">
+            <img class="home-crest" src="logo-256.png?v=e55ebf6457" width="44" height="44" alt="" decoding="async">
+            <div class="home-head-txt">
+              <p class="home-kicker">Australian Domestic ISSF &amp; Para Results</p>
+              <h1 id="home-title">Aussie Target Shooters</h1>
+            </div>
+          </div>
+          <div class="home-search-wrap" id="home-search-wrap">
+            <label class="sr-only" for="home-search-input">Find a shooter across Pistol, Rifle and Shotgun</label>
+            <div class="home-search-box">
+              <svg class="home-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="home-search-input" placeholder="Find a shooter — Pistol, Rifle &amp; Shotgun…" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="home-search-results">
+              <button type="button" class="home-search-clear" id="home-search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div class="home-search-results" id="home-search-results" role="listbox" hidden></div>
+          </div>
+          <div class="home-discs" id="home-discs" aria-label="Browse by discipline"></div>
+        </div>
+      </div>
+
+      <div class="wrap home-body">
+        <div class="home-pulse" id="home-pulse" aria-label="Live pulse"></div>
+
+        <div class="home-actions" aria-label="Quick links">
+          <button type="button" class="home-act-btn primary" data-view="upcoming">
+            <span class="home-act-ico" aria-hidden="true">📅</span>
+            <span class="home-act-txt"><strong>2027 Upcoming &amp; Entry Forms</strong><small>Endorsed events &amp; host portals</small></span>
+            <span class="home-act-arr" aria-hidden="true">→</span>
+          </button>
+          <a class="home-act-btn fb" href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer">
+            <span class="home-act-ico fb-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.8 8.43-4.94 8.43-9.93z"/></svg></span>
+            <span class="home-act-txt"><strong>Aussie Target Shooters Facebook</strong><small>Results updates, corrections &amp; community</small></span>
+            <span class="home-act-arr" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="home-status" id="home-status" role="status"></div>
+
+        <div class="home-leaders-head">
+          <div>
+            <h2>Top-3 APS Leaders</h2>
+            <p>Current #1–#3 leaders across flagship Olympic Pistol, Rifle &amp; Shotgun events.</p>
+          </div>
+          <button type="button" class="link-arrow" data-view="rankings">View full rankings <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="home-leaders" id="home-leaders"></div>
+      </div>
+    </section>
 
     <!-- ============ DISCIPLINE SYNCING STATE ============ -->
     <section class="view" id="view-syncing" hidden aria-labelledby="sync-h">
@@ -2551,12 +2817,12 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     <footer class="footer">
       <div class="wrap footer-inner">
         <div class="footer-brand">
-          <img class="footer-logo" src="logo-256.png?v=f5f817ee48" width="48" height="48" alt="" loading="lazy" decoding="async">
+          <img class="footer-logo" src="logo-256.png?v=e55ebf6457" width="48" height="48" alt="" loading="lazy" decoding="async">
           <div><strong>Aussie Target Shooters</strong><span>Australian Domestic ISSF &amp; Para Results · Pistol · Rifle · Shotgun</span></div>
         </div>
         <div class="footer-text">
           <p id="foot-src"></p>
-          <p>Aussie Target Shooters is an independent, unofficial community resource compiled from publicly accessible information online. It is not affiliated with any national, state, or international shooting body. This site is a work in progress — corrections, entry forms and community suggestions are welcome via the Aussie Target Shooters Facebook page.</p>
+          <p>Aussie Target Shooters is an independent, unofficial community resource compiled from publicly accessible information online. It is not affiliated with any national, state, or international shooting body. This site is a work in progress — corrections, entry forms and community suggestions are welcome via the <a href="https://www.facebook.com/profile.php?id=61586141936855" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Aussie Target Shooters Facebook page</a>.</p>
           <p class="footer-privacy"><strong>Privacy &amp; Cookies:</strong> This site uses privacy-friendly analytics and third-party pixels/cookies (Meta Pixel) to understand site usage and show relevant Aussie Target Shooters Facebook updates. You can opt out via your browser&#8217;s cookie settings or <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Meta Ad Preferences</a>.</p>
         </div>
       </div>
@@ -2586,8 +2852,8 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   </div>
 </div>
 
-<script src="data-index.js?v=583fe0bc38"></script>
-<script src="data-pistol.js?v=d54c490e1d"></script>
+<script src="data-index.js?v=47dacbcc82"></script>
+<script src="data-pistol.js?v=0e073087e0"></script>
 <script>
 /* Aussie Target Shooters — vanilla JS, no dependencies. Data: window.ATS_DATA (data.js) */
 (function () {
@@ -2895,6 +3161,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     }
   }
   function buildViewHash(v) {
+    if (v === "home") return "#home";
     var base = "#" + state.sport + "/" + v;
     var qs = [];
     if (v === "rankings" || v === "highscores") {
@@ -3039,7 +3306,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       if (empty && state.cat === c) state.cat = "all";
       b.setAttribute("aria-pressed", String(c === state.cat));
     });
-    $("discbar").hidden = CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades" || state.view === "honours" || state.view === "states";
+    $("discbar").hidden = state.view === "home" || CUR.status !== "live" || state.view === "profile" || state.view === "competitions" || state.view === "upcoming" || state.view === "criteria" || state.view === "grades" || state.view === "honours" || state.view === "states";
   }
 
   /* ---------- overview ---------- */
@@ -4161,7 +4428,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   }
 
   /* ---------- views & events ---------- */
-  var VIEWS = ["overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "states", "honours", "profile", "grades", "syncing"];
+  var VIEWS = ["home", "overview", "rankings", "highscores", "upcoming", "criteria", "competitions", "athletes", "compare", "states", "honours", "profile", "grades", "syncing"];
   var sportSwitchSeq = 0;
   function setSport(sp, keepView) {
     if (SPORTS.indexOf(sp) === -1) sp = "pistol";
@@ -4184,21 +4451,25 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
       fillCompSelects();
       renderHsCallout();
       renderUpCallout();
-      var targetView = (keepView && state.view !== "profile") ? state.view : "rankings";
+      var targetView = (keepView && state.view !== "profile" && state.view !== "home") ? state.view : "rankings";
       setView(targetView);
     });
   }
 
   function setView(v, keepHash) {
     state.view = v;
-    var isSyncingView = CUR.status !== "live" && v !== "upcoming" && v !== "criteria" && v !== "honours" && v !== "states";
+    var isHome = v === "home";
+    if ($("sportbar")) $("sportbar").hidden = isHome;
+    if ($("hero")) $("hero").hidden = isHome;
+    if ($("app-main")) $("app-main").classList.toggle("is-home", isHome);
+    var isSyncingView = !isHome && CUR.status !== "live" && v !== "upcoming" && v !== "criteria" && v !== "honours" && v !== "states";
     VIEWS.forEach(function (x) {
       var el = $("view-" + x);
       if (!el) return;
       el.hidden = isSyncingView ? (x !== "syncing") : (x !== v);
     });
     document.querySelectorAll(".mainnav button").forEach(function (b) {
-      var on = b.dataset.view === v || (v === "profile" && b.dataset.view === profFrom && profFrom !== "rankings") || (v === "profile" && b.dataset.view === "rankings" && (profFrom === "rankings" || profFrom === "profile"));
+      var on = b.dataset.view === v || (v === "overview" && b.dataset.view === "home") || (v === "profile" && b.dataset.view === profFrom && profFrom !== "rankings") || (v === "profile" && b.dataset.view === "rankings" && (profFrom === "rankings" || profFrom === "profile"));
       b.setAttribute("aria-selected", String(on));
       if (on && b.scrollIntoView) {
         try { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
@@ -4207,6 +4478,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
     if (isSyncingView) {
       renderSyncCard();
     } else {
+      if (v === "home") renderHome();
       if (v === "competitions") renderComp();
       if (v === "rankings") renderLB();
       if (v === "athletes") renderAthletes();
@@ -4481,7 +4753,7 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
   function fromHash() {
     var rawH = (location.hash || "").replace(/^#/, "");
     if (!rawH) {
-      if (state.view !== "rankings") setView("rankings", true);
+      if (state.view !== "home") setView("home", true);
       return;
     }
     var qIdx = rawH.indexOf("?");
@@ -4548,6 +4820,10 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
           hrState.hQ = params.q || "";
         }
         setView("honours", true);
+      } else if (h === "home") {
+        setView("home", true);
+      } else if (h === "results") {
+        setView("competitions", true);
       } else if (["competitions", "overview", "athletes", "rankings", "highscores", "upcoming", "criteria", "grades"].indexOf(h) >= 0) {
         if (h === "rankings") { w2LbMode = "rankings"; w2SyncLbModeButtons(); }
         setView(h, true);
@@ -8039,14 +8315,303 @@ src="https://www.facebook.com/tr?id=1702707774695944&ev=PageView&noscript=1"
 
   fillCompSelects();
 
+
+  /* ---------- Option A Sports-Hub Home ---------- */
+  var homeRendered = false;
+  var homeSearchHits = [];
+  var homeSearchActive = 0;
+
+  function openAthleteAcrossSport(targetDisc, targetNi, targetEi, isSt) {
+    var goOpen = function () {
+      if (isSt && typeof ensureStateLoaded === "function") {
+        ensureStateLoaded(targetDisc).then(function () { openShooter(targetNi, targetEi); });
+      } else {
+        openShooter(targetNi, targetEi);
+      }
+    };
+    if (state.sport === targetDisc) {
+      goOpen();
+    } else {
+      var reqId = ++sportSwitchSeq;
+      ensureSportLoaded(targetDisc).then(function () {
+        if (reqId !== sportSwitchSeq) return;
+        applySportData(targetDisc);
+        w2SyncHomePinBtn();
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        goOpen();
+      });
+    }
+  }
+
+  function openSportEventRankings(targetDisc, evCode) {
+    var go = function () {
+      state.ev = evCode || "all";
+      state.cat = "all";
+      state.st = "all";
+      state.q = "";
+      state.page = 1;
+      w2LbMode = "rankings";
+      w2SyncLbModeButtons();
+      setView("rankings");
+      window.scrollTo(0, 0);
+    };
+    if (state.sport === targetDisc) {
+      go();
+    } else {
+      var reqId = ++sportSwitchSeq;
+      ensureSportLoaded(targetDisc).then(function () {
+        if (reqId !== sportSwitchSeq) return;
+        applySportData(targetDisc);
+        w2SyncHomePinBtn();
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        go();
+      });
+    }
+  }
+
+  function openSportComp(targetDisc, ci) {
+    var go = function () {
+      state.comp = ci;
+      setView("competitions");
+      window.scrollTo(0, 0);
+    };
+    if (state.sport === targetDisc) {
+      go();
+    } else {
+      var reqId = ++sportSwitchSeq;
+      ensureSportLoaded(targetDisc).then(function () {
+        if (reqId !== sportSwitchSeq) return;
+        applySportData(targetDisc);
+        w2SyncHomePinBtn();
+        fillCompSelects();
+        renderHsCallout();
+        renderUpCallout();
+        go();
+      });
+    }
+  }
+
+  function renderHomeSearch(rawQ) {
+    var box = $("home-search-results");
+    var clr = $("home-search-clear");
+    if (!box) return;
+    var trimmed = (rawQ || "").trim();
+    if (clr) clr.hidden = !trimmed;
+    if (!trimmed) {
+      homeSearchHits = [];
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    homeSearchHits = gsSearch(trimmed).slice(0, 8);
+    if (homeSearchActive >= homeSearchHits.length) homeSearchActive = 0;
+    box.hidden = false;
+    if (!homeSearchHits.length) {
+      box.innerHTML = '<div class="gsearch-empty">No shooters or historic legends match "' + esc(trimmed) + '".</div>';
+      return;
+    }
+    box.innerHTML = homeSearchHits.map(function (h, idx) {
+      var tags = '<span class="gs-tag">' + esc(h.discLbl) + '</span>';
+      if (h.kind === "historic") tags += '<span class="gs-tag gs-hist">Historic</span>';
+      else if (h.isSt) tags += '<span class="gs-tag gs-state">State</span>';
+      (h.badges || []).slice(0, 1).forEach(function (b) {
+        var shortB = b === "Commonwealth Games" ? "CWG" : (b === "National Record Holder" ? "Nat Record" : (b === "State Record Holder" ? "State Record" : b));
+        tags += '<span class="gs-tag gs-hr">' + esc(shortB) + '</span>';
+      });
+      return '<button type="button" role="option" class="gsearch-item' + (idx === homeSearchActive ? ' active' : '') + '" data-hs-idx="' + idx + '"><span class="gs-name">' + esc(h.name) + '</span><span class="gs-tags">' + tags + '</span></button>';
+    }).join("");
+  }
+
+  function activateHomeHit(idx) {
+    var h = homeSearchHits[idx];
+    if (!h) return;
+    var inp = $("home-search-input");
+    if (inp) inp.value = "";
+    renderHomeSearch("");
+    if (h.kind === "historic") {
+      hrState.tab = "honours";
+      hrState.hQ = h.name;
+      hrState.hDisc = "all";
+      hrState.hCat = "all";
+      hrState.hStatus = "all";
+      setView("honours");
+      if ($("hr-h-q")) $("hr-h-q").value = h.name;
+      return;
+    }
+    openAthleteAcrossSport(h.disc, h.ni, null, h.isSt);
+  }
+
+  function renderHome() {
+    var hp = IDX && IDX.homePulse;
+    var ov = IDX && IDX.overall;
+    if (!hp) return;
+    if ($("foot-src") && !$("foot-src").textContent) {
+      var upd0 = (ov && ov.updatedLabel) || hp.updatedLabel || "";
+      $("foot-src").textContent = "Compiled from publicly accessible information online · Unofficial community reference." + (upd0 ? " Updated " + upd0 + "." : "");
+    }
+    if (homeRendered) return;
+    homeRendered = true;
+
+    var discEl = $("home-discs");
+    if (discEl && hp.disciplines) {
+      discEl.innerHTML = hp.disciplines.map(function (d) {
+        var t1 = d.top1;
+        return '<button type="button" class="home-disc-card" data-home-sport="' + esc(d.id) + '">' +
+          '<div class="hd-top"><span class="hd-name">' + esc(d.label) + '</span><span class="hd-arr" aria-hidden="true">→</span></div>' +
+          '<div class="hd-cnt"><strong>' + d.shooters.toLocaleString("en-AU") + '</strong> <span>shooters</span></div>' +
+          (t1 ? '<div class="hd-lead"><span class="hd-r1">#1</span><span class="hd-nm">' + esc(t1.name) + '</span><span class="hd-sc">' + fmt1(t1.score) + '</span></div>' : '') +
+          '</button>';
+      }).join("");
+    }
+
+    var pulseEl = $("home-pulse");
+    if (pulseEl) {
+      var cards = [];
+      if (hp.latestMeet) {
+        var lm = hp.latestMeet;
+        cards.push(
+          '<button type="button" class="pulse-card" data-pulse="meet" data-disc="' + esc(lm.disc) + '" data-ci="' + lm.ci + '">' +
+            '<span class="pulse-kicker">Latest Meet</span>' +
+            '<strong class="pulse-val">' + esc(lm.name) + '</strong>' +
+            '<span class="pulse-sub">' + esc(fmtDate(lm.date)) + ' · ' + esc(lm.discLabel) + ' · ' + lm.scoreCount + ' scores</span>' +
+          '</button>'
+        );
+      }
+      if (hp.biggestMover) {
+        var bm = hp.biggestMover;
+        cards.push(
+          '<button type="button" class="pulse-card" data-pulse="mover" data-disc="' + esc(bm.disc) + '" data-ni="' + bm.ni + '" data-ei="' + bm.ei + '">' +
+            '<span class="pulse-kicker">Biggest Mover</span>' +
+            '<strong class="pulse-val">' + esc(bm.name) + ' <em class="pulse-gain">+' + fmt1(bm.gain) + '</em></strong>' +
+            '<span class="pulse-sub">' + esc(bm.evCode) + ' · ' + fmt1(bm.a25) + ' → ' + fmt1(bm.a26) + ' avg</span>' +
+          '</button>'
+        );
+      }
+      if (hp.statesLeader) {
+        var sl = hp.statesLeader;
+        cards.push(
+          '<button type="button" class="pulse-card" data-pulse="states">' +
+            '<span class="pulse-kicker">Battle of the States #1</span>' +
+            '<strong class="pulse-val">' + esc(sl.st) + ' <em class="pulse-medals">' + sl.gold + 'G · ' + sl.silver + 'S · ' + sl.bronze + 'B</em></strong>' +
+            '<span class="pulse-sub">' + sl.podiums + ' podiums · ' + sl.powerPts + ' power pts</span>' +
+          '</button>'
+        );
+      }
+      pulseEl.innerHTML = cards.join("");
+    }
+
+    var stEl = $("home-status");
+    if (stEl && ov) {
+      stEl.innerHTML = '<span class="hs-dot" aria-hidden="true"></span><span>Updated <strong>' + esc(ov.updatedLabel || hp.updatedLabel) + '</strong> · ' +
+        ov.totalShooters.toLocaleString("en-AU") + ' shooters · ' +
+        ov.totalEntries.toLocaleString("en-AU") + ' scores · ' +
+        ov.totalMeets + ' meets</span>';
+    }
+
+    var leadEl = $("home-leaders");
+    if (leadEl && hp.top3) {
+      leadEl.innerHTML = hp.top3.map(function (card) {
+        return '<div class="leader-card home-leader-card">' +
+          '<h3><span>' + esc(card.evName) + '</span><span class="hl-disc">' + esc(card.discLabel) + '</span></h3>' +
+          '<ol>' + card.rows.map(function (r) {
+            return '<li>' + rankBadge(r.rank) +
+              '<span class="nm"><button type="button" class="name-btn" data-hl-disc="' + esc(card.disc) + '" data-hl-ni="' + r.ni + '" data-hl-ev="' + esc(card.evCode) + '">' + esc(r.name) + '</button></span>' +
+              '<span class="aps">' + fmt1(r.score) + '</span></li>';
+          }).join("") + '</ol>' +
+          '<div class="foot"><button type="button" class="link-arrow" data-hl-rank-disc="' + esc(card.disc) + '" data-hl-rank-ev="' + esc(card.evCode) + '">Full ranking <span aria-hidden="true">→</span></button></div>' +
+        '</div>';
+      }).join("");
+    }
+  }
+
+  (function bindHome() {
+    var inp = $("home-search-input");
+    var clr = $("home-search-clear");
+    var res = $("home-search-results");
+    var wrap = $("home-search-wrap");
+    if (inp) {
+      inp.addEventListener("input", function () {
+        homeSearchActive = 0;
+        renderHomeSearch(this.value);
+      });
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowDown" && homeSearchHits.length) {
+          ev.preventDefault();
+          homeSearchActive = (homeSearchActive + 1) % homeSearchHits.length;
+          renderHomeSearch(this.value);
+        } else if (ev.key === "ArrowUp" && homeSearchHits.length) {
+          ev.preventDefault();
+          homeSearchActive = (homeSearchActive - 1 + homeSearchHits.length) % homeSearchHits.length;
+          renderHomeSearch(this.value);
+        } else if (ev.key === "Enter" && homeSearchHits.length) {
+          ev.preventDefault();
+          activateHomeHit(homeSearchActive);
+        } else if (ev.key === "Escape") {
+          renderHomeSearch("");
+        }
+      });
+    }
+    if (clr) {
+      clr.addEventListener("click", function () {
+        if (inp) { inp.value = ""; inp.focus(); }
+        renderHomeSearch("");
+      });
+    }
+    if (res) {
+      res.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-hs-idx]");
+        if (b) activateHomeHit(+b.dataset.hsIdx);
+      });
+    }
+    document.addEventListener("click", function (ev) {
+      if (wrap && res && !res.hidden && !wrap.contains(ev.target)) {
+        res.hidden = true;
+      }
+    });
+    if ($("home-discs")) {
+      $("home-discs").addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-home-sport]");
+        if (!b) return;
+        openSportEventRankings(b.dataset.homeSport, "all");
+      });
+    }
+    if ($("home-pulse")) {
+      $("home-pulse").addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-pulse]");
+        if (!b) return;
+        var kind = b.dataset.pulse;
+        if (kind === "meet") openSportComp(b.dataset.disc, +b.dataset.ci);
+        else if (kind === "mover") openAthleteAcrossSport(b.dataset.disc, +b.dataset.ni, +b.dataset.ei, false);
+        else if (kind === "states") { setView("states"); window.scrollTo(0, 0); }
+      });
+    }
+    if ($("home-leaders")) {
+      $("home-leaders").addEventListener("click", function (ev) {
+        var nb = ev.target.closest("button[data-hl-ni]");
+        if (nb) {
+          openAthleteAcrossSport(nb.dataset.hlDisc, +nb.dataset.hlNi, null, false);
+          return;
+        }
+        var rb = ev.target.closest("button[data-hl-rank-disc]");
+        if (rb) {
+          openSportEventRankings(rb.dataset.hlRankDisc, rb.dataset.hlRankEv);
+        }
+      });
+    }
+  })();
+
   if (location.hash && location.hash.length > 1) {
     fromHash();
   } else {
     var savedHome = w2GetHomeSport();
-    if (savedHome && savedHome !== "pistol") {
+    if (savedHome) {
       setSport(savedHome, false);
     } else {
-      setView("rankings", true);
+      setView("home", true);
     }
   }
 
